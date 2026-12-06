@@ -447,6 +447,73 @@
     .result-pop {
       animation: resultPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
+
+    /* =====================================================================
+       ROMPECABEZAS INTERACTIVO 3x3 PARA EL DÍA 6
+       ===================================================================== */
+    .puzzle-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1000 / 618;
+      margin: 0 auto;
+      background-color: #563A25;
+      padding: 4px;
+      border-radius: 0.95rem;
+      box-shadow: 0 10px 24px rgba(86, 58, 37, 0.35);
+      transition: gap 0.4s ease, padding 0.4s ease;
+    }
+
+    .puzzle-board.is-solved {
+      gap: 0px;
+      padding: 0px;
+      overflow: hidden;
+      border: 3px solid #7F1A1C;
+    }
+
+    .puzzle-piece {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: none;
+      padding: 0;
+      border-radius: 0.45rem;
+      background-repeat: no-repeat;
+      background-size: 300% 300%;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-radius 0.35s ease;
+    }
+
+    .puzzle-board.is-solved .puzzle-piece {
+      border-radius: 0;
+      cursor: default;
+    }
+
+    .puzzle-piece:hover:not(.is-locked) {
+      transform: scale(0.97);
+    }
+
+    .puzzle-piece.is-selected {
+      transform: scale(0.92);
+      box-shadow: 0 0 0 3px #FCF1DB, 0 0 0 5px #7F1A1C;
+      z-index: 10;
+    }
+
+    .puzzle-piece.is-correct-hint::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 2px rgba(123, 146, 94, 0.85);
+      pointer-events: none;
+    }
+
+    .puzzle-board.is-solved .puzzle-piece.is-correct-hint::after {
+      display: none;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-christmasRed selection:text-snowfall">
@@ -831,6 +898,33 @@
             </button>
           </div>
 
+          <!-- Dinámica interactiva exclusiva del Día 6: Rompecabezas del amor -->
+          <div id="puzzleGameContainer" class="hidden pt-3 pb-3 px-3 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-hotChocolate">
+              <span id="puzzleStatusText" class="text-left">Toca dos piezas para intercambiarlas</span>
+              <button id="togglePuzzleGuideBtn" type="button"
+                      class="flex-shrink-0 px-2.5 py-1 rounded-lg bg-snowfall hover:bg-merryMint hover:text-snowfall text-hotChocolate border border-hotChocolate/30 transition cursor-pointer">
+                Ver guía
+              </button>
+            </div>
+
+            <!-- Vista previa opcional de guía -->
+            <div id="puzzleGuideWrapper" class="hidden mx-auto max-w-[210px] bg-white p-1.5 rounded-xl border border-hotChocolate/30 shadow">
+              <img id="puzzleGuideImg" src="" alt="Guía del rompecabezas" class="w-full h-auto rounded-lg" />
+            </div>
+
+            <!-- Tablero 3x3 -->
+            <div id="puzzleBoard" class="puzzle-board"></div>
+
+            <!-- Mensaje al completar el rompecabezas -->
+            <div id="puzzleSolvedBox" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3 shadow-sm">
+              <p class="font-serif text-lg font-bold text-christmasRed">¡Lo armaste, mi amor! ♥</p>
+              <p class="text-xs sm:text-sm text-hotChocolate font-medium mt-0.5">
+                Me encanta cada momento a tu lado.
+              </p>
+            </div>
+          </div>
+
           <!-- Enlace o canción opcional si Gera lo agregó -->
           <div id="modalLinkContainer" class="hidden pt-2">
             <a id="modalExtraLink" href="#" target="_blank" rel="noopener noreferrer"
@@ -867,6 +961,7 @@
 
       const STORAGE_OPENED_KEY = 'adviento_gera_mariecito_opened_v2';
       const STORAGE_DAY5_COIN_KEY = 'adviento_gera_mariecito_day5_coin_v1';
+      const STORAGE_DAY6_PUZZLE_KEY = 'adviento_gera_mariecito_day6_puzzle_v1';
 
       /* -------------------------------------------------------------------
          1. CONTENIDO DE LOS 24 DÍAS DE DICIEMBRE
@@ -929,7 +1024,7 @@ Con todo mi amor gera.`,
         },
         4:  { title: 'Mistletoe — Justin Bieber ♡', message: 'Siento que esta canción nos queda demasiado bien, porque si de algo estoy segura es de que mi parte favorita de la Navidad siempre va a ser tenerte a ti. Y si pudiera elegir con quién pasar todas las Navidades de mi vida, te elegiría a ti una y mil veces.', image: '', caption: '', link: 'https://youtu.be/LUjn3RpkcKY' },
         5:  { title: 'Día de juegos', message: 'Primer sábado del mes, una pequeña dinámica para este sábado, al ser navidad los juegos serán de navidad, cruz eliges tu, cara elijo yo, solo se puede aventar la moneda una vez, no seas tramposo te vigilo👀', image: '', caption: '', link: '', isCoinGame: true },
-        6:  { title: 'Vale por un masaje relajante', message: 'Para que descanses rico después de un día largo. Canjeable hoy mismo con muchos apapachos incluidos.', image: '', caption: '', link: '' },
+        6:  { title: 'El rompecabezas del amor', message: 'Arma una de mis fotos favorita de nosotros', image: '', caption: '', link: '', isPuzzleGame: true, puzzleImage: '50E533CD-8AB0-4E08-A778-7F067F7D6A98.jpeg' },
         7:  { title: 'Nuestros momentos juntos', message: 'De todos los recuerdos de este año, mis favoritos son los que tienen tu risa de fondo.', image: '', caption: '', link: '' },
         8:  { title: 'Un abrazo gigante de oso', message: 'Este boleto equivale a un abrazo largo de esos que reinician el alma y quitan cualquier frío.', image: '', caption: '', link: '' },
         9:  { title: 'Brillas más que las luces', message: 'Ni todas las luces del árbol de Navidad iluminan tanto mi vida como lo haces tú cuando estás cerca.', image: '', caption: '', link: '' },
@@ -985,6 +1080,7 @@ Con todo mi amor gera.`,
          ------------------------------------------------------------------- */
       let openedDays = loadJson(STORAGE_OPENED_KEY, []);
       let savedCoinResult = loadJson(STORAGE_DAY5_COIN_KEY, null);
+      let isPuzzleSolved = loadJson(STORAGE_DAY6_PUZZLE_KEY, false);
       let isCoinTossing = false;
       let toastTimeout = null;
 
@@ -1360,7 +1456,7 @@ Con todo mi amor gera.`,
       }
 
       /* -------------------------------------------------------------------
-         11. DINÁMICA DE MONEDA (DÍA 5) + MODAL DE SORPRESA
+         11. DINÁMICA DE MONEDA (DÍA 5) + ROMPECABEZAS (DÍA 6) + MODAL
          ------------------------------------------------------------------- */
       const surpriseModal = document.getElementById('surpriseModal');
       const modalDayBadge = document.getElementById('modalDayBadge');
@@ -1374,6 +1470,7 @@ Con todo mi amor gera.`,
       const modalExtraLink = document.getElementById('modalExtraLink');
       const modalIllustration = document.getElementById('modalIllustration');
 
+      // Elementos Día 5 (Moneda)
       const coinGameContainer = document.getElementById('coinGameContainer');
       const coinBounceWrapper = document.getElementById('coinBounceWrapper');
       const coin3d = document.getElementById('coin3d');
@@ -1381,6 +1478,19 @@ Con todo mi amor gera.`,
       const coinResultTitle = document.getElementById('coinResultTitle');
       const coinResultDesc = document.getElementById('coinResultDesc');
       const flipCoinBtn = document.getElementById('flipCoinBtn');
+
+      // Elementos Día 6 (Rompecabezas)
+      const puzzleGameContainer = document.getElementById('puzzleGameContainer');
+      const puzzleBoard = document.getElementById('puzzleBoard');
+      const puzzleStatusText = document.getElementById('puzzleStatusText');
+      const togglePuzzleGuideBtn = document.getElementById('togglePuzzleGuideBtn');
+      const puzzleGuideWrapper = document.getElementById('puzzleGuideWrapper');
+      const puzzleGuideImg = document.getElementById('puzzleGuideImg');
+      const puzzleSolvedBox = document.getElementById('puzzleSolvedBox');
+
+      let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      let selectedPieceIdx = null;
+      let currentPuzzleImageUrl = '';
 
       function showCoinOutcome(outcome, animatePop) {
         coinResultBox.classList.remove('hidden', 'result-pop');
@@ -1429,9 +1539,8 @@ Con todo mi amor gera.`,
         flipCoinBtn.disabled = true;
         flipCoinBtn.textContent = 'Girando en el aire...';
 
-        // Selección aleatoria 50/50
         const outcome = Math.random() < 0.5 ? 'cara' : 'cruz';
-        const extraSpins = 6; // 6 vueltas completas = 2160deg
+        const extraSpins = 6;
         const finalAngle = extraSpins * 360 + (outcome === 'cruz' ? 180 : 0);
 
         coin3d.style.transition = 'none';
@@ -1453,6 +1562,110 @@ Con todo mi amor gera.`,
         }, 2250);
       });
 
+      /* Lógica del rompecabezas 3x3 (Día 6) */
+      function shufflePuzzleOrder() {
+        const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        do {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+        } while (arr.every((val, idx) => val === idx));
+        return arr;
+      }
+
+      function renderPuzzleBoard() {
+        puzzleBoard.innerHTML = '';
+        const solved = puzzleOrder.every((val, idx) => val === idx);
+
+        if (solved) {
+          puzzleBoard.classList.add('is-solved');
+          puzzleSolvedBox.classList.remove('hidden', 'result-pop');
+          void puzzleSolvedBox.offsetWidth;
+          puzzleSolvedBox.classList.add('result-pop');
+          puzzleStatusText.textContent = '¡Rompecabezas completado!';
+          if (!isPuzzleSolved) {
+            isPuzzleSolved = true;
+            saveJson(STORAGE_DAY6_PUZZLE_KEY, true);
+          }
+        } else {
+          puzzleBoard.classList.remove('is-solved');
+          puzzleSolvedBox.classList.add('hidden');
+          puzzleStatusText.textContent = selectedPieceIdx === null
+            ? 'Toca dos piezas para intercambiarlas'
+            : 'Ahora toca la pieza donde quieres moverla';
+        }
+
+        puzzleOrder.forEach((pieceIndex, slotIndex) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `Pieza ${slotIndex + 1} del rompecabezas`);
+
+          const col = pieceIndex % 3;
+          const row = Math.floor(pieceIndex / 3);
+          const posX = col * 50;
+          const posY = row * 50;
+
+          btn.style.backgroundImage = `url("${currentPuzzleImageUrl}")`;
+          btn.style.backgroundPosition = `${posX}% ${posY}%`;
+
+          const classes = ['puzzle-piece'];
+          if (solved) {
+            classes.push('is-locked');
+          } else {
+            if (selectedPieceIdx === slotIndex) classes.push('is-selected');
+            if (pieceIndex === slotIndex) classes.push('is-correct-hint');
+          }
+          btn.className = classes.join(' ');
+
+          btn.addEventListener('click', () => {
+            if (solved) return;
+
+            if (selectedPieceIdx === null) {
+              selectedPieceIdx = slotIndex;
+              renderPuzzleBoard();
+            } else if (selectedPieceIdx === slotIndex) {
+              selectedPieceIdx = null;
+              renderPuzzleBoard();
+            } else {
+              const temp = puzzleOrder[selectedPieceIdx];
+              puzzleOrder[selectedPieceIdx] = puzzleOrder[slotIndex];
+              puzzleOrder[slotIndex] = temp;
+              selectedPieceIdx = null;
+              renderPuzzleBoard();
+            }
+          });
+
+          puzzleBoard.appendChild(btn);
+        });
+      }
+
+      function setupPuzzleGameUI(imagePath) {
+        currentPuzzleImageUrl = imagePath;
+        puzzleGuideImg.src = imagePath;
+        puzzleGuideWrapper.classList.add('hidden');
+        togglePuzzleGuideBtn.textContent = 'Ver guía';
+        selectedPieceIdx = null;
+
+        if (isPuzzleSolved) {
+          puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        } else {
+          puzzleOrder = shufflePuzzleOrder();
+        }
+        renderPuzzleBoard();
+      }
+
+      togglePuzzleGuideBtn.addEventListener('click', () => {
+        const isHidden = puzzleGuideWrapper.classList.contains('hidden');
+        if (isHidden) {
+          puzzleGuideWrapper.classList.remove('hidden');
+          togglePuzzleGuideBtn.textContent = 'Ocultar guía';
+        } else {
+          puzzleGuideWrapper.classList.add('hidden');
+          togglePuzzleGuideBtn.textContent = 'Ver guía';
+        }
+      });
+
       function renderModalMediaAndText(data) {
         modalSubtitle.textContent = data.title || '';
 
@@ -1470,6 +1683,13 @@ Con todo mi amor gera.`,
         if (data.message && data.message.trim() !== '') {
           modalMessage.textContent = data.message;
           modalMessage.classList.remove('hidden');
+          if (data.isPuzzleGame) {
+            modalMessage.classList.remove('text-left');
+            modalMessage.classList.add('text-center');
+          } else {
+            modalMessage.classList.remove('text-center');
+            modalMessage.classList.add('text-left');
+          }
         } else {
           modalMessage.textContent = '';
           modalMessage.classList.add('hidden');
@@ -1480,6 +1700,13 @@ Con todo mi amor gera.`,
           setupCoinGameUI();
         } else {
           coinGameContainer.classList.add('hidden');
+        }
+
+        if (data.isPuzzleGame) {
+          puzzleGameContainer.classList.remove('hidden');
+          setupPuzzleGameUI(data.puzzleImage);
+        } else {
+          puzzleGameContainer.classList.add('hidden');
         }
 
         if (data.link && data.link.trim() !== '') {
