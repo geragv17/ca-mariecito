@@ -54,7 +54,6 @@
       overflow-x: hidden;
     }
 
-    /* Lienzo de nieve sutil en segundo plano */
     .snow-canvas {
       position: fixed;
       inset: 0;
@@ -163,8 +162,6 @@
 
     /* =====================================================================
        CUADRÍCULA BENTO EXACTA (RECTÁNGULO 100% CERRADO SIN HUECOS)
-       - Móvil (<768px): 4 columnas × 10 filas = 40 celdas exactas
-       - Tablet / Desktop (>=768px): 8 columnas × 5 filas = 40 celdas exactas
        ===================================================================== */
     .bento-calendar-grid {
       display: grid;
@@ -182,7 +179,6 @@
       }
     }
 
-    /* Coordenadas explícitas en MÓVIL (4 cols x 10 filas = 40 celdas, cero huecos) */
     .tile-pos-1  { grid-column: 1 / 2; grid-row: 1 / 2; }
     .tile-pos-2  { grid-column: 2 / 4; grid-row: 1 / 2; }
     .tile-pos-3  { grid-column: 4 / 5; grid-row: 1 / 2; }
@@ -216,7 +212,6 @@
     .tile-pos-20 { grid-column: 1 / 2; grid-row: 9 / 11; }
     .tile-pos-24 { grid-column: 2 / 4; grid-row: 9 / 11; }
 
-    /* Coordenadas explícitas en TABLET / ESCRITORIO (8 cols x 5 filas = 40 celdas exactas, cero huecos) */
     @media (min-width: 768px) {
       .tile-pos-1  { grid-column: 1 / 2; grid-row: 1 / 2; }
       .tile-pos-2  { grid-column: 2 / 4; grid-row: 1 / 2; }
@@ -316,7 +311,6 @@
       background-repeat: repeat;
     }
 
-    /* Tarjeta individual */
     .advent-tile {
       position: relative;
       border-radius: 0.9rem;
@@ -338,7 +332,6 @@
       transform: scale(0.98);
     }
 
-    /* Estado abierto permanente */
     .advent-tile.is-opened {
       box-shadow: inset 0 0 0 2.5px rgba(252, 241, 219, 0.78), 0 6px 14px rgba(0, 0, 0, 0.35);
     }
@@ -358,7 +351,6 @@
       display: none !important;
     }
 
-    /* Animación de ecualizador para el botón de música */
     @keyframes musicBarBounce {
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
@@ -514,6 +506,101 @@
     .puzzle-board.is-solved .puzzle-piece.is-correct-hint::after {
       display: none;
     }
+
+    /* =====================================================================
+       LABERINTO NAVIDEÑO 21x21 PARA EL DÍA 7 (RODOLFO -> TRINEO DE SANTA)
+       ===================================================================== */
+    .maze-board-wrap {
+      width: 100%;
+      max-width: 348px;
+      margin: 0 auto;
+      padding: 6px;
+      border-radius: 1.05rem;
+      background-color: #192B23;
+      border: 3px solid #563A25;
+      box-shadow: 0 10px 24px rgba(86, 58, 37, 0.38);
+    }
+
+    .maze-grid {
+      display: grid;
+      grid-template-columns: repeat(21, 1fr);
+      grid-template-rows: repeat(21, 1fr);
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #192B23;
+      border-radius: 0.55rem;
+      overflow: hidden;
+      gap: 0px;
+    }
+
+    .maze-cell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .maze-wall {
+      background-color: #192B23;
+    }
+
+    .maze-path {
+      background-color: #FCF1DB;
+    }
+
+    .maze-path.is-neighbor {
+      cursor: pointer;
+    }
+    .maze-path.is-neighbor:hover {
+      background-color: #f3e2c3;
+    }
+
+    .maze-goal {
+      background-color: #7B925E;
+      box-shadow: inset 0 0 0 1.5px #192B23;
+    }
+
+    @keyframes hoofAppear {
+      0% { opacity: 0; transform: scale(0.4); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .hoof-prints {
+      animation: hoofAppear 0.22s ease-out forwards;
+    }
+
+    @keyframes rudolphNoseGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(127, 26, 28, 0.75)); transform: scale(1.18); }
+      50% { filter: drop-shadow(0 0 5px rgba(220, 38, 38, 1)); transform: scale(1.28); }
+    }
+    .rudolph-sprite {
+      animation: rudolphNoseGlow 1.5s infinite ease-in-out;
+      z-index: 10;
+    }
+
+    .dpad-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.75rem;
+      background-color: #563A25;
+      color: #FCF1DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(252, 241, 219, 0.25);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .dpad-btn:hover {
+      background-color: #7F1A1C;
+    }
+    .dpad-btn:active {
+      transform: scale(0.91);
+      background-color: #7F1A1C;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-christmasRed selection:text-snowfall">
@@ -526,7 +613,7 @@
   <!-- Lienzo de nieve -->
   <canvas id="snowCanvas" class="snow-canvas"></canvas>
 
-  <!-- Tostada de notificación (para casillas bloqueadas o confirmaciones) -->
+  <!-- Tostada de notificación -->
   <div id="toastBanner" role="status" aria-live="polite"
        class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
     <div class="bg-hotChocolate border-2 border-snowfall/45 text-snowfall px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
@@ -541,11 +628,9 @@
   </div>
 
   <!-- =====================================================================
-       PANTALLA 1: PANTALLA PRINCIPAL (PEGADA ARRIBA, SIN ESPACIO VACÍO)
+       PANTALLA 1: PANTALLA PRINCIPAL
        ===================================================================== -->
   <main id="welcomeScreen" class="relative z-10 w-full flex flex-col items-center pt-3 pb-6 px-4 sm:pt-4 sm:pb-8">
-    
-    <!-- Barra superior discreta para la música en Pantalla 1 -->
     <div class="w-full max-w-2xl flex justify-end mb-1.5">
       <div class="inline-flex items-center gap-1">
         <button type="button" data-music-toggle aria-label="Activar o pausar Snow Flower"
@@ -566,7 +651,6 @@
       </div>
     </div>
 
-    <!-- Encabezado arriba del pino -->
     <header class="w-full max-w-2xl text-center space-y-1">
       <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-hotChocolate/80 border border-snowfall/20 text-snowfall/90 text-[10px] sm:text-[11px] tracking-widest uppercase">
         <span class="w-1.5 h-1.5 rounded-full bg-merryMint"></span>
@@ -578,10 +662,7 @@
       </h1>
     </header>
 
-    <!-- Centro: Pino navideño animado + Puerta decorada debajo -->
     <section class="flex flex-col items-center mt-2 w-full max-w-md">
-      
-      <!-- Árbol de Navidad SVG -->
       <div class="relative w-48 sm:w-56 md:w-64 flex flex-col items-center">
         <button id="replayTreeBtn" type="button" title="Volver a decorar el árbol"
                 class="absolute -right-2 top-1 z-20 px-2.5 py-1 rounded-full bg-hotChocolate/85 hover:bg-christmasRed text-snowfall/90 hover:text-snowfall border border-snowfall/20 transition text-[11px] flex items-center gap-1 shadow">
@@ -612,17 +693,14 @@
           <rect x="142" y="284" width="36" height="48" rx="6" fill="#563A25" />
           <rect x="148" y="284" width="8" height="48" fill="#3f2919" opacity="0.45" />
 
-          <!-- Ramas del árbol (inicia vacío) -->
           <path d="M160 155 L52 290 Q160 304 268 290 Z" fill="url(#pineLayerDeep)" stroke="#192B23" stroke-width="2" />
           <path d="M160 98 L72 220 Q160 233 248 220 Z" fill="url(#pineLayerDark)" stroke="#192B23" stroke-width="2" />
           <path d="M160 46 L96 146 Q160 156 224 146 Z" fill="url(#pineLayerDeep)" stroke="#192B23" stroke-width="2" />
 
-          <!-- Paso 1: Guirnaldas -->
           <path class="tree-garland" d="M114 126 Q160 144 204 120" fill="none" stroke="#FCF1DB" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 4" />
           <path class="tree-garland" d="M90 194 Q160 218 228 186" fill="none" stroke="#7F1A1C" stroke-width="5" stroke-linecap="round" />
           <path class="tree-garland" d="M68 262 Q160 290 252 254" fill="none" stroke="#FCF1DB" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 5" />
 
-          <!-- Paso 2: Esferas -->
           <g class="tree-ornament"><circle cx="142" cy="110" r="7.5" fill="#7F1A1C" /><circle cx="140" cy="108" r="2" fill="#FCF1DB" opacity="0.7" /></g>
           <g class="tree-ornament"><circle cx="180" cy="116" r="7" fill="#FCF1DB" /></g>
           <g class="tree-ornament"><circle cx="116" cy="174" r="8.5" fill="#FCF1DB" /></g>
@@ -638,7 +716,6 @@
           <g class="tree-ornament"><circle cx="162" cy="274" r="9" fill="#7F1A1C" /></g>
           <g class="tree-ornament"><circle cx="206" cy="277" r="8.5" fill="#FCF1DB" /></g>
 
-          <!-- Paso 3: Lucecitas -->
           <circle class="tree-light" cx="160" cy="86" r="3.6" fill="#FCF1DB" />
           <circle class="tree-light" cx="128" cy="132" r="3.6" fill="#FCF1DB" />
           <circle class="tree-light" cx="192" cy="134" r="3.6" fill="#FCF1DB" />
@@ -650,7 +727,6 @@
           <circle class="tree-light" cx="195" cy="262" r="4" fill="#FCF1DB" />
           <circle class="tree-light" cx="240" cy="270" r="4" fill="#FCF1DB" />
 
-          <!-- Paso 4: Estrella superior -->
           <g class="tree-star">
             <circle cx="160" cy="36" r="26" fill="url(#starGlow)" />
             <polygon points="160,12 166.5,26.5 182,28.5 170.5,39.2 173.6,54.5 160,47 146.4,54.5 149.5,39.2 138,28.5 153.5,26.5"
@@ -659,7 +735,6 @@
         </svg>
       </div>
 
-      <!-- Puerta Navideña Decorada (Botón hacia Pantalla 2) -->
       <div class="mt-1 flex flex-col items-center">
         <button id="openDoorBtn" type="button" aria-label="Toca a la puerta para abrir el calendario de adviento"
                 class="door-wrapper group relative w-28 h-36 sm:w-32 sm:h-40 rounded-t-full p-2 bg-snowfall/95 shadow-[0_12px_28px_rgba(0,0,0,0.65)] border-2 border-hotChocolate focus:outline-none focus:ring-4 focus:ring-merryMint">
@@ -668,7 +743,6 @@
           </div>
 
           <div class="door-leaf absolute inset-2 rounded-t-full bg-christmasRed border-2 border-hotChocolate flex flex-col items-center justify-between pt-4 pb-2.5 px-3 shadow-inner">
-            <!-- Corona navideña -->
             <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
               <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow">
                 <circle cx="40" cy="40" r="24" fill="none" stroke="#7B925E" stroke-width="11" stroke-dasharray="8 3" />
@@ -683,19 +757,16 @@
               </svg>
             </div>
 
-            <!-- Placa con nombre -->
             <div class="bg-snowfall text-hotChocolate px-2.5 py-0.5 rounded-md border border-hotChocolate/40 shadow-sm">
               <span class="font-serif font-bold text-xs tracking-wide">Mariecito</span>
             </div>
 
-            <!-- Panel madera + picaporte -->
             <div class="w-full h-9 rounded-md bg-hotChocolate/90 border border-snowfall/20 relative flex items-center justify-end pr-2">
               <span class="w-2.5 h-2.5 rounded-full bg-snowfall shadow border border-hotChocolate group-hover:scale-110 transition-transform"></span>
             </div>
           </div>
         </button>
 
-        <!-- Leyenda debajo del árbol / puerta -->
         <button id="knockLabelBtn" type="button"
                 class="knock-hint mt-2.5 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-christmasRed hover:bg-hotChocolate text-snowfall font-medium text-sm tracking-wide border border-snowfall/30 shadow-lg transition cursor-pointer">
           <span>Toca a la puerta</span>
@@ -707,14 +778,11 @@
     </section>
   </main>
 
-
   <!-- =====================================================================
-       PANTALLA 2: CALENDARIO DE ADVIENTO (PEGADA ARRIBA, SIN ESPACIO VACÍO)
+       PANTALLA 2: CALENDARIO DE ADVIENTO
        ===================================================================== -->
   <section id="calendarScreen" class="relative z-10 w-full pt-3 pb-6 px-3 sm:px-6 lg:px-8 screen-hidden">
     <div class="w-full max-w-6xl mx-auto">
-      
-      <!-- Barra superior compacta -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-snowfall/15">
         <button id="backToDoorBtn" type="button"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-hotChocolate/90 hover:bg-hotChocolate text-snowfall text-xs sm:text-sm font-medium border border-snowfall/20 transition">
@@ -725,7 +793,6 @@
         </button>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <!-- Control único y limpio de música integrado en la barra superior -->
           <div class="inline-flex items-center gap-1">
             <button type="button" data-music-toggle aria-label="Activar o pausar Snow Flower"
                     class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-hotChocolate/90 hover:bg-christmasRed text-snowfall text-xs font-medium border border-snowfall/25 transition cursor-pointer">
@@ -744,13 +811,10 @@
             </a>
           </div>
 
-          <span id="currentDateBadge" class="inline-flex items-center px-2.5 py-1 rounded-xl bg-freshPine border border-snowfall/15 text-xs text-snowfall/80">
-            <!-- Fecha actual -->
-          </span>
+          <span id="currentDateBadge" class="inline-flex items-center px-2.5 py-1 rounded-xl bg-freshPine border border-snowfall/15 text-xs text-snowfall/80"></span>
         </div>
       </div>
 
-      <!-- Encabezado: Título "Calendario de adviento" + Reloj Cuenta Regresiva -->
       <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 mb-3.5">
         <div>
           <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-merryMint font-semibold">
@@ -761,7 +825,6 @@
           </h2>
         </div>
 
-        <!-- Reloj Cuenta Regresiva -->
         <div class="flex flex-wrap items-center gap-1.5" aria-label="Cuenta regresiva para Navidad">
           <div class="flex items-center gap-1">
             <div class="w-11 sm:w-13 py-1 px-1 rounded-xl bg-hotChocolate/90 border border-snowfall/20 text-center shadow">
@@ -790,14 +853,9 @@
         </div>
       </header>
 
-      <!-- CUADRÍCULA BENTO DE 24 CASILLAS (RECTÁNGULO 100% CERRADO SIN HUECOS) -->
-      <div id="adventGrid" class="bento-calendar-grid">
-        <!-- Renderizado por JavaScript -->
-      </div>
-
+      <div id="adventGrid" class="bento-calendar-grid"></div>
     </div>
   </section>
-
 
   <!-- =====================================================================
        MODAL DE SORPRESA DIARIA
@@ -805,13 +863,9 @@
   <div id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle"
        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-freshPine/85 backdrop-blur-sm">
     <div class="relative w-full max-w-lg max-h-[90vh] flex flex-col rounded-3xl bg-snowfall text-hotChocolate border-4 border-hotChocolate shadow-2xl overflow-hidden">
-      
-      <!-- Cabecera del modal -->
       <div class="bg-christmasRed text-snowfall px-5 py-3.5 flex items-center justify-between flex-shrink-0">
         <div class="flex items-center gap-2.5">
-          <span id="modalDayBadge" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snowfall text-christmasRed font-serif font-bold text-lg shadow">
-            1
-          </span>
+          <span id="modalDayBadge" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snowfall text-christmasRed font-serif font-bold text-lg shadow">1</span>
           <div>
             <p class="text-[10px] uppercase tracking-widest text-snowfall/80">Sorpresa desbloqueada</p>
             <h3 id="modalDayTitle" class="font-serif text-lg sm:text-xl font-bold leading-tight">1 de Diciembre</h3>
@@ -825,57 +879,42 @@
         </button>
       </div>
 
-      <!-- Cuerpo del modal con scroll interno suave -->
       <div class="p-5 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
         <div id="modalIconWrapper" class="flex items-center justify-center">
-          <div id="modalIllustration" class="w-14 h-14 rounded-2xl bg-merryMint/20 border border-merryMint/40 flex items-center justify-center text-christmasRed">
-          </div>
+          <div id="modalIllustration" class="w-14 h-14 rounded-2xl bg-merryMint/20 border border-merryMint/40 flex items-center justify-center text-christmasRed"></div>
         </div>
 
-        <!-- Vista de lectura para Mariecito -->
         <div id="modalReadView" class="text-center space-y-3">
-          <h4 id="modalSubtitle" class="font-serif text-xl sm:text-2xl font-bold text-christmasRed">
-            Título del día
-          </h4>
+          <h4 id="modalSubtitle" class="font-serif text-xl sm:text-2xl font-bold text-christmasRed">Título del día</h4>
 
-          <!-- Contenedor de fotografía estilo Polaroid navideño -->
           <div id="modalPhotoContainer" class="hidden mx-auto max-w-xs sm:max-w-sm bg-white p-3 pb-4 rounded-2xl border-2 border-hotChocolate/25 shadow-lg transform -rotate-1">
             <div class="overflow-hidden rounded-xl bg-freshPine/10 aspect-[4/3] flex items-center justify-center">
               <img id="modalPhotoImg" src="" alt="Recuerdo especial de Gera y Mariecito"
                    onerror="this.onerror=null;this.src='https://placehold.co/600x450/FCF1DB/7F1A1C?text=Nuestro+primer+diciembre+juntos';"
                    class="w-full h-full object-cover" />
             </div>
-            <p id="modalPhotoCaption" class="mt-2.5 font-serif italic text-sm sm:text-base text-hotChocolate font-semibold">
-            </p>
+            <p id="modalPhotoCaption" class="mt-2.5 font-serif italic text-sm sm:text-base text-hotChocolate font-semibold"></p>
           </div>
 
-          <p id="modalMessage" class="text-sm sm:text-base leading-relaxed text-hotChocolate font-medium whitespace-pre-line text-left">
-            Mensaje...
-          </p>
+          <p id="modalMessage" class="text-sm sm:text-base leading-relaxed text-hotChocolate font-medium whitespace-pre-line text-left"></p>
 
-          <!-- Dinámica interactiva exclusiva del Día 5: Moneda Cara o Cruz -->
+          <!-- Día 5: Moneda -->
           <div id="coinGameContainer" class="hidden pt-3 pb-1 px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3">
             <div class="flex items-center justify-center gap-4 text-xs font-semibold">
-              <span class="px-2.5 py-1 rounded-full bg-merryMint/25 text-freshPine border border-merryMint/40">
-                Cruz = Eliges tú
-              </span>
-              <span class="px-2.5 py-1 rounded-full bg-christmasRed/15 text-christmasRed border border-christmasRed/30">
-                Cara = Elijo yo
-              </span>
+              <span class="px-2.5 py-1 rounded-full bg-merryMint/25 text-freshPine border border-merryMint/40">Cruz = Eliges tú</span>
+              <span class="px-2.5 py-1 rounded-full bg-christmasRed/15 text-christmasRed border border-christmasRed/30">Cara = Elijo yo</span>
             </div>
 
             <div class="py-2">
               <div class="coin-stage">
                 <div id="coinBounceWrapper" class="coin-bounce-wrapper">
                   <div id="coin3d" class="coin-3d">
-                    <!-- Lado CARA -->
                     <div class="coin-face coin-face-cara">
                       <svg class="w-10 h-10 mb-0.5 text-snowfall drop-shadow" viewBox="0 0 64 64" fill="currentColor">
                         <polygon points="32,6 39,23 58,25 43,37 48,55 32,45 16,55 21,37 6,25 25,23" />
                       </svg>
                       <span class="font-serif font-bold text-sm tracking-widest uppercase">Cara</span>
                     </div>
-                    <!-- Lado CRUZ -->
                     <div class="coin-face coin-face-cruz">
                       <svg class="w-10 h-10 mb-0.5 text-snowfall drop-shadow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
                         <path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49" />
@@ -898,7 +937,7 @@
             </button>
           </div>
 
-          <!-- Dinámica interactiva exclusiva del Día 6: Rompecabezas del amor -->
+          <!-- Día 6: Rompecabezas -->
           <div id="puzzleGameContainer" class="hidden pt-3 pb-3 px-3 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3">
             <div class="flex items-center justify-between gap-2 text-xs font-semibold text-hotChocolate">
               <span id="puzzleStatusText" class="text-left">Toca dos piezas para intercambiarlas</span>
@@ -908,15 +947,12 @@
               </button>
             </div>
 
-            <!-- Vista previa opcional de guía -->
             <div id="puzzleGuideWrapper" class="hidden mx-auto max-w-[210px] bg-white p-1.5 rounded-xl border border-hotChocolate/30 shadow">
               <img id="puzzleGuideImg" src="" alt="Guía del rompecabezas" class="w-full h-auto rounded-lg" />
             </div>
 
-            <!-- Tablero 3x3 -->
             <div id="puzzleBoard" class="puzzle-board"></div>
 
-            <!-- Mensaje al completar el rompecabezas -->
             <div id="puzzleSolvedBox" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3 shadow-sm">
               <p class="font-serif text-lg font-bold text-christmasRed">¡Lo armaste, mi amor! ♥</p>
               <p class="text-xs sm:text-sm text-hotChocolate font-medium mt-0.5">
@@ -925,7 +961,55 @@
             </div>
           </div>
 
-          <!-- Enlace o canción opcional si Gera lo agregó -->
+          <!-- Día 7: Laberinto navideño 21x21 -->
+          <div id="mazeGameContainer" class="hidden pt-3 pb-3 px-3 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-hotChocolate">
+              <span id="mazeMovesText">Pasos: 0</span>
+              <button id="resetMazeBtn" type="button"
+                      class="px-2.5 py-1 rounded-lg bg-snowfall hover:bg-merryMint hover:text-snowfall text-hotChocolate border border-hotChocolate/30 transition cursor-pointer">
+                Reiniciar
+              </button>
+            </div>
+
+            <div class="maze-board-wrap">
+              <div id="mazeGrid" class="maze-grid" aria-label="Laberinto navideño"></div>
+            </div>
+
+            <div id="mazeControlsBox" class="flex flex-col items-center gap-1 pt-1">
+              <button type="button" data-maze-dir="up" aria-label="Mover arriba" class="dpad-btn">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                </svg>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-maze-dir="left" aria-label="Mover izquierda" class="dpad-btn">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button type="button" data-maze-dir="down" aria-label="Mover abajo" class="dpad-btn">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <button type="button" data-maze-dir="right" aria-label="Mover derecha" class="dpad-btn">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-[11px] text-hotChocolate/75 mt-0.5">
+                Usa las flechas o toca el camino junto a Rodolfo
+              </p>
+            </div>
+
+            <div id="mazeSolvedBox" class="hidden rounded-xl bg-snowfall border-2 border-christmasRed p-3.5 shadow-md">
+              <p class="font-serif text-base sm:text-lg font-bold text-christmasRed leading-snug">
+                Gracias por llevar a Rodolfo al trineo de Santa, por tu esfuerzo tu premio será un besito ♥
+              </p>
+            </div>
+          </div>
+
           <div id="modalLinkContainer" class="hidden pt-2">
             <a id="modalExtraLink" href="#" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-merryMint hover:bg-freshPine text-snowfall text-xs sm:text-sm font-semibold transition shadow">
@@ -951,10 +1035,6 @@
     </div>
   </div>
 
-
-  <!-- =====================================================================
-       JAVASCRIPT: MATRIZ EXACTA 24 CASILLAS, ANIMACIÓN ÁRBOL, RELOJ Y FECHAS
-       ===================================================================== -->
   <script>
     (function () {
       'use strict';
@@ -962,10 +1042,8 @@
       const STORAGE_OPENED_KEY = 'adviento_gera_mariecito_opened_v2';
       const STORAGE_DAY5_COIN_KEY = 'adviento_gera_mariecito_day5_coin_v1';
       const STORAGE_DAY6_PUZZLE_KEY = 'adviento_gera_mariecito_day6_puzzle_v1';
+      const STORAGE_DAY7_MAZE_KEY = 'adviento_gera_mariecito_day7_maze_21_v1';
 
-      /* -------------------------------------------------------------------
-         1. CONTENIDO DE LOS 24 DÍAS DE DICIEMBRE
-         ------------------------------------------------------------------- */
       const DEFAULT_SURPRISES = {
         1: {
           title: '1 de Diciembre',
@@ -1025,7 +1103,7 @@ Con todo mi amor gera.`,
         4:  { title: 'Mistletoe — Justin Bieber ♡', message: 'Siento que esta canción nos queda demasiado bien, porque si de algo estoy segura es de que mi parte favorita de la Navidad siempre va a ser tenerte a ti. Y si pudiera elegir con quién pasar todas las Navidades de mi vida, te elegiría a ti una y mil veces.', image: '', caption: '', link: 'https://youtu.be/LUjn3RpkcKY' },
         5:  { title: 'Día de juegos', message: 'Primer sábado del mes, una pequeña dinámica para este sábado, al ser navidad los juegos serán de navidad, cruz eliges tu, cara elijo yo, solo se puede aventar la moneda una vez, no seas tramposo te vigilo👀', image: '', caption: '', link: '', isCoinGame: true },
         6:  { title: 'El rompecabezas del amor', message: 'Arma una de mis fotos favorita de nosotros', image: '', caption: '', link: '', isPuzzleGame: true, puzzleImage: '50E533CD-8AB0-4E08-A778-7F067F7D6A98.jpeg' },
-        7:  { title: 'Nuestros momentos juntos', message: 'De todos los recuerdos de este año, mis favoritos son los que tienen tu risa de fondo.', image: '', caption: '', link: '' },
+        7:  { title: 'Laberinto navideño', message: 'Ayuda a Rodolfo que está perdido a llegar al trineo de Santa', image: '', caption: '', link: '', isMazeGame: true },
         8:  { title: 'Un abrazo gigante de oso', message: 'Este boleto equivale a un abrazo largo de esos que reinician el alma y quitan cualquier frío.', image: '', caption: '', link: '' },
         9:  { title: 'Brillas más que las luces', message: 'Ni todas las luces del árbol de Navidad iluminan tanto mi vida como lo haces tú cuando estás cerca.', image: '', caption: '', link: '' },
         10: { title: 'Vale por tu comida favorita', message: 'Hoy no te preocupes por qué comer: yo te invito o te preparo tu platillo favorito con todo mi amor.', image: '', caption: '', link: '' },
@@ -1045,9 +1123,6 @@ Con todo mi amor gera.`,
         24: { title: '¡Feliz Nochebuena, Mariecito!', message: 'Llegamos al día 24. Gracias por cada risa, cada abrazo y cada momento compartido. Eres el mejor regalo de mi vida. ¡Feliz Navidad, mi amor! Con todo mi corazón, Gera.', image: '', caption: '', link: '' }
       };
 
-      /* -------------------------------------------------------------------
-         2. DEFINICIÓN VISUAL DE LAS 24 CASILLAS (CON COORDENADAS EXACTAS)
-         ------------------------------------------------------------------- */
       const TILES_CONFIG = [
         { day: 1,  styleClass: 'bg-freshPine text-snowfall border-2 border-snowfall/25', svgType: 'snowflakeBg', centeredNum: true },
         { day: 2,  styleClass: 'pattern-chevron-red text-snowfall', svgType: 'none', centeredNum: true },
@@ -1075,13 +1150,12 @@ Con todo mi amor gera.`,
         { day: 24, styleClass: 'bg-gradient-to-br from-snowfall via-snowfall to-[#eddcb9] text-christmasRed ring-2 ring-christmasRed shadow-xl', svgType: 'giftBox24', centeredNum: false }
       ];
 
-      /* -------------------------------------------------------------------
-         3. ESTADO Y ALMACENAMIENTO LOCAL
-         ------------------------------------------------------------------- */
       let openedDays = loadJson(STORAGE_OPENED_KEY, []);
       let savedCoinResult = loadJson(STORAGE_DAY5_COIN_KEY, null);
       let isPuzzleSolved = loadJson(STORAGE_DAY6_PUZZLE_KEY, false);
+      let isMazeSolved = loadJson(STORAGE_DAY7_MAZE_KEY, false);
       let isCoinTossing = false;
+      let activeModalDay = null;
       let toastTimeout = null;
 
       function loadJson(key, fallback) {
@@ -1096,26 +1170,18 @@ Con todo mi amor gera.`,
       function saveJson(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-          // Ignorar si localStorage está restringido
-        }
+        } catch (e) {}
       }
 
       function getSurpriseForDay(day) {
         return DEFAULT_SURPRISES[day];
       }
 
-      /* -------------------------------------------------------------------
-         4. VALIDACIÓN DE FECHA (DICIEMBRE DÍA >= NÚMERO DE CASILLA)
-         ------------------------------------------------------------------- */
       function isDayUnlocked(dayNumber) {
         const now = new Date();
         return now.getMonth() === 11 && now.getDate() >= dayNumber;
       }
 
-      /* -------------------------------------------------------------------
-         5. ANIMACIÓN DEL ÁRBOL DE NAVIDAD EN LA PANTALLA PRINCIPAL
-         ------------------------------------------------------------------- */
       function playTreeDecorationAnimation() {
         const garlands = document.querySelectorAll('.tree-garland');
         const ornaments = document.querySelectorAll('.tree-ornament');
@@ -1144,9 +1210,6 @@ Con todo mi amor gera.`,
         }, 2800);
       }
 
-      /* -------------------------------------------------------------------
-         6. NAVEGACIÓN ENTRE PANTALLA PRINCIPAL Y CALENDARIO
-         ------------------------------------------------------------------- */
       const welcomeScreen = document.getElementById('welcomeScreen');
       const calendarScreen = document.getElementById('calendarScreen');
       const openDoorBtn = document.getElementById('openDoorBtn');
@@ -1176,170 +1239,43 @@ Con todo mi amor gera.`,
 
       document.getElementById('replayTreeBtn').addEventListener('click', playTreeDecorationAnimation);
 
-      /* -------------------------------------------------------------------
-         7. ILUSTRACIONES SVG PARA LAS CASILLAS
-         ------------------------------------------------------------------- */
       function getTileIllustrationSvg(type) {
         switch (type) {
           case 'snowflakeBg':
-            return `
-              <svg class="w-16 h-16 sm:w-20 sm:h-20 opacity-30 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round">
-                <path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52"/>
-                <path d="M25 11l7 7 7-7M25 53l7-7 7 7M11 25l7 7-7 7M53 25l-7 7 7 7"/>
-              </svg>`;
+            return `<svg class="w-16 h-16 sm:w-20 sm:h-20 opacity-30 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round"><path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52"/><path d="M25 11l7 7 7-7M25 53l7-7 7 7M11 25l7 7-7 7M53 25l-7 7 7 7"/></svg>`;
           case 'starsBg':
-            return `
-              <svg class="w-full h-full opacity-45 pointer-events-none" viewBox="0 0 180 90" fill="none">
-                <path d="M28 20 L30 26 L36 28 L30 30 L28 36 L26 30 L20 28 L26 26 Z" fill="#FCF1DB"/>
-                <path d="M150 22 L152 27 L157 29 L152 31 L150 36 L148 31 L143 29 L148 27 Z" fill="#FCF1DB"/>
-                <path d="M44 64 L45.5 68 L49.5 69.5 L45.5 71 L44 75 L42.5 71 L38.5 69.5 L42.5 68 Z" fill="#FCF1DB"/>
-                <path d="M138 60 L139.5 64 L143.5 65.5 L139.5 67 L138 71 L136.5 67 L132.5 65.5 L136.5 64 Z" fill="#FCF1DB"/>
-                <circle cx="62" cy="24" r="1.6" fill="#7B925E"/>
-                <circle cx="118" cy="24" r="1.6" fill="#7B925E"/>
-                <circle cx="68" cy="68" r="1.6" fill="#7B925E"/>
-                <circle cx="112" cy="68" r="1.6" fill="#7B925E"/>
-              </svg>`;
+            return `<svg class="w-full h-full opacity-45 pointer-events-none" viewBox="0 0 180 90" fill="none"><path d="M28 20 L30 26 L36 28 L30 30 L28 36 L26 30 L20 28 L26 26 Z" fill="#FCF1DB"/><path d="M150 22 L152 27 L157 29 L152 31 L150 36 L148 31 L143 29 L148 27 Z" fill="#FCF1DB"/><path d="M44 64 L45.5 68 L49.5 69.5 L45.5 71 L44 75 L42.5 71 L38.5 69.5 L42.5 68 Z" fill="#FCF1DB"/><path d="M138 60 L139.5 64 L143.5 65.5 L139.5 67 L138 71 L136.5 67 L132.5 65.5 L136.5 64 Z" fill="#FCF1DB"/><circle cx="62" cy="24" r="1.6" fill="#7B925E"/><circle cx="118" cy="24" r="1.6" fill="#7B925E"/><circle cx="68" cy="68" r="1.6" fill="#7B925E"/><circle cx="112" cy="68" r="1.6" fill="#7B925E"/></svg>`;
           case 'gingerbread':
-            return `
-              <svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto" viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="17" r="9" fill="#563A25"/>
-                <path d="M16 30c0-3 3-5 6-5h20c3 0 6 2 6 5s-2 5-5 5h-4v8l5 11c1 2 0 5-2 6s-5 0-6-2l-4-9-4 9c-1 2-4 3-6 2s-3-4-2-6l5-11v-8h-4c-3 0-5-2-5-5z" fill="#563A25"/>
-                <circle cx="29" cy="15" r="1.4" fill="#FCF1DB"/>
-                <circle cx="35" cy="15" r="1.4" fill="#FCF1DB"/>
-                <path d="M29 19q3 3 6 0" stroke="#FCF1DB" stroke-width="1.5" stroke-linecap="round"/>
-                <circle cx="32" cy="31" r="1.8" fill="#7F1A1C"/>
-                <circle cx="32" cy="37" r="1.8" fill="#7B925E"/>
-              </svg>`;
+            return `<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="17" r="9" fill="#563A25"/><path d="M16 30c0-3 3-5 6-5h20c3 0 6 2 6 5s-2 5-5 5h-4v8l5 11c1 2 0 5-2 6s-5 0-6-2l-4-9-4 9c-1 2-4 3-6 2s-3-4-2-6l5-11v-8h-4c-3 0-5-2-5-5z" fill="#563A25"/><circle cx="29" cy="15" r="1.4" fill="#FCF1DB"/><circle cx="35" cy="15" r="1.4" fill="#FCF1DB"/><path d="M29 19q3 3 6 0" stroke="#FCF1DB" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="31" r="1.8" fill="#7F1A1C"/><circle cx="32" cy="37" r="1.8" fill="#7B925E"/></svg>`;
           case 'stockings':
-            return `
-              <svg class="w-full h-full" viewBox="0 0 100 170" fill="none">
-                <g transform="translate(50, 14) rotate(12)">
-                  <rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/>
-                  <path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/>
-                </g>
-                <g transform="translate(14, 96) rotate(-14)">
-                  <rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/>
-                  <path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/>
-                </g>
-              </svg>`;
+            return `<svg class="w-full h-full" viewBox="0 0 100 170" fill="none"><g transform="translate(50, 14) rotate(12)"><rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/><path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/></g><g transform="translate(14, 96) rotate(-14)"><rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/><path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/></g></svg>`;
           case 'bauble':
-            return `
-              <svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none">
-                <rect x="28" y="8" width="8" height="6" rx="2" fill="#563A25"/>
-                <circle cx="32" cy="36" r="20" fill="#FCF1DB"/>
-                <path d="M13 32h38v8H13z" fill="#563A25" opacity="0.25"/>
-                <circle cx="25" cy="36" r="2.2" fill="#7F1A1C"/>
-                <circle cx="39" cy="36" r="2.2" fill="#7F1A1C"/>
-              </svg>`;
+            return `<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><rect x="28" y="8" width="8" height="6" rx="2" fill="#563A25"/><circle cx="32" cy="36" r="20" fill="#FCF1DB"/><path d="M13 32h38v8H13z" fill="#563A25" opacity="0.25"/><circle cx="25" cy="36" r="2.2" fill="#7F1A1C"/><circle cx="39" cy="36" r="2.2" fill="#7F1A1C"/></svg>`;
           case 'star':
-            return `
-              <svg class="w-12 h-12 sm:w-14 sm:h-14 opacity-95" viewBox="0 0 64 64" fill="none">
-                <polygon points="32,6 39,23 58,25 43,37 48,55 32,45 16,55 21,37 6,25 25,23" fill="#FCF1DB"/>
-              </svg>`;
+            return `<svg class="w-12 h-12 sm:w-14 sm:h-14 opacity-95" viewBox="0 0 64 64" fill="none"><polygon points="32,6 39,23 58,25 43,37 48,55 32,45 16,55 21,37 6,25 25,23" fill="#FCF1DB"/></svg>`;
           case 'bow':
-            return `
-              <svg class="w-20 h-14 mx-auto" viewBox="0 0 96 64" fill="none">
-                <path d="M48 32 L20 14 C14 22 14 42 20 50 Z" fill="#7F1A1C"/>
-                <path d="M48 32 L76 14 C82 22 82 42 76 50 Z" fill="#7F1A1C"/>
-                <path d="M44 35 L30 58 L39 58 L48 40 L57 58 L66 58 L52 35 Z" fill="#7F1A1C"/>
-                <rect x="42" y="25" width="12" height="14" rx="4" fill="#563A25"/>
-              </svg>`;
-          case 'greeting':
-            return `
-              <div class="w-full h-full flex items-center justify-center pl-4">
-                <span class="font-serif italic text-base sm:text-xl text-snowfall/95 text-center leading-tight">
-                  Felices<br/>Fiestas
-                </span>
-              </div>`;
+            return `<svg class="w-20 h-14 mx-auto" viewBox="0 0 96 64" fill="none"><path d="M48 32 L20 14 C14 22 14 42 20 50 Z" fill="#7F1A1C"/><path d="M48 32 L76 14 C82 22 82 42 76 50 Z" fill="#7F1A1C"/><path d="M44 35 L30 58 L39 58 L48 40 L57 58 L66 58 L52 35 Z" fill="#7F1A1C"/><rect x="42" y="25" width="12" height="14" rx="4" fill="#563A25"/></svg>`;
           case 'xmasTag':
-            return `
-              <span class="font-serif italic text-base sm:text-lg text-snowfall/95 mt-auto">
-                Navidad
-              </span>`;
+            return `<span class="font-serif italic text-base sm:text-lg text-snowfall/95 mt-auto">Navidad</span>`;
           case 'spiralTree':
-            return `
-              <svg class="w-16 h-28 sm:w-20 sm:h-32 mt-auto mx-auto" viewBox="0 0 80 130" fill="none">
-                <path d="M40 12 C28 24, 52 30, 32 42 C18 50, 62 56, 26 68 C12 74, 68 82, 20 96 C10 100, 72 108, 16 118 L66 118"
-                      stroke="#FCF1DB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>`;
+            return `<svg class="w-16 h-28 sm:w-20 sm:h-32 mt-auto mx-auto" viewBox="0 0 80 130" fill="none"><path d="M40 12 C28 24, 52 30, 32 42 C18 50, 62 56, 26 68 C12 74, 68 82, 20 96 C10 100, 72 108, 16 118 L66 118" stroke="#FCF1DB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
           case 'holly':
-            return `
-              <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none">
-                <path d="M28 32 C16 24, 12 34, 14 42 C22 42, 28 38, 28 32 Z" fill="#7B925E"/>
-                <path d="M36 32 C48 24, 52 34, 50 42 C42 42, 36 38, 36 32 Z" fill="#7B925E"/>
-                <circle cx="32" cy="31" r="3.5" fill="#FCF1DB"/>
-                <circle cx="29" cy="36" r="3.2" fill="#FCF1DB"/>
-                <circle cx="35" cy="36" r="3.2" fill="#FCF1DB"/>
-              </svg>`;
+            return `<svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none"><path d="M28 32 C16 24, 12 34, 14 42 C22 42, 28 38, 28 32 Z" fill="#7B925E"/><path d="M36 32 C48 24, 52 34, 50 42 C42 42, 36 38, 36 32 Z" fill="#7B925E"/><circle cx="32" cy="31" r="3.5" fill="#FCF1DB"/><circle cx="29" cy="36" r="3.2" fill="#FCF1DB"/><circle cx="35" cy="36" r="3.2" fill="#FCF1DB"/></svg>`;
           case 'treeSilhouette':
-            return `
-              <svg class="w-16 h-28 sm:w-20 sm:h-36 mx-auto my-auto" viewBox="0 0 80 140" fill="none">
-                <polygon points="40,12 18,52 28,52 14,86 24,86 10,120 70,120 56,86 66,86 52,52 62,52" fill="#FCF1DB"/>
-                <rect x="34" y="120" width="12" height="12" rx="2" fill="#563A25"/>
-              </svg>`;
+            return `<svg class="w-16 h-28 sm:w-20 sm:h-36 mx-auto my-auto" viewBox="0 0 80 140" fill="none"><polygon points="40,12 18,52 28,52 14,86 24,86 10,120 70,120 56,86 66,86 52,52 62,52" fill="#FCF1DB"/><rect x="34" y="120" width="12" height="12" rx="2" fill="#563A25"/></svg>`;
           case 'bear':
-            return `
-              <svg class="w-12 h-12 sm:w-14 sm:h-14 ml-auto mt-auto" viewBox="0 0 64 64" fill="none">
-                <circle cx="20" cy="20" r="7" fill="#563A25"/>
-                <circle cx="44" cy="20" r="7" fill="#563A25"/>
-                <circle cx="32" cy="34" r="16" fill="#563A25"/>
-                <ellipse cx="32" cy="38" rx="7" ry="5.5" fill="#FCF1DB"/>
-                <circle cx="26" cy="30" r="2" fill="#FCF1DB"/>
-                <circle cx="38" cy="30" r="2" fill="#FCF1DB"/>
-                <circle cx="32" cy="36" r="2.2" fill="#7F1A1C"/>
-              </svg>`;
+            return `<svg class="w-12 h-12 sm:w-14 sm:h-14 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><circle cx="20" cy="20" r="7" fill="#563A25"/><circle cx="44" cy="20" r="7" fill="#563A25"/><circle cx="32" cy="34" r="16" fill="#563A25"/><ellipse cx="32" cy="38" rx="7" ry="5.5" fill="#FCF1DB"/><circle cx="26" cy="30" r="2" fill="#FCF1DB"/><circle cx="38" cy="30" r="2" fill="#FCF1DB"/><circle cx="32" cy="36" r="2.2" fill="#7F1A1C"/></svg>`;
           case 'mittens':
-            return `
-              <svg class="w-24 h-14 sm:w-32 sm:h-16 mx-auto" viewBox="0 0 130 64" fill="none">
-                <path d="M38 34 C54 18, 76 48, 92 32" stroke="#FCF1DB" stroke-width="2.5" stroke-dasharray="4 4"/>
-                <g transform="translate(14, 12)">
-                  <rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/>
-                  <path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/>
-                  <circle cx="5" cy="18" r="4" fill="#7F1A1C"/>
-                </g>
-                <g transform="translate(86, 12)">
-                  <rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/>
-                  <path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/>
-                  <circle cx="27" cy="18" r="4" fill="#7F1A1C"/>
-                </g>
-              </svg>`;
+            return `<svg class="w-24 h-14 sm:w-32 sm:h-16 mx-auto" viewBox="0 0 130 64" fill="none"><path d="M38 34 C54 18, 76 48, 92 32" stroke="#FCF1DB" stroke-width="2.5" stroke-dasharray="4 4"/><g transform="translate(14, 12)"><rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/><path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/><circle cx="5" cy="18" r="4" fill="#7F1A1C"/></g><g transform="translate(86, 12)"><rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/><path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/><circle cx="27" cy="18" r="4" fill="#7F1A1C"/></g></svg>`;
           case 'bellBow':
-            return `
-              <svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none">
-                <circle cx="34" cy="38" r="16" fill="#7B925E"/>
-                <path d="M22 36h24v6H22z" fill="#FCF1DB" opacity="0.65"/>
-                <path d="M34 20 L24 13 L26 22 Z" fill="#7F1A1C"/>
-                <path d="M34 20 L44 13 L42 22 Z" fill="#7F1A1C"/>
-              </svg>`;
+            return `<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><circle cx="34" cy="38" r="16" fill="#7B925E"/><path d="M22 36h24v6H22z" fill="#FCF1DB" opacity="0.65"/><path d="M34 20 L24 13 L26 22 Z" fill="#7F1A1C"/><path d="M34 20 L44 13 L42 22 Z" fill="#7F1A1C"/></svg>`;
           case 'giftBox24':
-            return `
-              <div class="w-full h-full flex flex-col justify-between">
-                <div class="mt-1">
-                  <span class="inline-block px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[11px] font-bold uppercase tracking-wider">
-                    Nochebuena
-                  </span>
-                  <p class="font-serif italic text-xs sm:text-base text-hotChocolate font-semibold leading-tight mt-1">
-                    Gran regalo de Navidad
-                  </p>
-                </div>
-                <svg class="w-16 h-16 sm:w-24 sm:h-24 ml-auto mt-auto drop-shadow-md" viewBox="0 0 80 80" fill="none">
-                  <rect x="14" y="32" width="52" height="38" rx="6" fill="#7B925E"/>
-                  <rect x="10" y="23" width="60" height="11" rx="4" fill="#563A25"/>
-                  <rect x="36" y="23" width="8" height="47" fill="#7F1A1C"/>
-                  <rect x="14" y="47" width="52" height="7" fill="#7F1A1C" opacity="0.85"/>
-                  <path d="M40 23 C28 9, 18 18, 30 23 Z" fill="#7F1A1C"/>
-                  <path d="M40 23 C52 9, 62 18, 50 23 Z" fill="#7F1A1C"/>
-                  <circle cx="40" cy="22" r="4.5" fill="#FCF1DB" stroke="#7F1A1C" stroke-width="2"/>
-                </svg>
-              </div>`;
+            return `<div class="w-full h-full flex flex-col justify-between"><div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[11px] font-bold uppercase tracking-wider">Nochebuena</span><p class="font-serif italic text-xs sm:text-base text-hotChocolate font-semibold leading-tight mt-1">Gran regalo de Navidad</p></div><svg class="w-16 h-16 sm:w-24 sm:h-24 ml-auto mt-auto drop-shadow-md" viewBox="0 0 80 80" fill="none"><rect x="14" y="32" width="52" height="38" rx="6" fill="#7B925E"/><rect x="10" y="23" width="60" height="11" rx="4" fill="#563A25"/><rect x="36" y="23" width="8" height="47" fill="#7F1A1C"/><rect x="14" y="47" width="52" height="7" fill="#7F1A1C" opacity="0.85"/><path d="M40 23 C28 9, 18 18, 30 23 Z" fill="#7F1A1C"/><path d="M40 23 C52 9, 62 18, 50 23 Z" fill="#7F1A1C"/><circle cx="40" cy="22" r="4.5" fill="#FCF1DB" stroke="#7F1A1C" stroke-width="2"/></svg></div>`;
           default:
             return '';
         }
       }
 
-      /* -------------------------------------------------------------------
-         8. RENDERIZADO DE LAS 24 CASILLAS EN LA MATRIZ EXACTA SIN HUECOS
-         ------------------------------------------------------------------- */
       const adventGrid = document.getElementById('adventGrid');
 
       function renderCalendarGrid() {
@@ -1372,22 +1308,10 @@ Con todo mi amor gera.`,
                 : 'font-serif font-bold text-lg sm:text-2xl leading-none z-10');
 
           const statusBadge = isOpened
-            ? `<span class="absolute top-2 right-2 z-20 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-freshPine/90 text-snowfall text-[9px] sm:text-[10px] font-semibold border border-snowfall/35 shadow">
-                 <svg class="w-2.5 h-2.5 text-merryMint" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                 </svg>
-                 <span>Abierta</span>
-               </span>`
+            ? `<span class="absolute top-2 right-2 z-20 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-freshPine/90 text-snowfall text-[9px] sm:text-[10px] font-semibold border border-snowfall/35 shadow"><svg class="w-2.5 h-2.5 text-merryMint" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Abierta</span></span>`
             : (!unlocked
-                ? `<span class="absolute top-2 right-2 z-20 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-freshPine/45 backdrop-blur-[2px] flex items-center justify-center opacity-75">
-                     <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-snowfall" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                       <rect x="4" y="11" width="16" height="10" rx="2"></rect>
-                       <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-                     </svg>
-                   </span>`
-                : `<span class="absolute top-2 right-2 z-20 px-1.5 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow animate-pulse">
-                     ¡Hoy!
-                   </span>`);
+                ? `<span class="absolute top-2 right-2 z-20 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-freshPine/45 backdrop-blur-[2px] flex items-center justify-center opacity-75"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-snowfall" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>`
+                : `<span class="absolute top-2 right-2 z-20 px-1.5 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow animate-pulse">¡Hoy!</span>`);
 
           const illustrationHtml = getTileIllustrationSvg(tile.svgType);
 
@@ -1416,9 +1340,6 @@ Con todo mi amor gera.`,
         });
       }
 
-      /* -------------------------------------------------------------------
-         9. CLIC EN CASILLA (BLOQUEO POR FECHA Y APERTURA PERMANENTE)
-         ------------------------------------------------------------------- */
       function handleTileClick(day, buttonEl) {
         if (!isDayUnlocked(day)) {
           buttonEl.classList.remove('tile-shake');
@@ -1437,9 +1358,6 @@ Con todo mi amor gera.`,
         openSurpriseModal(day);
       }
 
-      /* -------------------------------------------------------------------
-         10. TOAST DE AVISO
-         ------------------------------------------------------------------- */
       const toastBanner = document.getElementById('toastBanner');
       const toastMessage = document.getElementById('toastMessage');
 
@@ -1455,9 +1373,6 @@ Con todo mi amor gera.`,
         }, 3400);
       }
 
-      /* -------------------------------------------------------------------
-         11. DINÁMICA DE MONEDA (DÍA 5) + ROMPECABEZAS (DÍA 6) + MODAL
-         ------------------------------------------------------------------- */
       const surpriseModal = document.getElementById('surpriseModal');
       const modalDayBadge = document.getElementById('modalDayBadge');
       const modalDayTitle = document.getElementById('modalDayTitle');
@@ -1470,7 +1385,6 @@ Con todo mi amor gera.`,
       const modalExtraLink = document.getElementById('modalExtraLink');
       const modalIllustration = document.getElementById('modalIllustration');
 
-      // Elementos Día 5 (Moneda)
       const coinGameContainer = document.getElementById('coinGameContainer');
       const coinBounceWrapper = document.getElementById('coinBounceWrapper');
       const coin3d = document.getElementById('coin3d');
@@ -1479,7 +1393,6 @@ Con todo mi amor gera.`,
       const coinResultDesc = document.getElementById('coinResultDesc');
       const flipCoinBtn = document.getElementById('flipCoinBtn');
 
-      // Elementos Día 6 (Rompecabezas)
       const puzzleGameContainer = document.getElementById('puzzleGameContainer');
       const puzzleBoard = document.getElementById('puzzleBoard');
       const puzzleStatusText = document.getElementById('puzzleStatusText');
@@ -1491,6 +1404,74 @@ Con todo mi amor gera.`,
       let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
       let selectedPieceIdx = null;
       let currentPuzzleImageUrl = '';
+
+      const mazeGameContainer = document.getElementById('mazeGameContainer');
+      const mazeGridEl = document.getElementById('mazeGrid');
+      const mazeMovesText = document.getElementById('mazeMovesText');
+      const resetMazeBtn = document.getElementById('resetMazeBtn');
+      const mazeControlsBox = document.getElementById('mazeControlsBox');
+      const mazeSolvedBox = document.getElementById('mazeSolvedBox');
+
+      // Laberinto 21x21 difícil con bifurcaciones, callejones sin salida y ruta verificada (1,1) -> (19,19)
+      const MAZE_LAYOUT = [
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+        [1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1],
+        [1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1],
+        [1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1],
+        [1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,1],
+        [1,1,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,1,1,0,1],
+        [1,0,0,0,1,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1],
+        [1,0,1,0,1,0,1,1,1,1,1,1,1,0,1,0,1,1,1,1,1],
+        [1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1],
+        [1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,0,1],
+        [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1,0,1],
+        [1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,0,1],
+        [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,1],
+        [1,0,1,0,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1],
+        [1,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1],
+        [1,0,1,1,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1],
+        [1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,0,1],
+        [1,1,1,1,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1,1,1],
+        [1,0,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1],
+        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+      ];
+      const MAZE_START = { r: 1, c: 1 };
+      const MAZE_GOAL = { r: 19, c: 19 };
+      let rudolphPos = { r: 1, c: 1 };
+      let mazeStepDirs = new Map([['1,1', 'right']]);
+      let mazeMoves = 0;
+
+      function getHoofPrintsSvg(dir) {
+        const angleMap = { up: 0, right: 90, down: 180, left: 270 };
+        const deg = angleMap[dir] || 0;
+        return `
+          <svg class="hoof-prints w-full h-full p-[2px]" style="transform: rotate(${deg}deg)" viewBox="0 0 24 24" fill="none">
+            <path d="M7.5 4.5 C6 4.5 5.5 7 6 9 C6.5 9.6 7.5 9 7.5 7.5 C7.5 9 8.5 9.6 9 9 C9.5 7 9 4.5 7.5 4.5 Z" fill="#8c5e3c" opacity="0.75"/>
+            <path d="M16.5 13.5 C15 13.5 14.5 16 15 18 C15.5 18.6 16.5 18 16.5 16.5 C16.5 18 17.5 18.6 18 18 C18.5 16 18 13.5 16.5 13.5 Z" fill="#8c5e3c" opacity="0.75"/>
+          </svg>`;
+      }
+
+      const RUDOLPH_SVG = `
+        <svg class="rudolph-sprite w-full h-full" viewBox="0 0 36 36" fill="none">
+          <path d="M12 11 L9 4 M9 7 L6 6 M24 11 L27 4 M27 7 L30 6" stroke="#563A25" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="8.5" cy="14" rx="3" ry="1.8" transform="rotate(-20 8.5 14)" fill="#8c5e3c"/>
+          <ellipse cx="27.5" cy="14" rx="3" ry="1.8" transform="rotate(20 27.5 14)" fill="#8c5e3c"/>
+          <ellipse cx="18" cy="20" rx="9.5" ry="9" fill="#9c6b43" stroke="#563A25" stroke-width="1.3"/>
+          <ellipse cx="18" cy="23.5" rx="6" ry="4.5" fill="#d8b68c"/>
+          <circle cx="14.5" cy="18" r="1.5" fill="#192B23"/>
+          <circle cx="21.5" cy="18" r="1.5" fill="#192B23"/>
+          <circle cx="18" cy="22.5" r="3.4" fill="#dc2626"/>
+          <circle cx="17" cy="21.5" r="1.1" fill="#FCF1DB"/>
+        </svg>`;
+
+      const SLEIGH_SVG = `
+        <svg class="w-full h-full p-[1px]" viewBox="0 0 36 36" fill="none">
+          <circle cx="14" cy="14" r="5" fill="#563A25"/>
+          <rect x="18" y="11" width="5" height="5" rx="1" fill="#FCF1DB"/>
+          <path d="M7 17 H26 C29 17 30 21 27 23 H11 C8 23 7 20 7 17 Z" fill="#7F1A1C" stroke="#FCF1DB" stroke-width="1"/>
+          <path d="M6 27 H29 C31 27 32 25 31 23 M12 23 V27 M23 23 V27" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
 
       function showCoinOutcome(outcome, animatePop) {
         coinResultBox.classList.remove('hidden', 'result-pop');
@@ -1562,7 +1543,6 @@ Con todo mi amor gera.`,
         }, 2250);
       });
 
-      /* Lógica del rompecabezas 3x3 (Día 6) */
       function shufflePuzzleOrder() {
         const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8];
         do {
@@ -1666,6 +1646,143 @@ Con todo mi amor gera.`,
         }
       });
 
+      function getStepDirectionName(dr, dc) {
+        if (dr === -1) return 'up';
+        if (dr === 1) return 'down';
+        if (dc === -1) return 'left';
+        return 'right';
+      }
+
+      function renderMazeBoard() {
+        mazeGridEl.innerHTML = '';
+        mazeMovesText.textContent = isMazeSolved
+          ? '¡Meta alcanzada!'
+          : `Pasos: ${mazeMoves}`;
+
+        for (let r = 0; r < MAZE_LAYOUT.length; r++) {
+          for (let c = 0; c < MAZE_LAYOUT[r].length; c++) {
+            const cell = document.createElement('div');
+            const isWall = MAZE_LAYOUT[r][c] === 1;
+            const isRudolph = rudolphPos.r === r && rudolphPos.c === c;
+            const isGoal = MAZE_GOAL.r === r && MAZE_GOAL.c === c;
+            const isNeighbor = !isWall && !isMazeSolved &&
+              (Math.abs(rudolphPos.r - r) + Math.abs(rudolphPos.c - c) === 1);
+
+            if (isWall) {
+              cell.className = 'maze-cell maze-wall';
+            } else if (isGoal) {
+              cell.className = 'maze-cell maze-goal' + (isNeighbor ? ' is-neighbor' : '');
+              cell.innerHTML = isRudolph ? RUDOLPH_SVG : SLEIGH_SVG;
+            } else {
+              const key = `${r},${c}`;
+              const stepDir = mazeStepDirs.get(key);
+              cell.className = 'maze-cell maze-path' + (isNeighbor ? ' is-neighbor' : '');
+              if (isRudolph) {
+                cell.innerHTML = RUDOLPH_SVG;
+              } else if (stepDir) {
+                cell.innerHTML = getHoofPrintsSvg(stepDir);
+              }
+            }
+
+            if (isNeighbor) {
+              cell.addEventListener('click', () => {
+                moveRudolph(r - rudolphPos.r, c - rudolphPos.c);
+              });
+            }
+
+            mazeGridEl.appendChild(cell);
+          }
+        }
+      }
+
+      function moveRudolph(dr, dc) {
+        if (isMazeSolved) return;
+        const nr = rudolphPos.r + dr;
+        const nc = rudolphPos.c + dc;
+
+        if (
+          nr < 0 || nr >= MAZE_LAYOUT.length ||
+          nc < 0 || nc >= MAZE_LAYOUT[0].length ||
+          MAZE_LAYOUT[nr][nc] === 1
+        ) {
+          return;
+        }
+
+        const dirName = getStepDirectionName(dr, dc);
+        mazeStepDirs.set(`${rudolphPos.r},${rudolphPos.c}`, dirName);
+        rudolphPos = { r: nr, c: nc };
+        mazeStepDirs.set(`${nr},${nc}`, dirName);
+        mazeMoves += 1;
+
+        if (nr === MAZE_GOAL.r && nc === MAZE_GOAL.c) {
+          isMazeSolved = true;
+          saveJson(STORAGE_DAY7_MAZE_KEY, true);
+          mazeControlsBox.classList.add('hidden');
+          mazeSolvedBox.classList.remove('hidden', 'result-pop');
+          void mazeSolvedBox.offsetWidth;
+          mazeSolvedBox.classList.add('result-pop');
+        }
+
+        renderMazeBoard();
+      }
+
+      function setupMazeGameUI(forceReset) {
+        if (forceReset) {
+          isMazeSolved = false;
+          saveJson(STORAGE_DAY7_MAZE_KEY, false);
+        }
+
+        if (isMazeSolved) {
+          rudolphPos = { r: MAZE_GOAL.r, c: MAZE_GOAL.c };
+          mazeControlsBox.classList.add('hidden');
+          mazeSolvedBox.classList.remove('hidden');
+        } else {
+          rudolphPos = { r: MAZE_START.r, c: MAZE_START.c };
+          mazeStepDirs = new Map([[`${MAZE_START.r},${MAZE_START.c}`, 'right']]);
+          mazeMoves = 0;
+          mazeControlsBox.classList.remove('hidden');
+          mazeSolvedBox.classList.add('hidden');
+        }
+
+        renderMazeBoard();
+      }
+
+      document.querySelectorAll('[data-maze-dir]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dir = btn.dataset.mazeDir;
+          if (dir === 'up') moveRudolph(-1, 0);
+          else if (dir === 'down') moveRudolph(1, 0);
+          else if (dir === 'left') moveRudolph(0, -1);
+          else if (dir === 'right') moveRudolph(0, 1);
+        });
+      });
+
+      resetMazeBtn.addEventListener('click', () => {
+        setupMazeGameUI(true);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (activeModalDay !== 7 || surpriseModal.classList.contains('hidden')) return;
+        const keyMap = {
+          ArrowUp: [-1, 0],
+          w: [-1, 0],
+          W: [-1, 0],
+          ArrowDown: [1, 0],
+          s: [1, 0],
+          S: [1, 0],
+          ArrowLeft: [0, -1],
+          a: [0, -1],
+          A: [0, -1],
+          ArrowRight: [0, 1],
+          d: [0, 1],
+          D: [0, 1]
+        };
+        if (keyMap[e.key]) {
+          e.preventDefault();
+          moveRudolph(keyMap[e.key][0], keyMap[e.key][1]);
+        }
+      });
+
       function renderModalMediaAndText(data) {
         modalSubtitle.textContent = data.title || '';
 
@@ -1683,7 +1800,7 @@ Con todo mi amor gera.`,
         if (data.message && data.message.trim() !== '') {
           modalMessage.textContent = data.message;
           modalMessage.classList.remove('hidden');
-          if (data.isPuzzleGame) {
+          if (data.isPuzzleGame || data.isMazeGame) {
             modalMessage.classList.remove('text-left');
             modalMessage.classList.add('text-center');
           } else {
@@ -1709,6 +1826,13 @@ Con todo mi amor gera.`,
           puzzleGameContainer.classList.add('hidden');
         }
 
+        if (data.isMazeGame) {
+          mazeGameContainer.classList.remove('hidden');
+          setupMazeGameUI(false);
+        } else {
+          mazeGameContainer.classList.add('hidden');
+        }
+
         if (data.link && data.link.trim() !== '') {
           modalExtraLink.href = data.link.trim();
           modalLinkContainer.classList.remove('hidden');
@@ -1718,6 +1842,7 @@ Con todo mi amor gera.`,
       }
 
       function openSurpriseModal(day) {
+        activeModalDay = day;
         const data = getSurpriseForDay(day);
         const tileConfig = TILES_CONFIG.find(t => t.day === day);
 
@@ -1738,6 +1863,7 @@ Con todo mi amor gera.`,
       }
 
       function closeSurpriseModal() {
+        activeModalDay = null;
         surpriseModal.classList.add('hidden');
         surpriseModal.classList.remove('flex');
       }
@@ -1748,9 +1874,6 @@ Con todo mi amor gera.`,
         if (e.target === surpriseModal) closeSurpriseModal();
       });
 
-      /* -------------------------------------------------------------------
-         12. RELOJ CUENTA REGRESIVA PARA NAVIDAD (25 DE DICIEMBRE)
-         ------------------------------------------------------------------- */
       const cdDays = document.getElementById('cdDays');
       const cdHours = document.getElementById('cdHours');
       const cdMinutes = document.getElementById('cdMinutes');
@@ -1782,9 +1905,6 @@ Con todo mi amor gera.`,
         if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
       }
 
-      /* -------------------------------------------------------------------
-         13. NIEVE SUAVE EN EL FONDO
-         ------------------------------------------------------------------- */
       function initSnowfall() {
         const canvas = document.getElementById('snowCanvas');
         if (!canvas) return;
@@ -1828,16 +1948,12 @@ Con todo mi amor gera.`,
         drawSnow();
       }
 
-      /* -------------------------------------------------------------------
-         14. MÚSICA DE FONDO AUTOMÁTICA EN BUCLE (YOUTUBE IFRAME API)
-         ------------------------------------------------------------------- */
       const musicToggleBtns = document.querySelectorAll('[data-music-toggle]');
       const musicBarsList = document.querySelectorAll('[data-music-bars]');
       const musicLabelsList = document.querySelectorAll('[data-music-label]');
       let ytPlayer = null;
       let ytReady = false;
       let isMusicPlaying = false;
-      let userInteracted = false;
 
       function updateMusicUI(playing) {
         isMusicPlaying = playing;
@@ -1851,7 +1967,6 @@ Con todo mi amor gera.`,
       }
 
       function ensureMusicPlaying() {
-        userInteracted = true;
         if (!ytPlayer || !ytReady) {
           updateMusicUI(false);
           showToast('La canción todavía está cargando. Espera un momento y toca “Snow Flower”.');
@@ -1925,9 +2040,6 @@ Con todo mi amor gera.`,
         });
       });
 
-      /* -------------------------------------------------------------------
-         15. INICIALIZACIÓN
-         ------------------------------------------------------------------- */
       window.addEventListener('load', () => {
         playTreeDecorationAnimation();
         renderCalendarGrid();
