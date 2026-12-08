@@ -37,7 +37,7 @@ sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
 --fresh-pine: #192B23;
 --hot-chocolate: #563A25;
 }
-￼ {
+* {
 box-sizing: border-box;
 -webkit-tap-highlight-color: transparent;
 }
@@ -57,7 +57,7 @@ z-index: 1;
 }
 /* =====================================================================
 ANIMACIONES DEL ÁRBOL EN LA PANTALLA PRINCIPAL
-===================================================================== /
+===================================================================== */
 .tree-ornament {
 opacity: 0;
 transform-box: fill-box;
@@ -113,9 +113,9 @@ animation: starPulse 2.8s infinite ease-in-out;
 0%, 100% { filter: drop-shadow(0 0 6px rgba(252, 241, 219, 0.65)); }
 50% { filter: drop-shadow(0 0 15px rgba(252, 241, 219, 1)); }
 }
-/ =====================================================================
+/* =====================================================================
 ANIMACIÓN DE LA PUERTA NAVIDEÑA
-===================================================================== /
+===================================================================== */
 .door-wrapper {
 perspective: 1100px;
 cursor: pointer;
@@ -146,9 +146,9 @@ opacity: 1;
 .knock-hint {
 animation: knockPulse 2.2s infinite ease-in-out;
 }
-/ =====================================================================
+/* =====================================================================
 CUADRÍCULA BENTO EXACTA (RECTÁNGULO 100% CERRADO SIN HUECOS)
-===================================================================== /
+===================================================================== */
 .bento-calendar-grid {
 display: grid;
 grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -213,9 +213,9 @@ gap: 0.75rem;
 .tile-pos-20 { grid-column: 3 / 6; grid-row: 5 / 6; }
 .tile-pos-24 { grid-column: 7 / 9; grid-row: 4 / 6; }
 }
-/ =====================================================================
+/* =====================================================================
 PATRONES DECORATIVOS (EXCLUSIVOS CON LA PALETA DE 5 COLORES)
-===================================================================== /
+===================================================================== */
 .pattern-stripes-mint {
 background-color: #FCF1DB;
 background-image: repeating-linear-gradient(
@@ -321,9 +321,9 @@ animation: musicBarBounce 0.9s infinite ease-in-out;
 animation: none;
 transform: scaleY(0.35);
 }
-/ =====================================================================
+/* =====================================================================
 MONEDA 3D ANIMADA PARA EL DÍA 5 (CARA O CRUZ)
-===================================================================== /
+===================================================================== */
 .coin-stage {
 perspective: 900px;
 width: 124px;
@@ -386,9 +386,9 @@ transform: rotateY(180deg);
 .result-pop {
 animation: resultPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
-/ =====================================================================
+/* =====================================================================
 ROMPECABEZAS INTERACTIVO 3x3 PARA EL DÍA 6
-===================================================================== /
+===================================================================== */
 .puzzle-board {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
@@ -445,9 +445,9 @@ pointer-events: none;
 .puzzle-board.is-solved .puzzle-piece.is-correct-hint::after {
 display: none;
 }
-/ =====================================================================
+/* =====================================================================
 LABERINTO NAVIDEÑO 21x21 PARA EL DÍA 7 (RODOLFO -> TRINEO DE SANTA)
-===================================================================== /
+===================================================================== */
 .maze-board-wrap {
 width: 100%;
 max-width: 348px;
@@ -530,40 +530,40 @@ background-color: #7F1A1C;
 transform: scale(0.91);
 background-color: #7F1A1C;
 }
-/ =====================================================================
-ADIVINANZA INTERACTIVA PARA EL DÍA 8
+/* =====================================================================
+ADIVINANZA PARA EL DÍA 8
 ===================================================================== */
 .riddle-option-btn {
 width: 100%;
-padding: 0.7rem 1rem;
-border-radius: 0.85rem;
-border: 2px solid rgba(86, 58, 37, 0.28);
+text-align: left;
+padding: 0.7rem 0.95rem;
+border-radius: 0.9rem;
 background-color: #FCF1DB;
 color: #563A25;
+border: 2px solid rgba(86, 58, 37, 0.28);
 font-weight: 600;
 font-size: 0.875rem;
-text-align: center;
-transition: all 0.2s ease;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 0.5rem;
+transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 cursor: pointer;
-box-shadow: 0 2px 6px rgba(86, 58, 37, 0.08);
 }
 .riddle-option-btn:hover:not(:disabled) {
-transform: translateY(-1px);
+transform: translateX(3px);
 border-color: #7F1A1C;
-background-color: #fff9ed;
+background-color: #f7e6c4;
 }
 .riddle-option-btn.is-correct {
 background-color: #7B925E;
 color: #FCF1DB;
 border-color: #192B23;
-font-weight: 700;
-box-shadow: 0 4px 12px rgba(25, 43, 35, 0.25);
 }
 .riddle-option-btn.is-wrong {
-background-color: #7F1A1C;
-color: #FCF1DB;
-border-color: #563A25;
-opacity: 0.85;
+background-color: rgba(127, 26, 28, 0.14);
+color: #7F1A1C;
+border-color: #7F1A1C;
 }
 </style>
 </head>
@@ -730,7 +730,7 @@ PANTALLA 2: CALENDARIO DE ADVIENTO
 <div class="w-full max-w-6xl mx-auto">
 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-snowfall/15">
 <button id="backToDoorBtn" type="button"
-class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-hotChocolate/90 hover:bg-hotChocolate text-snowfall text-xs sm:text-sm font-medium border border-snowfall/20 transition cursor-pointer">
+class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-hotChocolate/90 hover:bg-hotChocolate text-snowfall text-xs sm:text-sm font-medium border border-snowfall/20 transition">
 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
 </svg>
@@ -811,7 +811,7 @@ class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-freshPine/85
 </div>
 </div>
 <button id="closeModalBtn" type="button" aria-label="Cerrar sorpresa"
-class="w-8 h-8 rounded-full bg-hotChocolate/50 hover:bg-hotChocolate text-snowfall flex items-center justify-center transition cursor-pointer">
+class="w-8 h-8 rounded-full bg-hotChocolate/50 hover:bg-hotChocolate text-snowfall flex items-center justify-center transition">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
 </svg>
@@ -933,13 +933,14 @@ Gracias por llevar a Rodolfo al trineo de Santa, por tu esfuerzo tu premio será
 </div>
 </div>
 <!-- Día 8: Adivinanza -->
-<div id="riddleGameContainer" class="hidden pt-3.5 pb-3.5 px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3.5">
-<p class="font-serif text-base sm:text-lg font-bold text-hotChocolate">
-¿Dónde nos dimos nuestro primer beso?
+<div id="riddleGameContainer" class="hidden pt-3 pb-3 px-3 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3 text-left">
+<p id="riddleQuestionText" class="font-serif text-base sm:text-lg font-bold text-christmasRed text-center">
+donde nos dimos nuestro primer beso
 </p>
-<div id="riddleOptionsGrid" class="flex flex-col gap-2 max-w-xs mx-auto"></div>
-<div id="riddleResultBox" class="hidden rounded-xl bg-snowfall border-2 p-3.5 shadow-md">
-<p id="riddleResultText" class="font-serif text-sm sm:text-base font-bold leading-snug"></p>
+<div id="riddleOptionsList" class="space-y-2"></div>
+<div id="riddleFeedbackBox" class="hidden rounded-xl bg-snowfall border-2 border-hotChocolate/30 p-3 shadow-sm text-center">
+<p id="riddleFeedbackTitle" class="font-serif text-base sm:text-lg font-bold text-christmasRed"></p>
+<p id="riddleFeedbackText" class="text-xs sm:text-sm text-hotChocolate font-medium mt-1"></p>
 </div>
 </div>
 <div id="modalLinkContainer" class="hidden pt-2">
@@ -957,7 +958,7 @@ Con todo mi amor, Gera ♥
 </div>
 <div class="pt-1 flex justify-center">
 <button id="confirmCloseModalBtn" type="button"
-class="w-full sm:w-auto px-6 py-2 rounded-xl bg-hotChocolate hover:bg-christmasRed text-snowfall font-medium text-xs sm:text-sm transition shadow cursor-pointer">
+class="w-full sm:w-auto px-6 py-2 rounded-xl bg-hotChocolate hover:bg-christmasRed text-snowfall font-medium text-xs sm:text-sm transition shadow">
 Guardar en mi corazón
 </button>
 </div>
@@ -970,7 +971,7 @@ Guardar en mi corazón
 const STORAGE_OPENED_KEY = 'adviento_gera_mariecito_opened_v2';
 const STORAGE_DAY5_COIN_KEY = 'adviento_gera_mariecito_day5_coin_v1';
 const STORAGE_DAY6_PUZZLE_KEY = 'adviento_gera_mariecito_day6_puzzle_v1';
-const STORAGE_DAY7_MAZE_KEY = 'adviento_gera_mariecito_day7_maze_21_v3';
+const STORAGE_DAY7_MAZE_KEY = 'adviento_gera_mariecito_day7_maze_21_v2';
 const STORAGE_DAY8_RIDDLE_KEY = 'adviento_gera_mariecito_day8_riddle_v1';
 const memoryFallback = {};
 function loadJson(key, fallback) {
@@ -992,21 +993,32 @@ window.localStorage.setItem(key, JSON.stringify(value));
 const DEFAULT_SURPRISES = {
 1: {
 title: '1 de Diciembre',
-message: 'Llegó diciembre, y no puedo evitar sentir emoción al pensar que voy a compartir otro mes contigo. Me gusta pensar que, entre tantas cosas que pasan durante el año, nosotros seguimos aquí, construyendo nuestra propia historia, acumulando recuerdos y encontrando nuevas razones para querernos.\n\nQuiero que este mes sea bonito para ti, que tengas días tranquilos, motivos para sonreír y momentos que te hagan sentir lo mucho que vales. Y, si me lo permites, quiero seguir siendo parte de esos momentos; estar contigo en los días buenos, abrazarte en los difíciles y recordarte siempre que no tienes que enfrentarte a todo tú solito.\n\nA veces me pongo a pensar en todo lo que hemos vivido, en nuestras conversaciones, nuestras tonterías, nuestros momentos de cariño y hasta en esas pequeñas cosas que quizá parecen insignificantes, pero que para mí significan muchísimo. Me doy cuenta de que no necesito que todos los días sean extraordinarios para sentirme afortunada de tenerte. Me basta con saber que existes, que puedo compartir mi vida contigo y que todavía nos quedan tantas cosas por descubrir juntos.\n\nEspero que diciembre nos regale más fotografías mentales, más risas, más besitos, más abrazos que duren un poquito más de lo normal y más momentos en los que podamos mirarnos y pensar: qué bonito es tenernos.\n\nNo sé exactamente qué nos espera en este último mes del año, pero sí sé que quiero vivirlo contigo. Quiero seguir conociéndote, enamorándome de tus pequeñas particularidades y encontrando en ti ese lugar al que siempre me gusta regresar.\n\nGracias por ser mi persona favorita, por formar parte de mi vida y por hacer que incluso los días más comunes tengan algo especial.\n\nFeliz inicio de diciembre, mi niño. Que este mes nos encuentre juntitos, queriéndonos mucho y recordando que, entre todas las cosas bonitas que pueden pasar, una de mis favoritas siempre será coincidir contigo.\n\nTe amo, y si pudiera pedir un deseo para cerrar este año, pediría que el próximo me siga encontrando de tu mano.\n\nCon todo mi amor gera.',
+message: `Llegó diciembre, y no puedo evitar sentir emoción al pensar que voy a compartir otro mes contigo. Me gusta pensar que, entre tantas cosas que pasan durante el año, nosotros seguimos aquí, construyendo nuestra propia historia, acumulando recuerdos y encontrando nuevas razones para querernos.
+Quiero que este mes sea bonito para ti, que tengas días tranquilos, motivos para sonreír y momentos que te hagan sentir lo mucho que vales. Y, si me lo permites, quiero seguir siendo parte de esos momentos; estar contigo en los días buenos, abrazarte en los difíciles y recordarte siempre que no tienes que enfrentarte a todo tú solito.
+A veces me pongo a pensar en todo lo que hemos vivido, en nuestras conversaciones, nuestras tonterías, nuestros momentos de cariño y hasta en esas pequeñas cosas que quizá parecen insignificantes, pero que para mí significan muchísimo. Me doy cuenta de que no necesito que todos los días sean extraordinarios para sentirme afortunada de tenerte. Me basta con saber que existes, que puedo compartir mi vida contigo y que todavía nos quedan tantas cosas por descubrir juntos.
+Espero que diciembre nos regale más fotografías mentales, más risas, más besitos, más abrazos que duren un poquito más de lo normal y más momentos en los que podamos mirarnos y pensar: qué bonito es tenernos.
+No sé exactamente qué nos espera en este último mes del año, pero sí sé que quiero vivirlo contigo. Quiero seguir conociéndote, enamorándome de tus pequeñas particularidades y encontrando en ti ese lugar al que siempre me gusta regresar.
+Gracias por ser mi persona favorita, por formar parte de mi vida y por hacer que incluso los días más comunes tengan algo especial.
+Feliz inicio de diciembre, mi niño. Que este mes nos encuentre juntitos, queriéndonos mucho y recordando que, entre todas las cosas bonitas que pueden pasar, una de mis favoritas siempre será coincidir contigo.
+Te amo, y si pudiera pedir un deseo para cerrar este año, pediría que el próximo me siga encontrando de tu mano.
+Con todo mi amor gera.`,
 image: '',
 caption: '',
 link: ''
 },
-2: {
-title: '2 de Diciembre',
-message: '',
-image: 'image_8c1d2b.jpg',
-caption: 'nuestro primer diciembre juntos',
-link: ''
-},
+2: { title: '2 de Diciembre', message: '', image: 'image_8c1d2b.jpg', caption: 'nuestro primer diciembre juntos', link: '' },
 3: {
 title: '10 razones por las que te amo ♡',
-message: '1. Porque amo absolutamente todo de ti, hasta las cositas que tú crees que son insignificantes, pero que para mí son de mis favoritas.\n2. Porque me encanta escucharte hablar de las cosas que te gustan, aunque a veces no entienda ni la mitad de lo que me estás diciendo JAJAJA.\n3. Porque eres bien cariñoso conmigo y no sabes lo mucho que me gusta que seas así conmigo. Nunca voy a cansarme de tus cariñitos.\n4. Porque me encanta tu carita, tu sonrisa, tus ojitos y hasta tus expresiones cuando haces alguna tontería. Simplemente me encantas.\n5. Porque contigo puedo ser la persona más tontita, cursi y ridícula del mundo y aun así sentirme completamente cómoda.\n6. Porque me gusta pasar tiempo contigo, incluso cuando no hacemos absolutamente nada. No necesito que hagamos algo extraordinario para disfrutar estar a tu lado.\n7. Porque tus abrazos son de las cosas que más me gustan en este mundo y siempre voy a querer quedarme abrazándote un poquito más.\n8. Porque me haces feliz de maneras que probablemente ni siquiera te das cuenta. A veces basta con un mensajito tuyo para hacerme sonreír como tontita.\n9. Porque me gusta que seas parte de mi vida, contarte mis cosas, escuchar las tuyas y pensar en todas las experiencias que todavía nos faltan compartir.\n10. Porque eres tú, Mario. Porque no quiero a alguien diferente, te quiero a ti, con tus ocurrencias, tus gustos, tus manías, tus defectitos y todas esas cosas que te hacen ser mi niño favorito.',
+message: `1. Porque amo absolutamente todo de ti, hasta las cositas que tú crees que son insignificantes, pero que para mí son de mis favoritas.
+2. Porque me encanta escucharte hablar de las cosas que te gustan, aunque a veces no entienda ni la mitad de lo que me estás diciendo JAJAJA.
+3. Porque eres bien cariñoso conmigo y no sabes lo mucho que me gusta que seas así conmigo. Nunca voy a cansarme de tus cariñitos.
+4. Porque me encanta tu carita, tu sonrisa, tus ojitos y hasta tus expresiones cuando haces alguna tontería. Simplemente me encantas.
+5. Porque contigo puedo ser la persona más tontita, cursi y ridícula del mundo y aun así sentirme completamente cómoda.
+6. Porque me gusta pasar tiempo contigo, incluso cuando no hacemos absolutamente nada. No necesito que hagamos algo extraordinario para disfrutar estar a tu lado.
+7. Porque tus abrazos son de las cosas que más me gustan en este mundo y siempre voy a querer quedarme abrazándote un poquito más.
+8. Porque me haces feliz de maneras que probablemente ni siquiera te das cuenta. A veces basta con un mensajito tuyo para hacerme sonreír como tontita.
+9. Porque me gusta que seas parte de mi vida, contarte mis cosas, escuchar las tuyas y pensar en todas las experiencias que todavía nos faltan compartir.
+10. Porque eres tú, Mario. Porque no quiero a alguien diferente, te quiero a ti, con tus ocurrencias, tus gustos, tus manías, tus defectitos y todas esas cosas que te hacen ser mi niño favorito.`,
 image: '',
 caption: '',
 link: ''
@@ -1015,7 +1027,23 @@ link: ''
 5:  { title: 'Día de juegos', message: 'Primer sábado del mes, una pequeña dinámica para este sábado, al ser navidad los juegos serán de navidad, cruz eliges tu, cara elijo yo, solo se puede aventar la moneda una vez, no seas tramposo te vigilo👀', image: '', caption: '', link: '', isCoinGame: true },
 6:  { title: 'El rompecabezas del amor', message: 'Arma una de mis fotos favorita de nosotros', image: '', caption: '', link: '', isPuzzleGame: true, puzzleImage: '50E533CD-8AB0-4E08-A778-7F067F7D6A98.jpeg' },
 7:  { title: 'Laberinto navideño', message: 'Ayuda a Rodolfo que está perdido a llegar al trineo de Santa', image: '', caption: '', link: '', isMazeGame: true },
-8:  { title: 'Hora de la adivinanza', message: 'Hora de adivinar, si adivinas tendrás regalo', image: '', caption: '', link: '', isRiddleGame: true },
+8:  {
+title: 'hora de la adivinanza',
+message: 'hora de adivinar, si adivinas tendrás regalo',
+image: '',
+caption: '',
+link: '',
+isRiddleGame: true,
+riddleQuestion: 'donde nos dimos nuestro primer beso',
+riddleOptions: [
+'en el cine',
+'en plaza',
+'en la playa',
+'en un parque',
+'en un café'
+],
+riddleCorrectOption: 'en plaza'
+},
 9:  { title: 'Brillas más que las luces', message: 'Ni todas las luces del árbol de Navidad iluminan tanto mi vida como lo haces tú cuando estás cerca.', image: '', caption: '', link: '' },
 10: { title: 'Vale por tu comida favorita', message: 'Hoy no te preocupes por qué comer: yo te invito o te preparo tu platillo favorito con todo mi amor.', image: '', caption: '', link: '' },
 11: { title: '¡Felices días juntos!', message: 'Cada día a tu lado se siente ligero, bonito y lleno de paz. Te quiero muchísimo, Mariecito.', image: '', caption: '', link: '' },
@@ -1063,7 +1091,7 @@ let openedDays = loadJson(STORAGE_OPENED_KEY, []);
 let savedCoinResult = loadJson(STORAGE_DAY5_COIN_KEY, null);
 let isPuzzleSolved = loadJson(STORAGE_DAY6_PUZZLE_KEY, false);
 let isMazeSolved = loadJson(STORAGE_DAY7_MAZE_KEY, false);
-let isRiddleSolved = loadJson(STORAGE_DAY8_RIDDLE_KEY, false);
+let savedRiddleAnswer = loadJson(STORAGE_DAY8_RIDDLE_KEY, null);
 let isCoinTossing = false;
 let activeModalDay = null;
 let toastTimeout = null;
@@ -1125,35 +1153,35 @@ document.getElementById('replayTreeBtn').addEventListener('click', playTreeDecor
 function getTileIllustrationSvg(type) {
 switch (type) {
 case 'snowflakeBg':
-return '<svg class="w-16 h-16 sm:w-20 sm:h-20 opacity-30 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round"><path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52"/><path d="M25 11l7 7 7-7M25 53l7-7 7 7M11 25l7 7-7 7M53 25l-7 7 7 7"/></svg>';
+return `<svg class="w-16 h-16 sm:w-20 sm:h-20 opacity-30 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round"><path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52"/><path d="M25 11l7 7 7-7M25 53l7-7 7 7M11 25l7 7-7 7M53 25l-7 7 7 7"/></svg>`;
 case 'starsBg':
-return '<svg class="w-full h-full opacity-45 pointer-events-none" viewBox="0 0 180 90" fill="none"><path d="M28 20 L30 26 L36 28 L30 30 L28 36 L26 30 L20 28 L26 26 Z" fill="#FCF1DB"/><path d="M150 22 L152 27 L157 29 L152 31 L150 36 L148 31 L143 29 L148 27 Z" fill="#FCF1DB"/><path d="M44 64 L45.5 68 L49.5 69.5 L45.5 71 L44 75 L42.5 71 L38.5 69.5 L42.5 68 Z" fill="#FCF1DB"/><path d="M138 60 L139.5 64 L143.5 65.5 L139.5 67 L138 71 L136.5 67 L132.5 65.5 L136.5 64 Z" fill="#FCF1DB"/><circle cx="62" cy="24" r="1.6" fill="#7B925E"/><circle cx="118" cy="24" r="1.6" fill="#7B925E"/><circle cx="68" cy="68" r="1.6" fill="#7B925E"/><circle cx="112" cy="68" r="1.6" fill="#7B925E"/></svg>';
+return `<svg class="w-full h-full opacity-45 pointer-events-none" viewBox="0 0 180 90" fill="none"><path d="M28 20 L30 26 L36 28 L30 30 L28 36 L26 30 L20 28 L26 26 Z" fill="#FCF1DB"/><path d="M150 22 L152 27 L157 29 L152 31 L150 36 L148 31 L143 29 L148 27 Z" fill="#FCF1DB"/><path d="M44 64 L45.5 68 L49.5 69.5 L45.5 71 L44 75 L42.5 71 L38.5 69.5 L42.5 68 Z" fill="#FCF1DB"/><path d="M138 60 L139.5 64 L143.5 65.5 L139.5 67 L138 71 L136.5 67 L132.5 65.5 L136.5 64 Z" fill="#FCF1DB"/><circle cx="62" cy="24" r="1.6" fill="#7B925E"/><circle cx="118" cy="24" r="1.6" fill="#7B925E"/><circle cx="68" cy="68" r="1.6" fill="#7B925E"/><circle cx="112" cy="68" r="1.6" fill="#7B925E"/></svg>`;
 case 'gingerbread':
-return '<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="17" r="9" fill="#563A25"/><path d="M16 30c0-3 3-5 6-5h20c3 0 6 2 6 5s-2 5-5 5h-4v8l5 11c1 2 0 5-2 6s-5 0-6-2l-4-9-4 9c-1 2-4 3-6 2s-3-4-2-6l5-11v-8h-4c-3 0-5-2-5-5z" fill="#563A25"/><circle cx="29" cy="15" r="1.4" fill="#FCF1DB"/><circle cx="35" cy="15" r="1.4" fill="#FCF1DB"/><path d="M29 19q3 3 6 0" stroke="#FCF1DB" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="31" r="1.8" fill="#7F1A1C"/><circle cx="32" cy="37" r="1.8" fill="#7B925E"/></svg>';
+return `<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="17" r="9" fill="#563A25"/><path d="M16 30c0-3 3-5 6-5h20c3 0 6 2 6 5s-2 5-5 5h-4v8l5 11c1 2 0 5-2 6s-5 0-6-2l-4-9-4 9c-1 2-4 3-6 2s-3-4-2-6l5-11v-8h-4c-3 0-5-2-5-5z" fill="#563A25"/><circle cx="29" cy="15" r="1.4" fill="#FCF1DB"/><circle cx="35" cy="15" r="1.4" fill="#FCF1DB"/><path d="M29 19q3 3 6 0" stroke="#FCF1DB" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="31" r="1.8" fill="#7F1A1C"/><circle cx="32" cy="37" r="1.8" fill="#7B925E"/></svg>`;
 case 'stockings':
-return '<svg class="w-full h-full" viewBox="0 0 100 170" fill="none"><g transform="translate(50, 14) rotate(12)"><rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/><path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/></g><g transform="translate(14, 96) rotate(-14)"><rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/><path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/></g></svg>';
+return `<svg class="w-full h-full" viewBox="0 0 100 170" fill="none"><g transform="translate(50, 14) rotate(12)"><rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/><path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/></g><g transform="translate(14, 96) rotate(-14)"><rect x="6" y="0" width="22" height="9" rx="3" fill="#FCF1DB"/><path d="M8 9h18v24c0 8-14 14-21 10-5-3-4-11 3-14V9z" fill="#7F1A1C"/></g></svg>`;
 case 'bauble':
-return '<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><rect x="28" y="8" width="8" height="6" rx="2" fill="#563A25"/><circle cx="32" cy="36" r="20" fill="#FCF1DB"/><path d="M13 32h38v8H13z" fill="#563A25" opacity="0.25"/><circle cx="25" cy="36" r="2.2" fill="#7F1A1C"/><circle cx="39" cy="36" r="2.2" fill="#7F1A1C"/></svg>';
+return `<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><rect x="28" y="8" width="8" height="6" rx="2" fill="#563A25"/><circle cx="32" cy="36" r="20" fill="#FCF1DB"/><path d="M13 32h38v8H13z" fill="#563A25" opacity="0.25"/><circle cx="25" cy="36" r="2.2" fill="#7F1A1C"/><circle cx="39" cy="36" r="2.2" fill="#7F1A1C"/></svg>`;
 case 'star':
-return '<svg class="w-12 h-12 sm:w-14 sm:h-14 opacity-95" viewBox="0 0 64 64" fill="none"><polygon points="32,6 39,23 58,25 43,37 48,55 32,45 16,55 21,37 6,25 25,23" fill="#FCF1DB"/></svg>';
+return `<svg class="w-12 h-12 sm:w-14 sm:h-14 opacity-95" viewBox="0 0 64 64" fill="none"><polygon points="32,6 39,23 58,25 43,37 48,55 32,45 16,55 21,37 6,25 25,23" fill="#FCF1DB"/></svg>`;
 case 'bow':
-return '<svg class="w-20 h-14 mx-auto" viewBox="0 0 96 64" fill="none"><path d="M48 32 L20 14 C14 22 14 42 20 50 Z" fill="#7F1A1C"/><path d="M48 32 L76 14 C82 22 82 42 76 50 Z" fill="#7F1A1C"/><path d="M44 35 L30 58 L39 58 L48 40 L57 58 L66 58 L52 35 Z" fill="#7F1A1C"/><rect x="42" y="25" width="12" height="14" rx="4" fill="#563A25"/></svg>';
+return `<svg class="w-20 h-14 mx-auto" viewBox="0 0 96 64" fill="none"><path d="M48 32 L20 14 C14 22 14 42 20 50 Z" fill="#7F1A1C"/><path d="M48 32 L76 14 C82 22 82 42 76 50 Z" fill="#7F1A1C"/><path d="M44 35 L30 58 L39 58 L48 40 L57 58 L66 58 L52 35 Z" fill="#7F1A1C"/><rect x="42" y="25" width="12" height="14" rx="4" fill="#563A25"/></svg>`;
 case 'xmasTag':
-return '<span class="font-serif italic text-base sm:text-lg text-snowfall/95 mt-auto">Navidad</span>';
+return `<span class="font-serif italic text-base sm:text-lg text-snowfall/95 mt-auto">Navidad</span>`;
 case 'spiralTree':
-return '<svg class="w-16 h-28 sm:w-20 sm:h-32 mt-auto mx-auto" viewBox="0 0 80 130" fill="none"><path d="M40 12 C28 24, 52 30, 32 42 C18 50, 62 56, 26 68 C12 74, 68 82, 20 96 C10 100, 72 108, 16 118 L66 118" stroke="#FCF1DB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+return `<svg class="w-16 h-28 sm:w-20 sm:h-32 mt-auto mx-auto" viewBox="0 0 80 130" fill="none"><path d="M40 12 C28 24, 52 30, 32 42 C18 50, 62 56, 26 68 C12 74, 68 82, 20 96 C10 100, 72 108, 16 118 L66 118" stroke="#FCF1DB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 case 'holly':
-return '<svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none"><path d="M28 32 C16 24, 12 34, 14 42 C22 42, 28 38, 28 32 Z" fill="#7B925E"/><path d="M36 32 C48 24, 52 34, 50 42 C42 42, 36 38, 36 32 Z" fill="#7B925E"/><circle cx="32" cy="31" r="3.5" fill="#FCF1DB"/><circle cx="29" cy="36" r="3.2" fill="#FCF1DB"/><circle cx="35" cy="36" r="3.2" fill="#FCF1DB"/></svg>';
+return `<svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none"><path d="M28 32 C16 24, 12 34, 14 42 C22 42, 28 38, 28 32 Z" fill="#7B925E"/><path d="M36 32 C48 24, 52 34, 50 42 C42 42, 36 38, 36 32 Z" fill="#7B925E"/><circle cx="32" cy="31" r="3.5" fill="#FCF1DB"/><circle cx="29" cy="36" r="3.2" fill="#FCF1DB"/><circle cx="35" cy="36" r="3.2" fill="#FCF1DB"/></svg>`;
 case 'treeSilhouette':
-return '<svg class="w-16 h-28 sm:w-20 sm:h-36 mx-auto my-auto" viewBox="0 0 80 140" fill="none"><polygon points="40,12 18,52 28,52 14,86 24,86 10,120 70,120 56,86 66,86 52,52 62,52" fill="#FCF1DB"/><rect x="34" y="120" width="12" height="12" rx="2" fill="#563A25"/></svg>';
+return `<svg class="w-16 h-28 sm:w-20 sm:h-36 mx-auto my-auto" viewBox="0 0 80 140" fill="none"><polygon points="40,12 18,52 28,52 14,86 24,86 10,120 70,120 56,86 66,86 52,52 62,52" fill="#FCF1DB"/><rect x="34" y="120" width="12" height="12" rx="2" fill="#563A25"/></svg>`;
 case 'bear':
-return '<svg class="w-12 h-12 sm:w-14 sm:h-14 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><circle cx="20" cy="20" r="7" fill="#563A25"/><circle cx="44" cy="20" r="7" fill="#563A25"/><circle cx="32" cy="34" r="16" fill="#563A25"/><ellipse cx="32" cy="38" rx="7" ry="5.5" fill="#FCF1DB"/><circle cx="26" cy="30" r="2" fill="#FCF1DB"/><circle cx="38" cy="30" r="2" fill="#FCF1DB"/><circle cx="32" cy="36" r="2.2" fill="#7F1A1C"/></svg>';
+return `<svg class="w-12 h-12 sm:w-14 sm:h-14 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><circle cx="20" cy="20" r="7" fill="#563A25"/><circle cx="44" cy="20" r="7" fill="#563A25"/><circle cx="32" cy="34" r="16" fill="#563A25"/><ellipse cx="32" cy="38" rx="7" ry="5.5" fill="#FCF1DB"/><circle cx="26" cy="30" r="2" fill="#FCF1DB"/><circle cx="38" cy="30" r="2" fill="#FCF1DB"/><circle cx="32" cy="36" r="2.2" fill="#7F1A1C"/></svg>`;
 case 'mittens':
-return '<svg class="w-24 h-14 sm:w-32 sm:h-16 mx-auto" viewBox="0 0 130 64" fill="none"><path d="M38 34 C54 18, 76 48, 92 32" stroke="#FCF1DB" stroke-width="2.5" stroke-dasharray="4 4"/><g transform="translate(14, 12)"><rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/><path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/><circle cx="5" cy="18" r="4" fill="#7F1A1C"/></g><g transform="translate(86, 12)"><rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/><path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/><circle cx="27" cy="18" r="4" fill="#7F1A1C"/></g></svg>';
+return `<svg class="w-24 h-14 sm:w-32 sm:h-16 mx-auto" viewBox="0 0 130 64" fill="none"><path d="M38 34 C54 18, 76 48, 92 32" stroke="#FCF1DB" stroke-width="2.5" stroke-dasharray="4 4"/><g transform="translate(14, 12)"><rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/><path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/><circle cx="5" cy="18" r="4" fill="#7F1A1C"/></g><g transform="translate(86, 12)"><rect x="4" y="28" width="24" height="7" rx="3" fill="#FCF1DB"/><path d="M6 12a10 10 0 0 1 20 0v16H6V12z" fill="#7F1A1C"/><circle cx="27" cy="18" r="4" fill="#7F1A1C"/></g></svg>`;
 case 'bellBow':
-return '<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><circle cx="34" cy="38" r="16" fill="#7B925E"/><path d="M22 36h24v6H22z" fill="#FCF1DB" opacity="0.65"/><path d="M34 20 L24 13 L26 22 Z" fill="#7F1A1C"/><path d="M34 20 L44 13 L42 22 Z" fill="#7F1A1C"/></svg>';
+return `<svg class="w-11 h-11 sm:w-12 sm:h-12 ml-auto mt-auto" viewBox="0 0 64 64" fill="none"><circle cx="34" cy="38" r="16" fill="#7B925E"/><path d="M22 36h24v6H22z" fill="#FCF1DB" opacity="0.65"/><path d="M34 20 L24 13 L26 22 Z" fill="#7F1A1C"/><path d="M34 20 L44 13 L42 22 Z" fill="#7F1A1C"/></svg>`;
 case 'giftBox24':
-return '<div class="w-full h-full flex flex-col justify-between"><div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[11px] font-bold uppercase tracking-wider">Nochebuena</span><p class="font-serif italic text-xs sm:text-base text-hotChocolate font-semibold leading-tight mt-1">Gran regalo de Navidad</p></div><svg class="w-16 h-16 sm:w-24 sm:h-24 ml-auto mt-auto drop-shadow-md" viewBox="0 0 80 80" fill="none"><rect x="14" y="32" width="52" height="38" rx="6" fill="#7B925E"/><rect x="10" y="23" width="60" height="11" rx="4" fill="#563A25"/><rect x="36" y="23" width="8" height="47" fill="#7F1A1C"/><rect x="14" y="47" width="52" height="7" fill="#7F1A1C" opacity="0.85"/><path d="M40 23 C28 9, 18 18, 30 23 Z" fill="#7F1A1C"/><path d="M40 23 C52 9, 62 18, 50 23 Z" fill="#7F1A1C"/><circle cx="40" cy="22" r="4.5" fill="#FCF1DB" stroke="#7F1A1C" stroke-width="2"/></svg></div>';
+return `<div class="w-full h-full flex flex-col justify-between"><div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[11px] font-bold uppercase tracking-wider">Nochebuena</span><p class="font-serif italic text-xs sm:text-base text-hotChocolate font-semibold leading-tight mt-1">Gran regalo de Navidad</p></div><svg class="w-16 h-16 sm:w-24 sm:h-24 ml-auto mt-auto drop-shadow-md" viewBox="0 0 80 80" fill="none"><rect x="14" y="32" width="52" height="38" rx="6" fill="#7B925E"/><rect x="10" y="23" width="60" height="11" rx="4" fill="#563A25"/><rect x="36" y="23" width="8" height="47" fill="#7F1A1C"/><rect x="14" y="47" width="52" height="7" fill="#7F1A1C" opacity="0.85"/><path d="M40 23 C28 9, 18 18, 30 23 Z" fill="#7F1A1C"/><path d="M40 23 C52 9, 62 18, 50 23 Z" fill="#7F1A1C"/><circle cx="40" cy="22" r="4.5" fill="#FCF1DB" stroke="#7F1A1C" stroke-width="2"/></svg></div>`;
 default:
 return '';
 }
@@ -1168,14 +1196,14 @@ const isDay24 = tile.day === 24;
 const btn = document.createElement('button');
 btn.type = 'button';
 btn.dataset.day = String(tile.day);
-btn.setAttribute('aria-label', 'Casilla ' + tile.day + ' de diciembre' + (isOpened ? ' (abierta)' : ''));
+btn.setAttribute('aria-label', `Casilla ${tile.day} de diciembre${isOpened ? ' (abierta)' : ''}`);
 btn.className = [
 'advent-tile',
-'tile-pos-' + tile.day,
+`tile-pos-${tile.day}`,
 tile.styleClass,
 isDay24 ? 'p-3.5 sm:p-5' : 'p-2.5 sm:p-3',
 tile.centeredNum ? 'flex items-center justify-center text-center' : 'flex flex-col justify-between text-left',
-'shadow-md focus:outline-none focus:ring-2 focus:ring-snowfall cursor-pointer',
+'shadow-md focus:outline-none focus:ring-2 focus:ring-snowfall',
 isOpened ? 'is-opened' : ''
 ].join(' ');
 const numberClasses = isDay24
@@ -1184,21 +1212,16 @@ const numberClasses = isDay24
 ? 'font-serif font-bold text-2xl sm:text-4xl leading-none m-auto z-10'
 : 'font-serif font-bold text-lg sm:text-2xl leading-none z-10');
 const statusBadge = isOpened
-? '<span class="absolute top-2 right-2 z-20 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-freshPine/90 text-snowfall text-[9px] sm:text-[10px] font-semibold border border-snowfall/35 shadow"><svg class="w-2.5 h-2.5 text-merryMint" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Abierta</span></span>'
+? `<span class="absolute top-2 right-2 z-20 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-freshPine/90 text-snowfall text-[9px] sm:text-[10px] font-semibold border border-snowfall/35 shadow"><svg class="w-2.5 h-2.5 text-merryMint" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Abierta</span></span>`
 : (!unlocked
-? '<span class="absolute top-2 right-2 z-20 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-freshPine/45 backdrop-blur-[2px] flex items-center justify-center opacity-75"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-snowfall" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>'
-: '<span class="absolute top-2 right-2 z-20 px-1.5 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow animate-pulse">¡Hoy!</span>');
+? `<span class="absolute top-2 right-2 z-20 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-freshPine/45 backdrop-blur-[2px] flex items-center justify-center opacity-75"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-snowfall" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>`
+: `<span class="absolute top-2 right-2 z-20 px-1.5 py-0.5 rounded-full bg-christmasRed text-snowfall text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shadow animate-pulse">¡Hoy!</span>`);
 const illustrationHtml = getTileIllustrationSvg(tile.svgType);
 if (tile.centeredNum) {
 const hasCenteredBg = ['treeSilhouette', 'snowflakeBg', 'starsBg'].includes(tile.svgType);
-btn.innerHTML = statusBadge +
-(hasCenteredBg ? '<div class="absolute inset-0 flex items-center justify-center pointer-events-none">' + illustrationHtml + '</div>' : '') +
-'<span class="' + numberClasses + (tile.svgType === 'treeSilhouette' ? ' text-christmasRed bg-snowfall/90 px-2.5 py-1 rounded-xl shadow-sm' : '') + '">' + tile.day + '</span>';
+btn.innerHTML = `${statusBadge} ${hasCenteredBg ? `<div class="absolute inset-0 flex items-center justify-center pointer-events-none">${illustrationHtml}</div>` : ''} <span class="${numberClasses} ${tile.svgType === 'treeSilhouette' ? 'text-christmasRed bg-snowfall/90 px-2.5 py-1 rounded-xl shadow-sm' : ''}">${tile.day}</span>`;
 } else {
-btn.innerHTML = statusBadge +
-'<div class="flex items-center gap-1.5 w-full z-10"><span class="' + numberClasses + '">' + tile.day + '</span>' +
-(isDay24 ? '<span class="font-serif text-xs sm:text-base font-bold text-hotChocolate/80">• Diciembre</span>' : '') +
-'</div><div class="w-full flex-1 flex items-center justify-center overflow-hidden z-10">' + illustrationHtml + '</div>';
+btn.innerHTML = `${statusBadge} <div class="flex items-center gap-1.5 w-full z-10"> <span class="${numberClasses}">${tile.day}</span> ${isDay24 ? '<span class="font-serif text-xs sm:text-base font-bold text-hotChocolate/80">• Diciembre</span>' : ''} </div> <div class="w-full flex-1 flex items-center justify-center overflow-hidden z-10"> ${illustrationHtml} </div>`;
 }
 btn.addEventListener('click', () => handleTileClick(tile.day, btn));
 adventGrid.appendChild(btn);
@@ -1209,7 +1232,7 @@ if (!isDayUnlocked(day)) {
 buttonEl.classList.remove('tile-shake');
 void buttonEl.offsetWidth;
 buttonEl.classList.add('tile-shake');
-showToast('Esta puerta se abre el ' + day + ' de diciembre.');
+showToast(`Esta puerta se abre el ${day} de diciembre.`);
 return;
 }
 if (!openedDays.includes(day)) {
@@ -1266,38 +1289,33 @@ const resetMazeBtn = document.getElementById('resetMazeBtn');
 const mazeControlsBox = document.getElementById('mazeControlsBox');
 const mazeSolvedBox = document.getElementById('mazeSolvedBox');
 const riddleGameContainer = document.getElementById('riddleGameContainer');
-const riddleOptionsGrid = document.getElementById('riddleOptionsGrid');
-const riddleResultBox = document.getElementById('riddleResultBox');
-const riddleResultText = document.getElementById('riddleResultText');
-const RIDDLE_OPTIONS = [
-{ label: 'En el cine', correct: false },
-{ label: 'En la escuela', correct: false },
-{ label: 'En plaza', correct: true },
-{ label: 'En un parque', correct: false },
-{ label: 'En la playa', correct: false }
-];
-// Laberinto 21x21 con camino continuo garantizado desde (1,1) hasta (19,19)
+const riddleQuestionText = document.getElementById('riddleQuestionText');
+const riddleOptionsList = document.getElementById('riddleOptionsList');
+const riddleFeedbackBox = document.getElementById('riddleFeedbackBox');
+const riddleFeedbackTitle = document.getElementById('riddleFeedbackTitle');
+const riddleFeedbackText = document.getElementById('riddleFeedbackText');
+// Laberinto 21x21 difícil con camino 100% verificado desde (1,1) hasta (19,19)
 const MAZE_LAYOUT = [
 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
-[1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,1,1,0,1],
-[1,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,1],
-[1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1],
-[1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1],
-[1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1],
-[1,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1],
-[1,0,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1],
-[1,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,1],
-[1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,1],
-[1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,1],
-[1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1],
-[1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1],
-[1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1],
-[1,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1],
-[1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1],
-[1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,1],
-[1,0,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,0,1,0,1],
-[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,1],
+[1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1],
+[1,0,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,0,1],
+[1,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,1],
+[1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1],
+[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1],
+[1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1],
+[1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1],
+[1,0,1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1],
+[1,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
+[1,0,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,0,1],
+[1,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,1],
+[1,1,1,1,1,1,1,0,1,0,1,0,1,1,1,0,1,1,1,1,1],
+[1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1],
+[1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1],
+[1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1],
+[1,0,1,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,0,1],
+[1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
+[1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1],
+[1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
 [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
 ];
 const MAZE_START = { r: 1, c: 1 };
@@ -1308,10 +1326,10 @@ let mazeMoves = 0;
 function getHoofPrintsSvg(dir) {
 const angleMap = { up: 0, right: 90, down: 180, left: 270 };
 const deg = angleMap[dir] || 0;
-return '<svg class="hoof-prints w-full h-full p-[2px]" style="transform: rotate(' + deg + 'deg)" viewBox="0 0 24 24" fill="none"><path d="M7.5 4.5 C6 4.5 5.5 7 6 9 C6.5 9.6 7.5 9 7.5 7.5 C7.5 9 8.5 9.6 9 9 C9.5 7 9 4.5 7.5 4.5 Z" fill="#8c5e3c" opacity="0.75"/><path d="M16.5 13.5 C15 13.5 14.5 16 15 18 C15.5 18.6 16.5 18 16.5 16.5 C16.5 18 17.5 18.6 18 18 C18.5 16 18 13.5 16.5 13.5 Z" fill="#8c5e3c" opacity="0.75"/></svg>';
+return `<svg class="hoof-prints w-full h-full p-[2px]" style="transform: rotate(${deg}deg)" viewBox="0 0 24 24" fill="none"> <path d="M7.5 4.5 C6 4.5 5.5 7 6 9 C6.5 9.6 7.5 9 7.5 7.5 C7.5 9 8.5 9.6 9 9 C9.5 7 9 4.5 7.5 4.5 Z" fill="#8c5e3c" opacity="0.75"/> <path d="M16.5 13.5 C15 13.5 14.5 16 15 18 C15.5 18.6 16.5 18 16.5 16.5 C16.5 18 17.5 18.6 18 18 C18.5 16 18 13.5 16.5 13.5 Z" fill="#8c5e3c" opacity="0.75"/> </svg>`;
 }
-const RUDOLPH_SVG = '<svg class="rudolph-sprite w-full h-full" viewBox="0 0 36 36" fill="none"><path d="M12 11 L9 4 M9 7 L6 6 M24 11 L27 4 M27 7 L30 6" stroke="#563A25" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="8.5" cy="14" rx="3" ry="1.8" transform="rotate(-20 8.5 14)" fill="#8c5e3c"/><ellipse cx="27.5" cy="14" rx="3" ry="1.8" transform="rotate(20 27.5 14)" fill="#8c5e3c"/><ellipse cx="18" cy="20" rx="9.5" ry="9" fill="#9c6b43" stroke="#563A25" stroke-width="1.3"/><ellipse cx="18" cy="23.5" rx="6" ry="4.5" fill="#d8b68c"/><circle cx="14.5" cy="18" r="1.5" fill="#192B23"/><circle cx="21.5" cy="18" r="1.5" fill="#192B23"/><circle cx="18" cy="22.5" r="3.4" fill="#dc2626"/><circle cx="17" cy="21.5" r="1.1" fill="#FCF1DB"/></svg>';
-const SLEIGH_SVG = '<svg class="w-full h-full p-[1px]" viewBox="0 0 36 36" fill="none"><circle cx="14" cy="14" r="5" fill="#563A25"/><rect x="18" y="11" width="5" height="5" rx="1" fill="#FCF1DB"/><path d="M7 17 H26 C29 17 30 21 27 23 H11 C8 23 7 20 7 17 Z" fill="#7F1A1C" stroke="#FCF1DB" stroke-width="1"/><path d="M6 27 H29 C31 27 32 25 31 23 M12 23 V27 M23 23 V27" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round"/></svg>';
+const RUDOLPH_SVG = `<svg class="rudolph-sprite w-full h-full" viewBox="0 0 36 36" fill="none"> <path d="M12 11 L9 4 M9 7 L6 6 M24 11 L27 4 M27 7 L30 6" stroke="#563A25" stroke-width="2.4" stroke-linecap="round"/> <ellipse cx="8.5" cy="14" rx="3" ry="1.8" transform="rotate(-20 8.5 14)" fill="#8c5e3c"/> <ellipse cx="27.5" cy="14" rx="3" ry="1.8" transform="rotate(20 27.5 14)" fill="#8c5e3c"/> <ellipse cx="18" cy="20" rx="9.5" ry="9" fill="#9c6b43" stroke="#563A25" stroke-width="1.3"/> <ellipse cx="18" cy="23.5" rx="6" ry="4.5" fill="#d8b68c"/> <circle cx="14.5" cy="18" r="1.5" fill="#192B23"/> <circle cx="21.5" cy="18" r="1.5" fill="#192B23"/> <circle cx="18" cy="22.5" r="3.4" fill="#dc2626"/> <circle cx="17" cy="21.5" r="1.1" fill="#FCF1DB"/> </svg>`;
+const SLEIGH_SVG = `<svg class="w-full h-full p-[1px]" viewBox="0 0 36 36" fill="none"> <circle cx="14" cy="14" r="5" fill="#563A25"/> <rect x="18" y="11" width="5" height="5" rx="1" fill="#FCF1DB"/> <path d="M7 17 H26 C29 17 30 21 27 23 H11 C8 23 7 20 7 17 Z" fill="#7F1A1C" stroke="#FCF1DB" stroke-width="1"/> <path d="M6 27 H29 C31 27 32 25 31 23 M12 23 V27 M23 23 V27" stroke="#FCF1DB" stroke-width="2" stroke-linecap="round"/> </svg>`;
 function showCoinOutcome(outcome, animatePop) {
 coinResultBox.classList.remove('hidden', 'result-pop');
 if (animatePop) {
@@ -1361,7 +1379,7 @@ coinBounceWrapper.classList.remove('is-tossing');
 void coinBounceWrapper.offsetWidth;
 coinBounceWrapper.classList.add('is-tossing');
 coin3d.style.transition = 'transform 2.2s cubic-bezier(0.18, 0.89, 0.32, 1.08)';
-coin3d.style.transform = 'rotateY(' + finalAngle + 'deg)';
+coin3d.style.transform = `rotateY(${finalAngle}deg)`;
 setTimeout(() => {
 savedCoinResult = outcome;
 saveJson(STORAGE_DAY5_COIN_KEY, outcome);
@@ -1402,13 +1420,13 @@ puzzleStatusText.textContent = selectedPieceIdx === null
 puzzleOrder.forEach((pieceIndex, slotIndex) => {
 const btn = document.createElement('button');
 btn.type = 'button';
-btn.setAttribute('aria-label', 'Pieza ' + (slotIndex + 1) + ' del rompecabezas');
+btn.setAttribute('aria-label', `Pieza ${slotIndex + 1} del rompecabezas`);
 const col = pieceIndex % 3;
 const row = Math.floor(pieceIndex / 3);
 const posX = col * 50;
 const posY = row * 50;
-btn.style.backgroundImage = 'url("' + currentPuzzleImageUrl + '")';
-btn.style.backgroundPosition = posX + '% ' + posY + '%';
+btn.style.backgroundImage = `url("${currentPuzzleImageUrl}")`;
+btn.style.backgroundPosition = `${posX}% ${posY}%`;
 const classes = ['puzzle-piece'];
 if (solved) {
 classes.push('is-locked');
@@ -1469,7 +1487,7 @@ function renderMazeBoard() {
 mazeGridEl.innerHTML = '';
 mazeMovesText.textContent = isMazeSolved
 ? '¡Meta alcanzada!'
-: 'Pasos: ' + mazeMoves;
+: `Pasos: ${mazeMoves}`;
 for (let r = 0; r < MAZE_LAYOUT.length; r++) {
 for (let c = 0; c < MAZE_LAYOUT[r].length; c++) {
 const cell = document.createElement('div');
@@ -1484,7 +1502,7 @@ cell.className = 'maze-cell maze-wall';
 cell.className = 'maze-cell maze-goal' + (isNeighbor ? ' is-neighbor' : '');
 cell.innerHTML = isRudolph ? RUDOLPH_SVG : SLEIGH_SVG;
 } else {
-const key = r + ',' + c;
+const key = `${r},${c}`;
 const stepDir = mazeStepDirs.get(key);
 cell.className = 'maze-cell maze-path' + (isNeighbor ? ' is-neighbor' : '');
 if (isRudolph) {
@@ -1514,9 +1532,9 @@ MAZE_LAYOUT[nr][nc] === 1
 return;
 }
 const dirName = getStepDirectionName(dr, dc);
-mazeStepDirs.set(rudolphPos.r + ',' + rudolphPos.c, dirName);
+mazeStepDirs.set(`${rudolphPos.r},${rudolphPos.c}`, dirName);
 rudolphPos = { r: nr, c: nc };
-mazeStepDirs.set(nr + ',' + nc, dirName);
+mazeStepDirs.set(`${nr},${nc}`, dirName);
 mazeMoves += 1;
 if (nr === MAZE_GOAL.r && nc === MAZE_GOAL.c) {
 isMazeSolved = true;
@@ -1539,64 +1557,12 @@ mazeControlsBox.classList.add('hidden');
 mazeSolvedBox.classList.remove('hidden');
 } else {
 rudolphPos = { r: MAZE_START.r, c: MAZE_START.c };
-mazeStepDirs = new Map([[MAZE_START.r + ',' + MAZE_START.c, 'right']]);
+mazeStepDirs = new Map([[`${MAZE_START.r},${MAZE_START.c}`, 'right']]);
 mazeMoves = 0;
 mazeControlsBox.classList.remove('hidden');
 mazeSolvedBox.classList.add('hidden');
 }
 renderMazeBoard();
-}
-function showRiddleResult(isCorrect, animatePop) {
-riddleResultBox.classList.remove('hidden', 'result-pop', 'border-merryMint', 'border-christmasRed');
-if (animatePop) {
-void riddleResultBox.offsetWidth;
-riddleResultBox.classList.add('result-pop');
-}
-if (isCorrect) {
-riddleResultBox.classList.add('border-merryMint');
-riddleResultText.className = 'font-serif text-sm sm:text-base font-bold leading-snug text-christmasRed';
-riddleResultText.textContent = '¡Exacto, mi amor! Fue en plaza ♥ Te ganaste tu regalo, ¡reclámalo conmigo!';
-} else {
-riddleResultBox.classList.add('border-christmasRed');
-riddleResultText.className = 'font-serif text-sm sm:text-base font-bold leading-snug text-hotChocolate';
-riddleResultText.textContent = '¡Ups, ahí no fue! Intenta con otra opción para ganar tu regalo 😉';
-}
-}
-function setupRiddleGameUI() {
-riddleOptionsGrid.innerHTML = '';
-riddleResultBox.classList.add('hidden');
-RIDDLE_OPTIONS.forEach((opt) => {
-const btn = document.createElement('button');
-btn.type = 'button';
-btn.className = 'riddle-option-btn';
-btn.textContent = opt.label;
-if (isRiddleSolved) {
-btn.disabled = true;
-if (opt.correct) {
-btn.classList.add('is-correct');
-}
-}
-btn.addEventListener('click', () => {
-if (isRiddleSolved) return;
-if (opt.correct) {
-isRiddleSolved = true;
-saveJson(STORAGE_DAY8_RIDDLE_KEY, true);
-btn.classList.add('is-correct');
-riddleOptionsGrid.querySelectorAll('button').forEach((b) => {
-b.disabled = true;
-});
-showRiddleResult(true, true);
-} else {
-btn.classList.add('is-wrong');
-btn.disabled = true;
-showRiddleResult(false, true);
-}
-});
-riddleOptionsGrid.appendChild(btn);
-});
-if (isRiddleSolved) {
-showRiddleResult(true, false);
-}
 }
 document.querySelectorAll('[data-maze-dir]').forEach((btn) => {
 btn.addEventListener('click', () => {
@@ -1610,6 +1576,72 @@ else if (dir === 'right') moveRudolph(0, 1);
 resetMazeBtn.addEventListener('click', () => {
 setupMazeGameUI(true);
 });
+/* =====================================================================
+ADIVINANZA INTERACTIVA DEL DÍA 8
+===================================================================== */
+function showRiddleLegend(selectedOption, correctOption, animatePop) {
+riddleFeedbackBox.classList.remove('hidden', 'result-pop');
+if (animatePop) {
+void riddleFeedbackBox.offsetWidth;
+riddleFeedbackBox.classList.add('result-pop');
+}
+if (selectedOption === correctOption) {
+riddleFeedbackBox.classList.remove('border-hotChocolate/30');
+riddleFeedbackBox.classList.add('border-merryMint');
+riddleFeedbackTitle.textContent = '¡Adivinaste! Tienes regalo ♡';
+riddleFeedbackText.textContent = '¡Sí, fue en plaza! Qué bonito recuerdo contigo, Mariecito. Tu premio es un regalito de mi parte ♥';
+} else {
+riddleFeedbackBox.classList.remove('border-merryMint');
+riddleFeedbackBox.classList.add('border-hotChocolate/30');
+riddleFeedbackTitle.textContent = 'Casi, pero no fue ahí 👀';
+riddleFeedbackText.textContent = 'Piensa bien en nuestro primer besito y vuelve a intentarlo para ganar tu regalo.';
+}
+}
+function renderRiddleOptions(data, selectedOption) {
+riddleOptionsList.innerHTML = '';
+const letters = ['A', 'B', 'C', 'D', 'E'];
+const guessedCorrect = selectedOption === data.riddleCorrectOption;
+data.riddleOptions.forEach((optionText, idx) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+const isThisSelected = selectedOption === optionText;
+const isThisCorrect = optionText === data.riddleCorrectOption;
+const classes = ['riddle-option-btn'];
+if (guessedCorrect && isThisCorrect) {
+classes.push('is-correct');
+} else if (isThisSelected && !isThisCorrect) {
+classes.push('is-wrong');
+}
+btn.className = classes.join(' ');
+btn.disabled = guessedCorrect;
+const badgeIcon = guessedCorrect && isThisCorrect
+? '<span class="text-xs font-bold">✓</span>'
+: (isThisSelected && !isThisCorrect
+? '<span class="text-xs font-bold">✕</span>'
+: `<span class="w-5 h-5 rounded-full bg-hotChocolate/15 text-hotChocolate text-[11px] font-bold flex items-center justify-center flex-shrink-0">${letters[idx] || idx + 1}</span>`);
+btn.innerHTML = `<span class="flex items-center gap-2.5">${badgeIcon}<span>${optionText}</span></span>`;
+btn.addEventListener('click', () => {
+if (guessedCorrect) return;
+savedRiddleAnswer = optionText;
+saveJson(STORAGE_DAY8_RIDDLE_KEY, optionText);
+renderRiddleOptions(data, optionText);
+showRiddleLegend(optionText, data.riddleCorrectOption, true);
+});
+riddleOptionsList.appendChild(btn);
+});
+}
+function setupRiddleGameUI(data) {
+riddleQuestionText.textContent = data.riddleQuestion || 'donde nos dimos nuestro primer beso';
+const currentChoice = savedRiddleAnswer || null;
+renderRiddleOptions(data, currentChoice);
+if (currentChoice) {
+showRiddleLegend(currentChoice, data.riddleCorrectOption, false);
+} else {
+riddleFeedbackBox.classList.add('hidden');
+riddleFeedbackTitle.textContent = '';
+riddleFeedbackText.textContent = '';
+}
+}
 window.addEventListener('keydown', (e) => {
 if (activeModalDay !== 7 || surpriseModal.classList.contains('hidden')) return;
 const keyMap = {
@@ -1677,7 +1709,7 @@ mazeGameContainer.classList.add('hidden');
 }
 if (data.isRiddleGame) {
 riddleGameContainer.classList.remove('hidden');
-setupRiddleGameUI();
+setupRiddleGameUI(data);
 } else {
 riddleGameContainer.classList.add('hidden');
 }
@@ -1693,10 +1725,10 @@ activeModalDay = day;
 const data = getSurpriseForDay(day);
 const tileConfig = TILES_CONFIG.find(t => t.day === day);
 modalDayBadge.textContent = String(day);
-modalDayTitle.textContent = day + ' de Diciembre';
+modalDayTitle.textContent = `${day} de Diciembre`;
 const svgMarkup = tileConfig && !['none', 'snowflakeBg', 'starsBg', 'greeting', 'xmasTag', 'giftBox24'].includes(tileConfig.svgType)
 ? getTileIllustrationSvg(tileConfig.svgType)
-: '<svg class="w-8 h-8 text-christmasRed" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+: `<svg class="w-8 h-8 text-christmasRed" fill="currentColor" viewBox="0 0 24 24"> <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/> </svg>`;
 modalIllustration.innerHTML = svgMarkup;
 renderModalMediaAndText(data);
 surpriseModal.classList.remove('hidden');
@@ -1721,7 +1753,7 @@ function updateCountdownAndDate() {
 const now = new Date();
 const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 if (currentDateBadge) {
-currentDateBadge.textContent = 'Hoy: ' + now.getDate() + ' de ' + months[now.getMonth()];
+currentDateBadge.textContent = `Hoy: ${now.getDate()} de ${months[now.getMonth()]}`;
 }
 let targetYear = now.getFullYear();
 let christmas = new Date(targetYear, 11, 25, 0, 0, 0);
@@ -1761,7 +1793,7 @@ ctx.clearRect(0, 0, width, height);
 flakes.forEach((f) => {
 ctx.beginPath();
 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-ctx.fillStyle = 'rgba(252, 241, 219, ' + f.opacity + ')';
+ctx.fillStyle = `rgba(252, 241, 219, ${f.opacity})`;
 ctx.fill();
 f.y += f.speedY;
 f.x += f.speedX;
@@ -1811,7 +1843,6 @@ ytScript.src = 'https://www.youtube.com/iframe_api';
 document.head.appendChild(ytScript);
 } catch (e) {}
 window.onYouTubeIframeAPIReady = function () {
-if (typeof YT === 'undefined' || !YT.Player) return;
 ytPlayer = new YT.Player('ytPlayerContainer', {
 height: '200',
 width: '200',
