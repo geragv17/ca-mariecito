@@ -853,7 +853,7 @@ html, body {
 }
 
 /* =====================================================================
-   CÁPSULA DE DESEOS 12/12 PARA EL DÍA 12
+   CÁPSULA DE DESEOS 12/12 Y CÁPSULA 2027 (DÍAS 12 Y 13)
 ===================================================================== */
 .wish-chip-btn {
   padding: 0.35rem 0.65rem;
@@ -1540,6 +1540,67 @@ html, body {
           </div>
         </div>
 
+        <!-- Día 13: Mini Cápsula del Tiempo 2027 -->
+        <div id="capsule2027Container" class="hidden pt-3.5 pb-4 px-3.5 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3.5 text-left">
+          <div class="flex items-center justify-between gap-2 bg-freshPine text-snowfall px-3.5 py-2 rounded-xl border border-merryMint/50 shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold text-base sm:text-lg text-merryMint tracking-wider">2027</span>
+              <span class="text-[11px] text-snowfall/85 font-medium">Mini cápsula del tiempo</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[10px] font-bold uppercase tracking-wider">
+              Mitad del calendario
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label for="cap2027Place" class="block text-[11px] font-bold uppercase tracking-wider text-christmasRed mb-1">
+                1. Un lugar al que quieras que vayamos por primera vez juntos 🗺️
+              </label>
+              <input id="cap2027Place" type="text" maxlength="110" placeholder="Ej. Un pueblito mágico, un museo, la playa al atardecer..."
+                     class="w-full px-3 py-2 rounded-xl bg-snowfall border-2 border-hotChocolate/30 focus:border-christmasRed focus:outline-none text-xs sm:text-sm text-hotChocolate font-medium placeholder:text-hotChocolate/45" />
+            </div>
+
+            <div>
+              <label for="cap2027Food" class="block text-[11px] font-bold uppercase tracking-wider text-christmasRed mb-1">
+                2. Una comida o postre que tengamos pendiente probar 🍔🍦
+              </label>
+              <input id="cap2027Food" type="text" maxlength="110" placeholder="Ej. Ramen, crepas, un pastelito nuevo o hamburguesas..."
+                     class="w-full px-3 py-2 rounded-xl bg-snowfall border-2 border-hotChocolate/30 focus:border-christmasRed focus:outline-none text-xs sm:text-sm text-hotChocolate font-medium placeholder:text-hotChocolate/45" />
+            </div>
+
+            <div>
+              <label for="cap2027Goal" class="block text-[11px] font-bold uppercase tracking-wider text-christmasRed mb-1">
+                3. Una meta o aventura (grande o chiquita) a mi lado ⭐
+              </label>
+              <input id="cap2027Goal" type="text" maxlength="110" placeholder="Ej. Hacer un picnic, tomarnos muchas fotos, cumplir un sueño..."
+                     class="w-full px-3 py-2 rounded-xl bg-snowfall border-2 border-hotChocolate/30 focus:border-christmasRed focus:outline-none text-xs sm:text-sm text-hotChocolate font-medium placeholder:text-hotChocolate/45" />
+            </div>
+          </div>
+
+          <div id="cap2027SealedBadge" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3 text-center shadow-sm">
+            <p class="font-serif text-base font-bold text-christmasRed">¡Cápsula para el 2027 guardada! 💕</p>
+            <p class="text-xs text-hotChocolate font-medium mt-0.5">
+              Descarga la postal y mándamela para juntarla con mis 3 respuestas y armar nuestra lista oficial.
+            </p>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
+            <button id="saveCap2027Btn" type="button"
+                    class="wax-seal-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-christmasRed hover:bg-hotChocolate text-snowfall font-semibold text-xs sm:text-sm shadow-md cursor-pointer">
+              <span>Guardar cápsula 2027 ✨</span>
+            </button>
+
+            <button id="downloadCap2027Btn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-merryMint hover:bg-freshPine text-snowfall font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Descargar postal</span>
+            </button>
+          </div>
+        </div>
+
         <div id="modalLinkContainer" class="hidden pt-2">
           <a id="modalExtraLink" href="#" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-merryMint hover:bg-freshPine text-snowfall text-xs sm:text-sm font-semibold transition shadow">
@@ -1577,6 +1638,7 @@ html, body {
   const STORAGE_DAY9_PHOTOBOOTH_KEY = 'adviento_gera_mariecito_day9_photobooth_v1';
   const STORAGE_DAY11_GINGERBREAD_KEY = 'adviento_gera_mariecito_day11_gingerbread_v1';
   const STORAGE_DAY12_WISHES_KEY = 'adviento_gera_mariecito_day12_wishes_v1';
+  const STORAGE_DAY13_CAPSULE_KEY = 'adviento_gera_mariecito_day13_capsule2027_v1';
 
   const memoryFallback = {};
 
@@ -1712,7 +1774,18 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       link: '',
       isPortal1212: true
     },
-    13: { title: 'Tu sonrisa es mi regalo', message: 'No necesito esperar al 25 para abrir mi mejor regalo: tenerte en mi vida es más que suficiente.', image: '', caption: '', link: '' },
+    13: {
+      title: 'Nuestra cápsula para el 2027 ✨',
+      message: `¡Feliz día 13, mi amor! 🎄❤️
+
+Hoy llegamos a la mitad del calendario y me puse a pensar en todo lo que ya hemos vivido juntos —y en todo lo que todavía nos falta por estrenar. Así que hoy abrimos nuestra mini cápsula del tiempo.
+
+Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y mándame la postal (las voy a guardar y no descansaremos hasta tacharlas todas de la lista). Yo ya tengo las mías listas... ¡mándame las tuyas para juntar nuestra lista oficial! 💕`,
+      image: '',
+      caption: '',
+      link: '',
+      isCapsule2027: true
+    },
     14: { title: 'Vale por un postre delicioso', message: 'Porque la vida contigo ya es dulce, pero un buen postre compartido siempre la hace todavía mejor.', image: '', caption: '', link: '' },
     15: { title: '¡Ya pasamos la mitad!', message: 'Faltan solo 10 días para Navidad y cada día me emociona más seguir construyendo recuerdos contigo.', image: '', caption: '', link: '' },
     16: { title: 'Nuestro propio pino de recuerdos', message: 'Si decoráramos un árbol con cada momento bonito que hemos vivido, nos faltarían ramas para colgar tantas alegrías.', image: '', caption: '', link: '' },
@@ -1769,6 +1842,12 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
   let savedWishes1212 = loadJson(STORAGE_DAY12_WISHES_KEY, {
     wishes: ['', '', ''],
     sealed: false
+  });
+  let savedCapsule2027 = loadJson(STORAGE_DAY13_CAPSULE_KEY, {
+    place: '',
+    food: '',
+    goal: '',
+    saved: false
   });
 
   let isCoinTossing = false;
@@ -2050,6 +2129,14 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
   const wishSealedBadge = document.getElementById('wishSealedBadge');
   const sealWishesBtn = document.getElementById('sealWishesBtn');
   const downloadWishesBtn = document.getElementById('downloadWishesBtn');
+
+  const capsule2027Container = document.getElementById('capsule2027Container');
+  const cap2027Place = document.getElementById('cap2027Place');
+  const cap2027Food = document.getElementById('cap2027Food');
+  const cap2027Goal = document.getElementById('cap2027Goal');
+  const cap2027SealedBadge = document.getElementById('cap2027SealedBadge');
+  const saveCap2027Btn = document.getElementById('saveCap2027Btn');
+  const downloadCap2027Btn = document.getElementById('downloadCap2027Btn');
 
   // Laberinto 21x21 difícil con camino 100% verificado desde (1,1) hasta (19,19)
   const MAZE_LAYOUT = [
@@ -3468,29 +3555,30 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       ctx.textAlign = 'center';
       ctx.fillText('Nos volvimos galletas de jengibre ♥', canvas.width / 2, 74);
 
-      ctx.drawImage(girlImg, 95, 105, 250, 375);
-      ctx.drawImage(boyImg, 415, 105, 250, 375);
+      ctx.drawImage(girlImg, 95, 110, 250, 375);
+      ctx.drawImage(boyImg, 415, 110, 250, 375);
 
       ctx.fillStyle = '#563A25';
       ctx.font = 'italic 22px Georgia, serif';
-      ctx.fillText('Gera & Mariecito • Diciembre', canvas.width / 2, 555);
+      ctx.fillText('Gera & Mariecito • 11 de Diciembre', canvas.width / 2, 555);
 
       const link = document.createElement('a');
-      link.download = 'galletas-jengibre-gera-mariecito.png';
+      link.download = 'galletitas-jengibre-gera-mariecito.png';
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('¡Postal de nuestras galletitas guardada! ♥');
+      showToast('¡Nuestras galletitas kiuts se guardaron en tu teléfono! ♥');
     } catch (err) {
-      showToast('No se pudo exportar la imagen, intenta tomarle captura ♥');
+      showToast('No se pudo guardar la imagen, tómale captura ♥');
     }
   });
 
   /* =====================================================================
-     CÁPSULA DE DESEOS 12/12 PARA EL DÍA 12
+     CÁPSULA DE DESEOS 12/12 (DÍA 12)
   ===================================================================== */
   function setupPortal1212UI() {
+    if (!wishInput1) return;
     const wishes = savedWishes1212.wishes || ['', '', ''];
     wishInput1.value = wishes[0] || '';
     wishInput2.value = wishes[1] || '';
@@ -3498,24 +3586,43 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
 
     if (savedWishes1212.sealed) {
       wishSealedBadge.classList.remove('hidden');
-      sealWishesBtn.textContent = 'Actualizar deseos del 12/12 ✨';
+      sealWishesBtn.innerHTML = '<span>Actualizar deseos del 12/12 ✨</span>';
     } else {
       wishSealedBadge.classList.add('hidden');
-      sealWishesBtn.textContent = 'Sellar deseos del 12/12 ✨';
+      sealWishesBtn.innerHTML = '<span>Sellar deseos del 12/12 ✨</span>';
     }
   }
+
+  function syncWishesInputsToState(markSealed) {
+    savedWishes1212.wishes = [
+      wishInput1.value.trim(),
+      wishInput2.value.trim(),
+      wishInput3.value.trim()
+    ];
+    if (markSealed) {
+      savedWishes1212.sealed = true;
+    }
+    saveJson(STORAGE_DAY12_WISHES_KEY, savedWishes1212);
+  }
+
+  [wishInput1, wishInput2, wishInput3].forEach((inp) => {
+    if (!inp) return;
+    inp.addEventListener('input', () => syncWishesInputsToState(false));
+  });
 
   document.querySelectorAll('[data-wish-preset]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const text = chip.dataset.wishPreset;
       const inputs = [wishInput1, wishInput2, wishInput3];
-      const emptyInput = inputs.find((inp) => inp.value.trim() === '');
-      if (emptyInput) {
-        emptyInput.value = text;
-        emptyInput.focus();
+      const emptyInp = inputs.find((el) => !el.value.trim());
+      if (emptyInp) {
+        emptyInp.value = text;
+        syncWishesInputsToState(false);
+        showToast('Deseo agregado a tu lista ✨');
       } else {
         wishInput3.value = text;
-        wishInput3.focus();
+        syncWishesInputsToState(false);
+        showToast('Deseo actualizado ✨');
       }
     });
   });
@@ -3526,22 +3633,17 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     const w3 = wishInput3.value.trim();
 
     if (!w1 && !w2 && !w3) {
-      showToast('Escribe o elige al menos un deseo para sellar el 12/12 ✨');
+      showToast('Escribe al menos un deseo antes de sellar el 12/12 ♥');
       wishInput1.focus();
       return;
     }
 
-    savedWishes1212 = {
-      wishes: [w1, w2, w3],
-      sealed: true
-    };
-    saveJson(STORAGE_DAY12_WISHES_KEY, savedWishes1212);
-
+    syncWishesInputsToState(true);
     wishSealedBadge.classList.remove('hidden', 'result-pop');
     void wishSealedBadge.offsetWidth;
     wishSealedBadge.classList.add('result-pop');
-    sealWishesBtn.textContent = 'Actualizar deseos del 12/12 ✨';
-    showToast('¡Deseos del 12/12 sellados y guardados en nuestro corazón! ♥');
+    sealWishesBtn.innerHTML = '<span>Actualizar deseos del 12/12 ✨</span>';
+    showToast('¡Tus deseos del 12/12 quedaron sellados con amor! ✨');
   });
 
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -3564,9 +3666,12 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
   }
 
   downloadWishesBtn.addEventListener('click', () => {
-    const w1 = wishInput1.value.trim() || 'Seguir construyendo recuerdos juntos';
-    const w2 = wishInput2.value.trim() || 'Muchos abrazos, risas y besitos';
-    const w3 = wishInput3.value.trim() || 'Que el próximo año nos siga encontrando de la mano';
+    syncWishesInputsToState(savedWishes1212.sealed);
+    const wList = [
+      wishInput1.value.trim() || 'Que sigamos siempre juntitos y felices',
+      wishInput2.value.trim() || 'Más momentos bonitos de tu mano',
+      wishInput3.value.trim() || 'Un año nuevo lleno de amor para los dos'
+    ];
 
     const canvas = document.createElement('canvas');
     canvas.width = 760;
@@ -3576,51 +3681,37 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     ctx.fillStyle = '#192B23';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = '#FCF1DB';
-    ctx.fillRect(26, 26, canvas.width - 52, canvas.height - 52);
-
-    ctx.strokeStyle = '#7F1A1C';
+    ctx.strokeStyle = '#FCF1DB';
     ctx.lineWidth = 4;
-    ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
-
-    ctx.fillStyle = '#7B925E';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('PORTAL ESPEJO • 12 : 12', canvas.width / 2, 95);
+    ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
 
     ctx.fillStyle = '#7F1A1C';
-    ctx.font = 'bold 34px Georgia, serif';
-    ctx.fillText('Primer y último 12/12 del año', canvas.width / 2, 142);
+    ctx.fillRect(44, 44, canvas.width - 88, 92);
 
-    ctx.strokeStyle = 'rgba(86, 58, 37, 0.3)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(140, 168);
-    ctx.lineTo(canvas.width - 140, 168);
-    ctx.stroke();
+    ctx.fillStyle = '#FCF1DB';
+    ctx.font = 'bold 30px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Portal 12/12 • Nuestros Deseos ✨', canvas.width / 2, 100);
 
-    const items = [
-      { label: 'DESEO 1', text: w1 },
-      { label: 'DESEO 2', text: w2 },
-      { label: 'DESEO 3', text: w3 }
-    ];
+    ctx.fillStyle = '#FCF1DB';
+    ctx.fillRect(44, 156, canvas.width - 88, 410);
 
-    let curY = 215;
-    items.forEach((item) => {
+    let cursorY = 205;
+    wList.forEach((wishText, index) => {
       ctx.fillStyle = '#7F1A1C';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillText(item.label, canvas.width / 2, curY);
-      curY += 28;
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`DESEO ${index + 1}`, 74, cursorY);
 
       ctx.fillStyle = '#563A25';
-      ctx.font = 'italic 22px Georgia, serif';
-      curY = wrapCanvasText(ctx, `“${item.text}”`, canvas.width / 2, curY, 560, 28);
-      curY += 22;
+      ctx.font = 'italic 21px Georgia, serif';
+      cursorY = wrapCanvasText(ctx, `“${wishText}”`, 74, cursorY + 28, canvas.width - 148, 28) + 22;
     });
 
     ctx.fillStyle = '#7B925E';
-    ctx.font = 'italic bold 21px Georgia, serif';
-    ctx.fillText('Con todo mi amor, Gera para Mariecito ♥', canvas.width / 2, 595);
+    ctx.font = 'italic 20px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Primer y último 12/12 del año • Gera & Mariecito ♥', canvas.width / 2, 615);
 
     const link = document.createElement('a');
     link.download = 'deseos-12-12-gera-mariecito.png';
@@ -3628,34 +3719,138 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('¡Postal de tus deseos del 12/12 guardada! ♥');
+    showToast('¡Postal con tus deseos del 12/12 descargada! ✨');
+  });
+
+  /* =====================================================================
+     MINI CÁPSULA DEL TIEMPO 2027 (DÍA 13)
+  ===================================================================== */
+  function setupCapsule2027UI() {
+    if (!cap2027Place) return;
+    cap2027Place.value = savedCapsule2027.place || '';
+    cap2027Food.value = savedCapsule2027.food || '';
+    cap2027Goal.value = savedCapsule2027.goal || '';
+
+    if (savedCapsule2027.saved) {
+      cap2027SealedBadge.classList.remove('hidden');
+      saveCap2027Btn.innerHTML = '<span>Actualizar cápsula 2027 ✨</span>';
+    } else {
+      cap2027SealedBadge.classList.add('hidden');
+      saveCap2027Btn.innerHTML = '<span>Guardar cápsula 2027 ✨</span>';
+    }
+  }
+
+  function syncCapsule2027ToState(markSaved) {
+    savedCapsule2027.place = cap2027Place.value.trim();
+    savedCapsule2027.food = cap2027Food.value.trim();
+    savedCapsule2027.goal = cap2027Goal.value.trim();
+    if (markSaved) {
+      savedCapsule2027.saved = true;
+    }
+    saveJson(STORAGE_DAY13_CAPSULE_KEY, savedCapsule2027);
+  }
+
+  [cap2027Place, cap2027Food, cap2027Goal].forEach((inp) => {
+    if (!inp) return;
+    inp.addEventListener('input', () => syncCapsule2027ToState(false));
+  });
+
+  saveCap2027Btn.addEventListener('click', () => {
+    const p = cap2027Place.value.trim();
+    const f = cap2027Food.value.trim();
+    const g = cap2027Goal.value.trim();
+
+    if (!p && !f && !g) {
+      showToast('Escribe al menos una idea para nuestro 2027 ♥');
+      cap2027Place.focus();
+      return;
+    }
+
+    syncCapsule2027ToState(true);
+    cap2027SealedBadge.classList.remove('hidden', 'result-pop');
+    void cap2027SealedBadge.offsetWidth;
+    cap2027SealedBadge.classList.add('result-pop');
+    saveCap2027Btn.innerHTML = '<span>Actualizar cápsula 2027 ✨</span>';
+    showToast('¡Cápsula del 2027 guardada! Ahora puedes descargar la postal 💕');
+  });
+
+  downloadCap2027Btn.addEventListener('click', () => {
+    syncCapsule2027ToState(savedCapsule2027.saved);
+    const items = [
+      { label: '1. LUGAR POR ESTRENAR JUNTOS 🗺️', value: cap2027Place.value.trim() || 'Nuestro próximo destino juntos' },
+      { label: '2. COMIDA O POSTRE PENDIENTE 🍔🍦', value: cap2027Food.value.trim() || 'Una cita deliciosa para probar algo nuevo' },
+      { label: '3. META O AVENTURA A MI LADO ⭐', value: cap2027Goal.value.trim() || 'Seguir cumpliendo sueños de la mano' }
+    ];
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 760;
+    canvas.height = 700;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#192B23';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = '#FCF1DB';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+    ctx.fillStyle = '#7F1A1C';
+    ctx.fillRect(44, 44, canvas.width - 88, 92);
+
+    ctx.fillStyle = '#FCF1DB';
+    ctx.font = 'bold 29px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Nuestra Cápsula para el 2027 ✨', canvas.width / 2, 100);
+
+    ctx.fillStyle = '#FCF1DB';
+    ctx.fillRect(44, 156, canvas.width - 88, 430);
+
+    let cursorY = 204;
+    items.forEach((item) => {
+      ctx.fillStyle = '#7F1A1C';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(item.label, 74, cursorY);
+
+      ctx.fillStyle = '#563A25';
+      ctx.font = 'italic 20px Georgia, serif';
+      cursorY = wrapCanvasText(ctx, `“${item.value}”`, 74, cursorY + 28, canvas.width - 148, 28) + 24;
+    });
+
+    ctx.fillStyle = '#7B925E';
+    ctx.font = 'italic 20px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Lista oficial de Mariecito & Gera • Día 13 de Adviento ♥', canvas.width / 2, 635);
+
+    const link = document.createElement('a');
+    link.download = 'capsula-2027-mariecito-gera.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('¡Postal de nuestra cápsula 2027 descargada! Mándamela 💕');
   });
 
   function openSurpriseModal(day) {
     activeModalDay = day;
     const data = getSurpriseForDay(day);
-    const tileMeta = TILES_CONFIG.find(t => t.day === day);
+    const tileCfg = TILES_CONFIG.find(t => t.day === day);
 
     modalDayBadge.textContent = String(day);
     modalDayTitle.textContent = `${day} de Diciembre`;
-    modalSubtitle.textContent = data.title;
+    modalSubtitle.textContent = data.title || `Sorpresa del ${day} de Diciembre`;
+    modalMessage.textContent = data.message || '';
 
-    if (data.image && data.image.trim() !== '') {
-      modalPhotoImg.src = data.image.trim();
-      modalPhotoCaption.textContent = data.caption ? `“${data.caption}”` : '';
-      modalPhotoCaption.style.display = data.caption ? 'block' : 'none';
-      modalPhotoContainer.classList.remove('hidden');
-    } else {
-      modalPhotoImg.src = '';
-      modalPhotoCaption.textContent = '';
-      modalPhotoContainer.classList.add('hidden');
-    }
-
-    if (data.message && data.message.trim() !== '') {
-      modalMessage.textContent = data.message;
+    if (data.message && data.message.trim().length > 0) {
       modalMessage.classList.remove('hidden');
+      if (data.message.length > 140) {
+        modalMessage.classList.remove('text-center');
+        modalMessage.classList.add('text-left');
+      } else {
+        modalMessage.classList.remove('text-left');
+        modalMessage.classList.add('text-center');
+      }
     } else {
-      modalMessage.textContent = '';
       modalMessage.classList.add('hidden');
     }
 
@@ -3708,6 +3903,22 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       portal1212Container.classList.add('hidden');
     }
 
+    if (data.isCapsule2027) {
+      capsule2027Container.classList.remove('hidden');
+      setupCapsule2027UI();
+    } else {
+      capsule2027Container.classList.add('hidden');
+    }
+
+    if (data.image && data.image.trim() !== '') {
+      modalPhotoImg.src = data.image.trim();
+      modalPhotoCaption.textContent = data.caption || '';
+      modalPhotoContainer.classList.remove('hidden');
+    } else {
+      modalPhotoContainer.classList.add('hidden');
+      modalPhotoImg.src = '';
+    }
+
     if (data.link && data.link.trim() !== '') {
       modalExtraLink.href = data.link.trim();
       modalLinkContainer.classList.remove('hidden');
@@ -3715,14 +3926,13 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       modalLinkContainer.classList.add('hidden');
     }
 
-    const iconHtml = tileMeta ? getTileIllustrationSvg(tileMeta.svgType) : '';
-    if (iconHtml && tileMeta.svgType !== 'giftBox24' && tileMeta.svgType !== 'xmasTag' && tileMeta.svgType !== 'starsBg') {
-      modalIllustration.innerHTML = iconHtml;
-      modalIllustration.classList.remove('hidden');
-    } else {
-      modalIllustration.innerHTML = `<svg class="w-8 h-8 text-christmasRed" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
-      modalIllustration.classList.remove('hidden');
-    }
+    const svgSnippet = tileCfg ? getTileIllustrationSvg(tileCfg.svgType) : '';
+    modalIllustration.innerHTML = (svgSnippet && !svgSnippet.startsWith('<span'))
+      ? svgSnippet
+      : `<svg class="w-8 h-8 text-christmasRed" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+    const modalScrollArea = surpriseModal.querySelector('.overflow-y-auto');
+    if (modalScrollArea) modalScrollArea.scrollTop = 0;
 
     surpriseModal.classList.remove('hidden');
     surpriseModal.classList.add('flex');
@@ -3741,12 +3951,14 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !surpriseModal.classList.contains('hidden')) {
+    if (surpriseModal.classList.contains('hidden')) return;
+
+    if (e.key === 'Escape') {
       closeSurpriseModal();
       return;
     }
 
-    if (!surpriseModal.classList.contains('hidden') && activeModalDay === 7 && !isMazeSolved) {
+    if (activeModalDay === 7 && !isMazeSolved) {
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
         e.preventDefault();
         moveRudolph(-1, 0);
@@ -3763,173 +3975,199 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     }
   });
 
+  /* =====================================================================
+     REPRODUCTOR YOUTUBE "SNOW FLOWER"
+  ===================================================================== */
+  const YOUTUBE_VIDEO_ID = '2nY0spA5UL4';
+  let ytPlayer = null;
+  let ytApiReady = false;
+  let wantsMusicPlaying = false;
+  let isMusicPlaying = false;
+
+  function updateMusicButtonsUI(playing) {
+    isMusicPlaying = playing;
+    document.querySelectorAll('[data-music-bars]').forEach(el => {
+      if (playing) el.classList.remove('music-paused');
+      else el.classList.add('music-paused');
+    });
+    document.querySelectorAll('[data-music-label]').forEach(el => {
+      el.textContent = playing ? 'Sonando: Snow Flower' : 'Snow Flower';
+    });
+  }
+
+  function ensureMusicPlaying() {
+    wantsMusicPlaying = true;
+    if (ytPlayer && ytApiReady && typeof ytPlayer.playVideo === 'function') {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(75);
+      ytPlayer.playVideo();
+    }
+  }
+
+  function toggleBackgroundMusic() {
+    if (!ytPlayer || !ytApiReady) {
+      wantsMusicPlaying = !wantsMusicPlaying;
+      updateMusicButtonsUI(wantsMusicPlaying);
+      showToast('Cargando Snow Flower...');
+      return;
+    }
+
+    if (isMusicPlaying) {
+      wantsMusicPlaying = false;
+      ytPlayer.pauseVideo();
+      updateMusicButtonsUI(false);
+    } else {
+      wantsMusicPlaying = true;
+      ytPlayer.unMute();
+      ytPlayer.setVolume(75);
+      ytPlayer.playVideo();
+      updateMusicButtonsUI(true);
+    }
+  }
+
+  document.querySelectorAll('[data-music-toggle]').forEach(btn => {
+    btn.addEventListener('click', toggleBackgroundMusic);
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    ytPlayer = new YT.Player('ytPlayerContainer', {
+      height: '200',
+      width: '200',
+      videoId: YOUTUBE_VIDEO_ID,
+      playerVars: {
+        autoplay: 1,
+        loop: 1,
+        playlist: YOUTUBE_VIDEO_ID,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: function (event) {
+          ytApiReady = true;
+          event.target.setVolume(75);
+          if (wantsMusicPlaying) {
+            event.target.unMute();
+            event.target.playVideo();
+          } else {
+            event.target.playVideo();
+          }
+        },
+        onStateChange: function (event) {
+          if (event.data === YT.PlayerState.PLAYING) {
+            updateMusicButtonsUI(true);
+          } else if (event.data === YT.PlayerState.PAUSED) {
+            updateMusicButtonsUI(false);
+          } else if (event.data === YT.PlayerState.ENDED) {
+            event.target.playVideo();
+          }
+        }
+      }
+    });
+  };
+
+  function loadYouTubeIframeApi() {
+    if (window.YT && window.YT.Player) {
+      window.onYouTubeIframeAPIReady();
+      return;
+    }
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+  }
+
+  const unlockMusicOnFirstInteraction = () => {
+    if (!isMusicPlaying && ytPlayer && ytApiReady && typeof ytPlayer.playVideo === 'function') {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(75);
+      ytPlayer.playVideo();
+    }
+  };
+  document.addEventListener('pointerdown', unlockMusicOnFirstInteraction, { once: true });
+
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
   const cdMinutes = document.getElementById('cdMinutes');
   const cdSeconds = document.getElementById('cdSeconds');
   const currentDateBadge = document.getElementById('currentDateBadge');
 
-  function updateDateBadge() {
+  function updateCountdownAndDate() {
     const now = new Date();
-    const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    currentDateBadge.textContent = `${now.getDate()} de ${months[now.getMonth()]}`;
-  }
+    const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    currentDateBadge.textContent = `Hoy: ${now.getDate()} ${months[now.getMonth()]}`;
 
-  function updateChristmasCountdown() {
-    const now = new Date();
     let targetYear = now.getFullYear();
     if (now.getMonth() === 11 && now.getDate() > 25) targetYear += 1;
+
     const christmasTarget = new Date(targetYear, 11, 25, 0, 0, 0);
-    const diff = christmasTarget.getTime() - now.getTime();
-    if (diff <= 0) {
-      cdDays.textContent = '00';
-      cdHours.textContent = '00';
-      cdMinutes.textContent = '00';
-      cdSeconds.textContent = '00';
-      return;
-    }
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
+    const diffMs = Math.max(0, christmasTarget.getTime() - now.getTime());
+
+    const totalSeconds = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
     cdDays.textContent = String(days).padStart(2, '0');
     cdHours.textContent = String(hours).padStart(2, '0');
     cdMinutes.textContent = String(minutes).padStart(2, '0');
     cdSeconds.textContent = String(seconds).padStart(2, '0');
   }
 
-  let ytPlayer = null;
-  let ytReady = false;
-  let wantMusicPlaying = true;
+  function initSnowfall() {
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
-  function updateMusicButtonsUI(isPlaying) {
-    document.querySelectorAll('[data-music-bars]').forEach(el => {
-      if (isPlaying) el.classList.remove('music-paused');
-      else el.classList.add('music-paused');
+    const flakeCount = Math.min(75, Math.floor((width * height) / 16000));
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.3 + 0.9,
+      speedY: Math.random() * 0.65 + 0.25,
+      drift: Math.random() * 0.5 - 0.25,
+      opacity: Math.random() * 0.48 + 0.16
+    }));
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     });
-    document.querySelectorAll('[data-music-label]').forEach(el => {
-      el.textContent = isPlaying ? 'Sonando: Snow Flower' : 'Escuchar Snow Flower';
-    });
-  }
 
-  function ensureMusicPlaying() {
-    wantMusicPlaying = true;
-    if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      ytPlayer.unMute();
-      ytPlayer.setVolume(80);
-      ytPlayer.playVideo();
-      updateMusicButtonsUI(true);
-    }
-  }
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(252, 241, 219, ${f.opacity})`;
+        ctx.fill();
 
-  function toggleMusicPlayback() {
-    if (!ytReady || !ytPlayer) {
-      wantMusicPlaying = !wantMusicPlaying;
-      updateMusicButtonsUI(wantMusicPlaying);
-      return;
-    }
-    const state = ytPlayer.getPlayerState();
-    if (state === 1) {
-      wantMusicPlaying = false;
-      ytPlayer.pauseVideo();
-      updateMusicButtonsUI(false);
-    } else {
-      ensureMusicPlaying();
-    }
-  }
+        f.y += f.speedY;
+        f.x += f.drift + Math.sin(f.y * 0.015) * 0.2;
 
-  document.querySelectorAll('[data-music-toggle]').forEach(btn => btn.addEventListener('click', toggleMusicPlayback));
-
-  window.onYouTubeIframeAPIReady = function () {
-    ytPlayer = new YT.Player('ytPlayerContainer', {
-      height: '200',
-      width: '200',
-      videoId: '2nY0spA5UL4',
-      playerVars: { autoplay: 1, loop: 1, playlist: '2nY0spA5UL4', controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1 },
-      events: {
-        onReady: function (event) {
-          ytReady = true;
-          if (wantMusicPlaying) {
-            event.target.unMute();
-            event.target.setVolume(80);
-            event.target.playVideo();
-          }
-        },
-        onStateChange: function (event) {
-          if (event.data === 1) updateMusicButtonsUI(true);
-          else if (event.data === 2) updateMusicButtonsUI(false);
-          else if (event.data === 0) event.target.playVideo();
+        if (f.y > height + 5) {
+          f.y = -5;
+          f.x = Math.random() * width;
         }
+        if (f.x > width + 5) f.x = -5;
+        if (f.x < -5) f.x = width + 5;
       }
-    });
-  };
-
-  function unlockAudioOnFirstInteraction() {
-    if (wantMusicPlaying && ytReady && ytPlayer) {
-      const state = ytPlayer.getPlayerState();
-      if (state !== 1) ensureMusicPlaying();
+      requestAnimationFrame(animate);
     }
-    document.removeEventListener('pointerdown', unlockAudioOnFirstInteraction);
-    document.removeEventListener('keydown', unlockAudioOnFirstInteraction);
-  }
-  document.addEventListener('pointerdown', unlockAudioOnFirstInteraction);
-  document.addEventListener('keydown', unlockAudioOnFirstInteraction);
-
-  const ytScript = document.createElement('script');
-  ytScript.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(ytScript);
-
-  const snowCanvas = document.getElementById('snowCanvas');
-  const snowCtx = snowCanvas.getContext('2d');
-  let snowflakes = [];
-
-  function resizeSnowCanvas() {
-    snowCanvas.width = window.innerWidth;
-    snowCanvas.height = window.innerHeight;
+    animate();
   }
 
-  function createSnowflakes() {
-    const count = Math.min(70, Math.floor(window.innerWidth / 16));
-    snowflakes = [];
-    for (let i = 0; i < count; i++) {
-      snowflakes.push({
-        x: Math.random() * snowCanvas.width,
-        y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.4 + 0.8,
-        speedY: Math.random() * 0.65 + 0.25,
-        speedX: (Math.random() - 0.5) * 0.35,
-        opacity: Math.random() * 0.45 + 0.15
-      });
-    }
-  }
-
-  function animateSnow() {
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    for (let i = 0; i < snowflakes.length; i++) {
-      const f = snowflakes[i];
-      snowCtx.beginPath();
-      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = `rgba(252, 241, 219, ${f.opacity})`;
-      snowCtx.fill();
-      f.y += f.speedY;
-      f.x += f.speedX;
-      if (f.y > snowCanvas.height + 5) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
-      if (f.x > snowCanvas.width + 5) f.x = -5;
-      else if (f.x < -5) f.x = snowCanvas.width + 5;
-    }
-    requestAnimationFrame(animateSnow);
-  }
-
-  window.addEventListener('resize', () => { resizeSnowCanvas(); createSnowflakes(); });
-
-  resizeSnowCanvas();
-  createSnowflakes();
-  animateSnow();
-  playTreeDecorationAnimation();
-  updateDateBadge();
-  updateChristmasCountdown();
-  setInterval(updateChristmasCountdown, 1000);
   renderCalendarGrid();
+  updateCountdownAndDate();
+  setInterval(updateCountdownAndDate, 1000);
+  playTreeDecorationAnimation();
+  initSnowfall();
+  loadYouTubeIframeApi();
 })();
 </script>
 </body>
