@@ -853,7 +853,7 @@ html, body {
 }
 
 /* =====================================================================
-   CÁPSULA DE DESEOS 12/12 (DÍA 12) Y RASCA Y GANA (DÍA 13)
+   CÁPSULA DE DESEOS 12/12 Y CÁPSULA 2027 (DÍAS 12 Y 13)
 ===================================================================== */
 .wish-chip-btn {
   padding: 0.35rem 0.65rem;
@@ -887,38 +887,44 @@ html, body {
   transform: scale(0.97);
 }
 
-.scratch-ticket-frame {
-  position: relative;
-  width: 100%;
-  max-width: 340px;
-  height: 190px;
-  margin: 0 auto;
-  border-radius: 1.15rem;
+/* =====================================================================
+   DICCIONARIO SECRETO / RECUERDOS DESBLOQUEABLES (DÍA 14)
+===================================================================== */
+.memory-card-item {
+  border-radius: 1rem;
+  border: 2px solid rgba(86, 58, 37, 0.28);
+  background-color: #FCF1DB;
   overflow: hidden;
-  border: 3px solid #563A25;
-  box-shadow: 0 12px 26px rgba(86, 58, 37, 0.32);
-  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #FCF1DB 70%, #eed8b1 100%);
-  user-select: none;
-  touch-action: none;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.scratch-canvas-layer {
-  position: absolute;
-  inset: 0;
+.memory-card-item.is-revealed {
+  border-color: #7B925E;
+  box-shadow: 0 6px 14px rgba(86, 58, 37, 0.16);
+}
+
+.memory-card-trigger {
   width: 100%;
-  height: 100%;
-  cursor: grab;
-  transition: opacity 0.65s ease;
-  z-index: 10;
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
 }
 
-.scratch-canvas-layer:active {
-  cursor: grabbing;
+.memory-card-trigger:hover {
+  background-color: rgba(123, 146, 94, 0.12);
 }
 
-.scratch-canvas-layer.is-revealed {
-  opacity: 0;
-  pointer-events: none;
+.memory-card-body {
+  padding: 0 0.9rem 0.85rem 0.9rem;
+  border-top: 1px dashed rgba(86, 58, 37, 0.22);
+  padding-top: 0.65rem;
+  animation: resultPop 0.3s ease-out forwards;
 }
 </style>
 </head>
@@ -1574,40 +1580,86 @@ html, body {
           </div>
         </div>
 
-        <!-- Día 13: Rasca y Gana Navideño -->
-        <div id="scratchCardContainer" class="hidden pt-3.5 pb-4 px-3.5 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3 text-center">
-          <div class="flex items-center justify-between gap-2 text-xs font-bold text-hotChocolate">
-            <span id="scratchStatusLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-merryMint/25 text-freshPine border border-merryMint/40">
-              <span>Pasa tu dedito para rascar ✨</span>
+        <!-- Día 13: Mini Cápsula del Tiempo 2027 -->
+        <div id="capsule2027Container" class="hidden pt-3.5 pb-4 px-3.5 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3.5 text-left">
+          <div class="flex items-center justify-between gap-2 bg-freshPine text-snowfall px-3.5 py-2 rounded-xl border border-merryMint/50 shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-bold text-base sm:text-lg text-merryMint tracking-wider">2027</span>
+              <span class="text-[11px] text-snowfall/85 font-medium">Mini cápsula del tiempo</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[10px] font-bold uppercase tracking-wider">
+              Mitad del calendario
             </span>
-            <button id="resetScratchBtn" type="button"
-                    class="px-2.5 py-1 rounded-lg bg-snowfall hover:bg-christmasRed hover:text-snowfall text-hotChocolate border border-hotChocolate/30 transition cursor-pointer">
-              Volver a cubrir
-            </button>
           </div>
 
-          <div class="scratch-ticket-frame">
-            <!-- Premio oculto debajo -->
-            <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-christmasRed text-snowfall text-[10px] font-bold uppercase tracking-widest mb-1.5">
-                Vale Especial • Día 13
-              </span>
-              <h5 id="scratchPrizeTitle" class="font-serif text-lg sm:text-xl font-bold text-christmasRed leading-snug">
-                Cita navideña sorpresa
-              </h5>
-              <p id="scratchPrizeDesc" class="text-xs sm:text-sm text-hotChocolate font-medium mt-1 leading-relaxed">
-                Válido por una salida planeada 100% por mí: tú solo te pones guapo, pagas todo y disfrutas ♥
-              </p>
+          <div class="space-y-2.5">
+            <div>
+              <label for="cap2027Place" class="block text-[11px] font-bold uppercase tracking-wider text-christmasRed mb-1">
+                1. Un lugar al que quieras que vayamos por primera vez juntos 🗺️
+              </label>
+              <input id="cap2027Place" type="text" maxlength="110" placeholder="Ej. Un pueblito mágico, un museo, la playa al atardecer..."
+                     class="w-full px-3 py-2 rounded-xl bg-snowfall border-2 border-hotChocolate/30 focus:border-christmasRed focus:outline-none text-xs sm:text-sm text-hotChocolate font-medium placeholder:text-hotChocolate/45" />
             </div>
 
-            <!-- Capa rascable -->
-            <canvas id="scratchCanvas" class="scratch-canvas-layer" aria-label="Tarjeta rasca y gana navideña"></canvas>
+            <div>
+              <label for="cap2027Food" class="block text-[11px] font-bold uppercase tracking-wider text-christmasRed mb-1">
+                2. Una comida o postre que tengamos pendiente probar 🍔🍦
+              </label>
+              <input id="cap2027Food" type="text" maxlength="110" placeholder="Ej. Ramen, crepas, un pastelito nuevo o hamburguesas..."
+                     class="w-full px-3 py-2 rounded-xl bg-snowfall border-2 border-hotChocolate/30 focus:border-christmasRed focus:outline-none text-xs sm:text-sm text-hotChocolate font-medium placeholder:text-hotChocolate/45" />
+            </div>
+
+            <div>
+              <label for="cap2027Goal" class="block text-[11px] font-bold uppercase tracking-wider text-christmasRed mb-1">
+                3. Una meta o aventura (grande o chiquita) a mi lado ⭐
+              </label>
+              <input id="cap2027Goal" type="text" maxlength="110" placeholder="Ej. Hacer un picnic, tomarnos muchas fotos, cumplir un sueño..."
+                     class="w-full px-3 py-2 rounded-xl bg-snowfall border-2 border-hotChocolate/30 focus:border-christmasRed focus:outline-none text-xs sm:text-sm text-hotChocolate font-medium placeholder:text-hotChocolate/45" />
+            </div>
           </div>
 
-          <div id="scratchRevealedBox" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3 shadow-sm">
-            <p class="font-serif text-base font-bold text-christmasRed">¡Premio desbloqueado, mi niño! 🎟️♥</p>
+          <div id="cap2027SealedBadge" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3 text-center shadow-sm">
+            <p class="font-serif text-base font-bold text-christmasRed">¡Cápsula para el 2027 guardada! 💕</p>
             <p class="text-xs text-hotChocolate font-medium mt-0.5">
-              Tómale captura o dímelo para ponerle fecha a nuestra cita sorpresa.
+              Descarga la postal y mándamela para juntarla con mis 3 respuestas y armar nuestra lista oficial.
+            </p>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
+            <button id="saveCap2027Btn" type="button"
+                    class="wax-seal-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-christmasRed hover:bg-hotChocolate text-snowfall font-semibold text-xs sm:text-sm shadow-md cursor-pointer">
+              <span>Guardar cápsula 2027 ✨</span>
+            </button>
+
+            <button id="downloadCap2027Btn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-merryMint hover:bg-freshPine text-snowfall font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Descargar postal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Día 14: Nuestro Diccionario Secreto -->
+        <div id="dictionaryDay14Container" class="hidden pt-3.5 pb-4 px-3.5 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3 text-left">
+          <div class="flex items-center justify-between gap-2 bg-freshPine text-snowfall px-3.5 py-2 rounded-xl border border-merryMint/50 shadow-sm">
+            <span class="font-serif font-bold text-xs sm:text-sm text-merryMint">Edición Exclusiva • Gera &amp; Mariecito</span>
+            <span id="dictProgressBadge" class="px-2 py-0.5 rounded-full bg-christmasRed text-snowfall text-[10px] font-bold">
+              0 / 5 leídos
+            </span>
+          </div>
+
+          <p class="text-xs font-semibold text-hotChocolate/85">
+            Toca cada frase o recuerdo para abrir su significado en nuestra historia:
+          </p>
+
+          <div id="dictionaryCardsList" class="space-y-2.5"></div>
+
+          <div id="dictAllReadNote" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3 text-center shadow-sm">
+            <p class="font-serif text-base font-bold text-christmasRed">¡Leíste todo nuestro diccionario! ♥</p>
+            <p class="text-xs text-hotChocolate font-medium mt-0.5">
+              Desde lo más tontito hasta los días más caóticos, todo se vuelve mi recuerdo favorito si es contigo.
             </p>
           </div>
         </div>
@@ -1649,9 +1701,8 @@ html, body {
   const STORAGE_DAY9_PHOTOBOOTH_KEY = 'adviento_gera_mariecito_day9_photobooth_v1';
   const STORAGE_DAY11_GINGERBREAD_KEY = 'adviento_gera_mariecito_day11_gingerbread_v1';
   const STORAGE_DAY12_WISHES_KEY = 'adviento_gera_mariecito_day12_wishes_v1';
-  const STORAGE_DAY13_SCRATCH_KEY = 'adviento_gera_mariecito_day13_scratch_v1';
-
-  const UNLOCK_HOUR = 8; // Hora de apertura diaria (8:00 a.m.)
+  const STORAGE_DAY13_CAPSULE_KEY = 'adviento_gera_mariecito_day13_capsule2027_v1';
+  const STORAGE_DAY14_DICT_KEY = 'adviento_gera_mariecito_day14_dict_v1';
 
   const memoryFallback = {};
 
@@ -1788,16 +1839,52 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       isPortal1212: true
     },
     13: {
-      title: 'Rasca y Gana Navideño 🎟️✨',
-      message: 'Llegamos a la mitad del calendario y hoy te toca un pequeño premio sorpresa. Rasca la tarjeta de escarcha para descubrir qué ganaste:',
+      title: 'Nuestra cápsula para el 2027 ✨',
+      message: `¡Feliz día 13, mi amor! 🎄❤️
+
+Hoy llegamos a la mitad del calendario y me puse a pensar en todo lo que ya hemos vivido juntos —y en todo lo que todavía nos falta por estrenar. Así que hoy abrimos nuestra mini cápsula del tiempo.
+
+Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y mándame la postal (las voy a guardar y no descansaremos hasta tacharlas todas de la lista). Yo ya tengo las mías listas... ¡mándame las tuyas para juntar nuestra lista oficial! 💕`,
       image: '',
       caption: '',
       link: '',
-      isScratchCard: true,
-      scratchPrizeTitle: 'Cita navideña sorpresa ♥',
-      scratchPrizeDesc: 'Válido por una salida planeada 100% por mí: tú solo te pones guapo, pagas todo y disfrutas ♥'
+      isCapsule2027: true
     },
-    14: { title: 'Vale por un postre delicioso', message: 'Porque la vida contigo ya es dulce, pero un buen postre compartido siempre la hace todavía mejor.', image: '', caption: '', link: '' },
+    14: {
+      title: 'Nuestro diccionario secreto 📖♡',
+      message: 'Hay frases y anécdotas que para cualquier otra persona sonarían rarísimas, pero para nosotros son pedacitos de nuestra historia. Aquí van 5 de mis favoritas:',
+      image: '',
+      caption: '',
+      link: '',
+      isDictionaryDay14: true,
+      dictionaryEntries: [
+        {
+          term: '“Usagi tapa el mundo” 🐰🌎',
+          tag: 'Código interno',
+          story: 'Porque ni el mundo entero puede competir cuando aparece Usagi... y porque contigo hasta las cosas más chiquitas y tiernas se vuelven lo más importante de mi día.'
+        },
+        {
+          term: '“Morchi” 💕',
+          tag: 'Nuestro apodo',
+          story: 'Una de mis palabras favoritas en todo el vocabulario. Decirte morchi ya tiene todo el cariño, la confianza y lo mucho que te quiero guardado en una sola palabrita.'
+        },
+        {
+          term: 'Cuando nos mojamos 🌧️💦',
+          tag: 'Aventura bajo la lluvia',
+          story: 'De esos momentos en los que terminamos empapados, pero en lugar de arruinarse el día se volvió una de las anécdotas más bonitas y divertidas a tu lado.'
+        },
+        {
+          term: 'Cuando se nos cayeron las palomitas en el cine 🍿😱',
+          tag: 'Tragedia cinematográfica',
+          story: 'El verdadero drama de la función JAJAJA. Ni la película estuvo tan intensa como ver nuestras palomitas en el suelo, pero contigo hasta eso termina dándome risa.'
+        },
+        {
+          term: 'Cuando te robaron la cartera y te dejaron sin comer 🥪❤️',
+          tag: 'En las buenas y en las malas',
+          story: 'Ese día dio muchísimo coraje por lo que pasó, pero también me recordó que siempre voy a estar ahí para apoyarte, cuidarte y asegurarme de que nunca te falte nada (ni comida ni abrazos).'
+        }
+      ]
+    },
     15: { title: '¡Ya pasamos la mitad!', message: 'Faltan solo 10 días para Navidad y cada día me emociona más seguir construyendo recuerdos contigo.', image: '', caption: '', link: '' },
     16: { title: 'Nuestro propio pino de recuerdos', message: 'Si decoráramos un árbol con cada momento bonito que hemos vivido, nos faltarían ramas para colgar tantas alegrías.', image: '', caption: '', link: '' },
     17: { title: 'Carta rápida de admiración', message: 'Admiro tu forma de ser, tu corazón tan noble y la manera en que siempre logras sacarme una sonrisa.', image: '', caption: '', link: '' },
@@ -1854,7 +1941,13 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     wishes: ['', '', ''],
     sealed: false
   });
-  let isDay13Scratched = loadJson(STORAGE_DAY13_SCRATCH_KEY, false);
+  let savedCapsule2027 = loadJson(STORAGE_DAY13_CAPSULE_KEY, {
+    place: '',
+    food: '',
+    goal: '',
+    saved: false
+  });
+  let savedDictRevealed = loadJson(STORAGE_DAY14_DICT_KEY, []);
 
   let isCoinTossing = false;
   let activeModalDay = null;
@@ -1866,15 +1959,7 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
 
   function isDayUnlocked(dayNumber) {
     const now = new Date();
-    if (now.getMonth() !== 11) return false;
-
-    const currentDay = now.getDate();
-    const currentHour = now.getHours();
-
-    if (currentDay > dayNumber) return true;
-    if (currentDay === dayNumber && currentHour >= UNLOCK_HOUR) return true;
-
-    return false;
+    return now.getMonth() === 11 && now.getDate() >= dayNumber;
   }
 
   function playTreeDecorationAnimation() {
@@ -2031,13 +2116,7 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       buttonEl.classList.remove('tile-shake');
       void buttonEl.offsetWidth;
       buttonEl.classList.add('tile-shake');
-
-      const now = new Date();
-      if (now.getMonth() === 11 && now.getDate() === day && now.getHours() < UNLOCK_HOUR) {
-        showToast(`Esta puerta se abre hoy ${day} de diciembre a las ${UNLOCK_HOUR}:00 a.m. 👀`);
-      } else {
-        showToast(`Esta puerta se abre el ${day} de diciembre a las ${UNLOCK_HOUR}:00 a.m.`);
-      }
+      showToast(`Esta puerta se abre el ${day} de diciembre.`);
       return;
     }
 
@@ -2150,15 +2229,18 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
   const sealWishesBtn = document.getElementById('sealWishesBtn');
   const downloadWishesBtn = document.getElementById('downloadWishesBtn');
 
-  const scratchCardContainer = document.getElementById('scratchCardContainer');
-  const scratchCanvas = document.getElementById('scratchCanvas');
-  const scratchStatusLabel = document.getElementById('scratchStatusLabel');
-  const resetScratchBtn = document.getElementById('resetScratchBtn');
-  const scratchPrizeTitle = document.getElementById('scratchPrizeTitle');
-  const scratchPrizeDesc = document.getElementById('scratchPrizeDesc');
-  const scratchRevealedBox = document.getElementById('scratchRevealedBox');
-  let isScratchDrawing = false;
-  let scratchStrokeCounter = 0;
+  const capsule2027Container = document.getElementById('capsule2027Container');
+  const cap2027Place = document.getElementById('cap2027Place');
+  const cap2027Food = document.getElementById('cap2027Food');
+  const cap2027Goal = document.getElementById('cap2027Goal');
+  const cap2027SealedBadge = document.getElementById('cap2027SealedBadge');
+  const saveCap2027Btn = document.getElementById('saveCap2027Btn');
+  const downloadCap2027Btn = document.getElementById('downloadCap2027Btn');
+
+  const dictionaryDay14Container = document.getElementById('dictionaryDay14Container');
+  const dictionaryCardsList = document.getElementById('dictionaryCardsList');
+  const dictProgressBadge = document.getElementById('dictProgressBadge');
+  const dictAllReadNote = document.getElementById('dictAllReadNote');
 
   // Laberinto 21x21 difícil con camino 100% verificado desde (1,1) hasta (19,19)
   const MAZE_LAYOUT = [
@@ -3446,27 +3528,35 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     if (!gbWardrobeGrid) return;
     gbWardrobeGrid.innerHTML = '';
 
-    const currentDollState = savedGingerbreadState[gbSelectedDoll];
+    const activeState = savedGingerbreadState[gbSelectedDoll];
     const items = gbActiveTab === 'clothes' ? GB_CLOTHES : GB_ACCESSORIES;
 
     items.forEach((item) => {
       const isEquipped = gbActiveTab === 'clothes'
-        ? currentDollState.outfit === item.id
-        : currentDollState.accessory === item.id;
+        ? activeState.outfit === item.id
+        : activeState.accessory === item.id;
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'gb-wardrobe-item' + (isEquipped ? ' is-equipped' : '');
 
-      const previewSvg = gbActiveTab === 'clothes'
-        ? `<svg viewBox="30 98 80 105" class="w-14 h-16 mx-auto">${getGingerbreadShoesSvg(item.id)}${getGingerbreadOutfitSvg(item.id)}</svg>`
+      const previewMarkup = gbActiveTab === 'clothes'
+        ? `<svg viewBox="28 96 84 106" class="w-12 h-14 block mx-auto" xmlns="http://www.w3.org/2000/svg">
+            ${getGingerbreadShoesSvg(item.id)}
+            ${getGingerbreadOutfitSvg(item.id)}
+          </svg>`
         : (item.id === 'none'
-          ? `<div class="w-14 h-16 flex items-center justify-center text-hotChocolate/45 font-bold text-lg">✕</div>`
-          : `<svg viewBox="28 14 88 145" class="w-14 h-16 mx-auto">${getGingerbreadAccessorySvg(item.id)}</svg>`);
+          ? `<div class="w-12 h-14 flex items-center justify-center text-hotChocolate/45 font-bold text-lg">—</div>`
+          : `<svg viewBox="26 14 92 142" class="w-12 h-14 block mx-auto" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="70" cy="64" rx="33" ry="30" fill="none" stroke="#563A25" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.35" />
+              ${getGingerbreadAccessorySvg(item.id)}
+            </svg>`);
 
       btn.innerHTML = `
-        <div class="w-full flex items-center justify-center">${previewSvg}</div>
-        <span class="text-[11px] font-bold text-hotChocolate leading-tight text-center">${item.label}</span>
+        <div class="w-full flex items-center justify-center">${previewMarkup}</div>
+        <span class="text-[10px] sm:text-[11px] font-bold text-hotChocolate leading-tight text-center">
+          ${item.label}
+        </span>
       `;
 
       btn.addEventListener('click', () => {
@@ -3524,65 +3614,67 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
   });
 
   gbRandomOutfitBtn.addEventListener('click', () => {
-    const randCloth1 = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
-    const randCloth2 = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
-    const randAcc1 = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
-    const randAcc2 = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
+    const randGirlOutfit = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
+    const randGirlAcc = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
+    const randBoyOutfit = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
+    const randBoyAcc = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
 
     savedGingerbreadState = {
-      girl: { outfit: randCloth1, accessory: randAcc1 },
-      boy: { outfit: randCloth2, accessory: randAcc2 }
+      girl: { outfit: randGirlOutfit, accessory: randGirlAcc },
+      boy: { outfit: randBoyOutfit, accessory: randBoyAcc }
     };
     saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
     renderGingerbreadStages();
     renderGingerbreadWardrobe();
-    showToast('¡Nuevo look kiut para las dos galletitas! ♥');
   });
 
   gbResetOutfitsBtn.addEventListener('click', () => {
     savedGingerbreadState = {
-      girl: { outfit: 'ginger-dress', accessory: 'none' },
-      boy: { outfit: 'brown-overalls', accessory: 'none' }
+      girl: { outfit: 'ginger-dress', accessory: 'icing-bow' },
+      boy: { outfit: 'brown-overalls', accessory: 'red-scarf' }
     };
     saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
     renderGingerbreadStages();
     renderGingerbreadWardrobe();
-    showToast('Galletitas listas para volver a vestirlas.');
+    showToast('Conjuntos iniciales restaurados ♥');
   });
 
   gbDownloadBtn.addEventListener('click', async () => {
+    const scale = 3;
+    const W = 380 * scale;
+    const H = 310 * scale;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
     try {
-      const girlSvgStr = renderGingerbreadCharacterSvg('girl', savedGingerbreadState.girl, 'exportGirl');
-      const boySvgStr = renderGingerbreadCharacterSvg('boy', savedGingerbreadState.boy, 'exportBoy');
-
-      const [girlImg, boyImg] = await Promise.all([
-        svgMarkupToImage(girlSvgStr),
-        svgMarkupToImage(boySvgStr)
-      ]);
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 760;
-      canvas.height = 640;
-      const ctx = canvas.getContext('2d');
-
       ctx.fillStyle = '#FCF1DB';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, W, H);
 
       ctx.strokeStyle = '#7F1A1C';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+      ctx.lineWidth = 6 * scale;
+      ctx.strokeRect(8 * scale, 8 * scale, W - 16 * scale, H - 16 * scale);
 
       ctx.fillStyle = '#7F1A1C';
-      ctx.font = 'bold 30px Georgia, serif';
+      ctx.font = `bold ${18 * scale}px Georgia, serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('Nos volvimos galletas de jengibre ♥', canvas.width / 2, 74);
+      ctx.fillText('Gera & Mariecito • Galletitas de Jengibre', W / 2, 36 * scale);
 
-      ctx.drawImage(girlImg, 95, 110, 250, 375);
-      ctx.drawImage(boyImg, 415, 110, 250, 375);
+      const girlSvg = renderGingerbreadCharacterSvg('girl', savedGingerbreadState.girl, 'exportGirl');
+      const boySvg = renderGingerbreadCharacterSvg('boy', savedGingerbreadState.boy, 'exportBoy');
+
+      const [girlImg, boyImg] = await Promise.all([
+        svgMarkupToImage(girlSvg),
+        svgMarkupToImage(boySvg)
+      ]);
+
+      ctx.drawImage(girlImg, 36 * scale, 52 * scale, 140 * scale, 210 * scale);
+      ctx.drawImage(boyImg, 204 * scale, 52 * scale, 140 * scale, 210 * scale);
 
       ctx.fillStyle = '#563A25';
-      ctx.font = 'italic 22px Georgia, serif';
-      ctx.fillText('Gera & Mariecito • 11 de Diciembre', canvas.width / 2, 555);
+      ctx.font = `italic ${12 * scale}px Georgia, serif`;
+      ctx.fillText('Con todo mi amor, Gera ♥', W / 2, 286 * scale);
 
       const link = document.createElement('a');
       link.download = 'galletitas-jengibre-gera-mariecito.png';
@@ -3592,7 +3684,7 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       document.body.removeChild(link);
       showToast('¡Nuestras galletitas kiuts se guardaron en tu teléfono! ♥');
     } catch (err) {
-      showToast('No se pudo guardar la imagen, tómale captura ♥');
+      showToast('No se pudo exportar la imagen, intenta tomarle captura ♥');
     }
   });
 
@@ -3600,7 +3692,6 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
      CÁPSULA DE DESEOS 12/12 (DÍA 12)
   ===================================================================== */
   function setupPortal1212UI() {
-    if (!wishInput1 || !wishInput2 || !wishInput3) return;
     const wishes = savedWishes1212.wishes || ['', '', ''];
     wishInput1.value = wishes[0] || '';
     wishInput2.value = wishes[1] || '';
@@ -3608,7 +3699,7 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
 
     if (savedWishes1212.sealed) {
       wishSealedBadge.classList.remove('hidden');
-      sealWishesBtn.textContent = 'Actualizar deseos del 12/12 ✨';
+      sealWishesBtn.textContent = 'Actualizar deseos sellados ✨';
     } else {
       wishSealedBadge.classList.add('hidden');
       sealWishesBtn.textContent = 'Sellar deseos del 12/12 ✨';
@@ -3619,21 +3710,20 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     chip.addEventListener('click', () => {
       const text = chip.dataset.wishPreset;
       const inputs = [wishInput1, wishInput2, wishInput3];
-      const emptyInput = inputs.find((inp) => inp && inp.value.trim() === '');
+      const emptyInput = inputs.find((inp) => !inp.value.trim());
       if (emptyInput) {
         emptyInput.value = text;
         emptyInput.focus();
-      } else if (wishInput3) {
+      } else {
         wishInput3.value = text;
-        wishInput3.focus();
       }
     });
   });
 
   sealWishesBtn.addEventListener('click', () => {
-    const w1 = (wishInput1.value || '').trim();
-    const w2 = (wishInput2.value || '').trim();
-    const w3 = (wishInput3.value || '').trim();
+    const w1 = wishInput1.value.trim();
+    const w2 = wishInput2.value.trim();
+    const w3 = wishInput3.value.trim();
 
     if (!w1 && !w2 && !w3) {
       showToast('Escribe al menos un deseo antes de sellar el 12/12 ✨');
@@ -3645,72 +3735,100 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       sealed: true
     };
     saveJson(STORAGE_DAY12_WISHES_KEY, savedWishes1212);
+
     wishSealedBadge.classList.remove('hidden', 'result-pop');
     void wishSealedBadge.offsetWidth;
     wishSealedBadge.classList.add('result-pop');
-    sealWishesBtn.textContent = 'Actualizar deseos del 12/12 ✨';
-    showToast('¡Tus 3 deseos del 12/12 quedaron sellados con amor! ✨♥');
+    sealWishesBtn.textContent = 'Actualizar deseos sellados ✨';
+    showToast('¡Tus deseos del 12/12 quedaron sellados con amor! ♥');
   });
 
-  downloadWishesBtn.addEventListener('click', () => {
-    const w1 = (wishInput1.value || '').trim() || 'Seguir compartiendo momentos bonitos juntos';
-    const w2 = (wishInput2.value || '').trim() || 'Muchos abrazos, risas y besitos';
-    const w3 = (wishInput3.value || '').trim() || 'Que el próximo año nos encuentre de la mano';
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let currentY = y;
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, currentY);
+        line = words[n] + ' ';
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, currentY);
+    return currentY + lineHeight;
+  }
 
+  downloadWishesBtn.addEventListener('click', () => {
+    const w1 = wishInput1.value.trim() || 'Seguir compartiendo momentos bonitos juntos';
+    const w2 = wishInput2.value.trim() || 'Muchos más abrazos, risas y citas navideñas';
+    const w3 = wishInput3.value.trim() || 'Que el próximo año nos encuentre más unidos';
+
+    const scale = 2;
+    const W = 420 * scale;
+    const H = 520 * scale;
     const canvas = document.createElement('canvas');
-    canvas.width = 760;
-    canvas.height = 900;
+    canvas.width = W;
+    canvas.height = H;
     const ctx = canvas.getContext('2d');
 
     ctx.fillStyle = '#192B23';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.strokeStyle = '#7B925E';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+    ctx.fillRect(0, 0, W, H);
 
     ctx.fillStyle = '#FCF1DB';
     ctx.beginPath();
-    ctx.roundRect(48, 48, canvas.width - 96, canvas.height - 96, 26);
+    ctx.roundRect(18 * scale, 18 * scale, W - 36 * scale, H - 36 * scale, 22 * scale);
     ctx.fill();
 
-    ctx.fillStyle = '#7F1A1C';
-    ctx.font = 'bold 26px Georgia, serif';
+    ctx.strokeStyle = '#7F1A1C';
+    ctx.lineWidth = 4 * scale;
+    ctx.beginPath();
+    ctx.roundRect(26 * scale, 26 * scale, W - 52 * scale, H - 52 * scale, 16 * scale);
+    ctx.stroke();
+
+    ctx.fillStyle = '#7B925E';
+    ctx.font = `bold ${12 * scale}px sans-serif`;
     ctx.textAlign = 'center';
-    ctx.fillText('PORTAL ESPEJO • 12 / 12', canvas.width / 2, 118);
+    ctx.fillText('PRIMER Y ÚLTIMO 12/12 DEL AÑO', W / 2, 62 * scale);
 
-    ctx.fillStyle = '#563A25';
-    ctx.font = 'italic 20px Georgia, serif';
-    ctx.fillText('Nuestros deseos del primer y último 12/12 del año', canvas.width / 2, 154);
+    ctx.fillStyle = '#7F1A1C';
+    ctx.font = `bold ${26 * scale}px Georgia, serif`;
+    ctx.fillText('Nuestros 3 Deseos • 12:12', W / 2, 96 * scale);
 
-    const blocks = [
-      { label: 'DESEO 1 • DICIEMBRE', text: w1, y: 230 },
-      { label: 'DESEO 2 • NUESTRA HISTORIA', text: w2, y: 410 },
-      { label: 'DESEO 3 • AÑO NUEVO JUNTOS', text: w3, y: 590 }
+    ctx.strokeStyle = 'rgba(86, 58, 37, 0.25)';
+    ctx.lineWidth = 1.5 * scale;
+    ctx.beginPath();
+    ctx.moveTo(60 * scale, 114 * scale);
+    ctx.lineTo(W - 60 * scale, 114 * scale);
+    ctx.stroke();
+
+    const items = [
+      { label: 'DESEO 1 • DICIEMBRE', text: w1 },
+      { label: 'DESEO 2 • NUESTRA HISTORIA', text: w2 },
+      { label: 'DESEO 3 • AÑO NUEVO', text: w3 }
     ];
 
-    blocks.forEach((b) => {
-      ctx.fillStyle = '#f5e4c3';
-      ctx.beginPath();
-      ctx.roundRect(84, b.y - 34, canvas.width - 168, 132, 18);
-      ctx.fill();
-      ctx.strokeStyle = '#7B925E';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#7F1A1C';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.fillText(b.label, canvas.width / 2, b.y);
+    let curY = 148 * scale;
+    ctx.textAlign = 'left';
+    items.forEach((item) => {
+      ctx.fillStyle = '#7B925E';
+      ctx.font = `bold ${10 * scale}px sans-serif`;
+      ctx.fillText(item.label, 48 * scale, curY);
+      curY += 20 * scale;
 
       ctx.fillStyle = '#563A25';
-      ctx.font = 'bold 21px Georgia, serif';
-      const clipped = b.text.length > 52 ? b.text.slice(0, 49) + '...' : b.text;
-      ctx.fillText(`“${clipped}”`, canvas.width / 2, b.y + 46);
+      ctx.font = `600 ${14 * scale}px Georgia, serif`;
+      curY = wrapCanvasText(ctx, `“${item.text}”`, 48 * scale, curY, W - 96 * scale, 20 * scale);
+      curY += 18 * scale;
     });
 
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#7F1A1C';
-    ctx.font = 'italic bold 24px Georgia, serif';
-    ctx.fillText('Con todo mi amor, Gera para Mariecito ♥', canvas.width / 2, 795);
+    ctx.font = `italic bold ${14 * scale}px Georgia, serif`;
+    ctx.fillText('Gera & Mariecito • 12 de Diciembre ♥', W / 2, H - 46 * scale);
 
     const link = document.createElement('a');
     link.download = 'deseos-12-12-gera-mariecito.png';
@@ -3718,146 +3836,184 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('¡Postal de deseos 12/12 guardada en tu dispositivo! ✨');
+    showToast('¡Postal de deseos del 12/12 guardada! ♥');
   });
 
   /* =====================================================================
-     TARJETA RASCA Y GANA NAVIDEÑA (DÍA 13)
+     MINI CÁPSULA DEL TIEMPO 2027 (DÍA 13)
   ===================================================================== */
-  function drawScratchFoilLayer() {
-    if (!scratchCanvas) return;
-    const rect = scratchCanvas.parentElement.getBoundingClientRect();
-    const width = Math.max(280, Math.round(rect.width || 340));
-    const height = Math.max(170, Math.round(rect.height || 190));
+  function setupCapsule2027UI() {
+    cap2027Place.value = savedCapsule2027.place || '';
+    cap2027Food.value = savedCapsule2027.food || '';
+    cap2027Goal.value = savedCapsule2027.goal || '';
 
-    scratchCanvas.width = width;
-    scratchCanvas.height = height;
+    if (savedCapsule2027.saved) {
+      cap2027SealedBadge.classList.remove('hidden');
+      saveCap2027Btn.textContent = 'Actualizar cápsula 2027 ✨';
+    } else {
+      cap2027SealedBadge.classList.add('hidden');
+      saveCap2027Btn.textContent = 'Guardar cápsula 2027 ✨';
+    }
+  }
 
-    const ctx = scratchCanvas.getContext('2d');
-    ctx.globalCompositeOperation = 'source-over';
+  saveCap2027Btn.addEventListener('click', () => {
+    const place = cap2027Place.value.trim();
+    const food = cap2027Food.value.trim();
+    const goal = cap2027Goal.value.trim();
 
-    const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, '#7B925E');
-    grad.addColorStop(0.5, '#5f7646');
-    grad.addColorStop(1, '#7B925E');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    // Patrón navideño sutil sobre la capa rascable
-    ctx.strokeStyle = 'rgba(252, 241, 219, 0.22)';
-    ctx.lineWidth = 2;
-    for (let x = -height; x < width + height; x += 22) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x + height, height);
-      ctx.stroke();
+    if (!place && !food && !goal) {
+      showToast('Llena al menos uno de los puntos de nuestra cápsula 2027 ✨');
+      return;
     }
 
-    ctx.strokeStyle = '#FCF1DB';
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([7, 5]);
-    ctx.strokeRect(10, 10, width - 20, height - 20);
-    ctx.setLineDash([]);
+    savedCapsule2027 = {
+      place,
+      food,
+      goal,
+      saved: true
+    };
+    saveJson(STORAGE_DAY13_CAPSULE_KEY, savedCapsule2027);
+
+    cap2027SealedBadge.classList.remove('hidden', 'result-pop');
+    void cap2027SealedBadge.offsetWidth;
+    cap2027SealedBadge.classList.add('result-pop');
+    saveCap2027Btn.textContent = 'Actualizar cápsula 2027 ✨';
+    showToast('¡Cápsula para el 2027 guardada! Ahora descarga la postal para enviármela ♥');
+  });
+
+  downloadCap2027Btn.addEventListener('click', () => {
+    const place = cap2027Place.value.trim() || 'Un lugar nuevo tomados de la mano';
+    const food = cap2027Food.value.trim() || 'Un postre o comida deliciosa juntos';
+    const goal = cap2027Goal.value.trim() || 'Seguir sumando aventuras y recuerdos juntos';
+
+    const scale = 2;
+    const W = 420 * scale;
+    const H = 540 * scale;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#7F1A1C';
+    ctx.fillRect(0, 0, W, H);
 
     ctx.fillStyle = '#FCF1DB';
-    ctx.font = 'bold 20px Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('✨ Rasca aquí tu sorpresa ✨', width / 2, height / 2 - 4);
-
-    ctx.font = '600 12px sans-serif';
-    ctx.fillStyle = 'rgba(252, 241, 219, 0.9)';
-    ctx.fillText('13 de Diciembre • Gera & Mariecito', width / 2, height / 2 + 22);
-  }
-
-  function revealScratchCard(saveState) {
-    scratchCanvas.classList.add('is-revealed');
-    scratchRevealedBox.classList.remove('hidden', 'result-pop');
-    void scratchRevealedBox.offsetWidth;
-    scratchRevealedBox.classList.add('result-pop');
-    scratchStatusLabel.innerHTML = '<span>¡Sorpresa descubierta! ♥</span>';
-    if (saveState && !isDay13Scratched) {
-      isDay13Scratched = true;
-      saveJson(STORAGE_DAY13_SCRATCH_KEY, true);
-    }
-  }
-
-  function scratchAtClientPoint(clientX, clientY) {
-    if (scratchCanvas.classList.contains('is-revealed')) return;
-    const rect = scratchCanvas.getBoundingClientRect();
-    const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
-    const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
-
-    const ctx = scratchCanvas.getContext('2d');
-    ctx.globalCompositeOperation = 'destination-out';
     ctx.beginPath();
-    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.roundRect(18 * scale, 18 * scale, W - 36 * scale, H - 36 * scale, 22 * scale);
     ctx.fill();
 
-    scratchStrokeCounter += 1;
-    if (scratchStrokeCounter >= 26) {
-      revealScratchCard(true);
-    }
-  }
+    ctx.strokeStyle = '#192B23';
+    ctx.lineWidth = 4 * scale;
+    ctx.beginPath();
+    ctx.roundRect(26 * scale, 26 * scale, W - 52 * scale, H - 52 * scale, 16 * scale);
+    ctx.stroke();
 
-  if (scratchCanvas) {
-    scratchCanvas.addEventListener('pointerdown', (e) => {
-      isScratchDrawing = true;
-      scratchAtClientPoint(e.clientX, e.clientY);
+    ctx.fillStyle = '#7B925E';
+    ctx.font = `bold ${11 * scale}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('DÍA 13 • MITAD DEL CALENDARIO', W / 2, 60 * scale);
+
+    ctx.fillStyle = '#7F1A1C';
+    ctx.font = `bold ${24 * scale}px Georgia, serif`;
+    ctx.fillText('Cápsula del Tiempo 2027', W / 2, 92 * scale);
+
+    ctx.strokeStyle = 'rgba(86, 58, 37, 0.25)';
+    ctx.lineWidth = 1.5 * scale;
+    ctx.beginPath();
+    ctx.moveTo(60 * scale, 110 * scale);
+    ctx.lineTo(W - 60 * scale, 110 * scale);
+    ctx.stroke();
+
+    const items = [
+      { label: '1. LUGAR POR VISITAR JUNTOS', text: place },
+      { label: '2. COMIDA O POSTRE PENDIENTE', text: food },
+      { label: '3. META O AVENTURA EN 2027', text: goal }
+    ];
+
+    let curY = 144 * scale;
+    ctx.textAlign = 'left';
+    items.forEach((item) => {
+      ctx.fillStyle = '#7B925E';
+      ctx.font = `bold ${10 * scale}px sans-serif`;
+      ctx.fillText(item.label, 48 * scale, curY);
+      curY += 20 * scale;
+
+      ctx.fillStyle = '#563A25';
+      ctx.font = `600 ${14 * scale}px Georgia, serif`;
+      curY = wrapCanvasText(ctx, `“${item.text}”`, 48 * scale, curY, W - 96 * scale, 20 * scale);
+      curY += 18 * scale;
     });
 
-    scratchCanvas.addEventListener('pointermove', (e) => {
-      if (!isScratchDrawing) return;
-      scratchAtClientPoint(e.clientX, e.clientY);
-    });
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#192B23';
+    ctx.font = `italic bold ${14 * scale}px Georgia, serif`;
+    ctx.fillText('Lista oficial de Mariecito & Gera • 2027 ♥', W / 2, H - 46 * scale);
 
-    window.addEventListener('pointerup', () => {
-      isScratchDrawing = false;
-    });
-  }
-
-  resetScratchBtn.addEventListener('click', () => {
-    isDay13Scratched = false;
-    saveJson(STORAGE_DAY13_SCRATCH_KEY, false);
-    scratchStrokeCounter = 0;
-    scratchCanvas.classList.remove('is-revealed');
-    scratchRevealedBox.classList.add('hidden');
-    scratchStatusLabel.innerHTML = '<span>Pasa tu dedito para rascar ✨</span>';
-    drawScratchFoilLayer();
+    const link = document.createElement('a');
+    link.download = 'capsula-2027-mariecito-gera.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('¡Postal de la cápsula 2027 descargada! Mándamela por mensaje ♥');
   });
 
-  function setupScratchCardUI(data) {
-    scratchPrizeTitle.textContent = data.scratchPrizeTitle || 'Cita navideña sorpresa ♥';
-    scratchPrizeDesc.textContent = data.scratchPrizeDesc || 'Válido por una salida planeada 100% por mí: tú solo te pones guapo, pagas todo y disfrutas ♥';
-    scratchStrokeCounter = 0;
+  /* =====================================================================
+     DICCIONARIO SECRETO (DÍA 14)
+  ===================================================================== */
+  function setupDictionaryDay14UI(data) {
+    const entries = data.dictionaryEntries || [];
+    dictionaryCardsList.innerHTML = '';
 
-    if (isDay13Scratched) {
-      scratchCanvas.classList.add('is-revealed');
-      scratchRevealedBox.classList.remove('hidden');
-      scratchStatusLabel.innerHTML = '<span>¡Sorpresa descubierta! ♥</span>';
+    const revealedCount = entries.filter((_, idx) => savedDictRevealed.includes(idx)).length;
+    dictProgressBadge.textContent = `${revealedCount} / ${entries.length} leídos`;
+
+    if (revealedCount === entries.length && entries.length > 0) {
+      dictAllReadNote.classList.remove('hidden');
     } else {
-      scratchCanvas.classList.remove('is-revealed');
-      scratchRevealedBox.classList.add('hidden');
-      scratchStatusLabel.innerHTML = '<span>Pasa tu dedito para rascar ✨</span>';
-      requestAnimationFrame(() => drawScratchFoilLayer());
+      dictAllReadNote.classList.add('hidden');
     }
-  }
 
-  document.addEventListener('keydown', (e) => {
-    if (activeModalDay !== 7 || isMazeSolved) return;
-    if (['ArrowUp', 'w', 'W'].includes(e.key)) {
-      e.preventDefault();
-      moveRudolph(-1, 0);
-    } else if (['ArrowDown', 's', 'S'].includes(e.key)) {
-      e.preventDefault();
-      moveRudolph(1, 0);
-    } else if (['ArrowLeft', 'a', 'A'].includes(e.key)) {
-      e.preventDefault();
-      moveRudolph(0, -1);
-    } else if (['ArrowRight', 'd', 'D'].includes(e.key)) {
-      e.preventDefault();
-      moveRudolph(0, 1);
-    }
-  });
+    entries.forEach((item, idx) => {
+      const isOpen = savedDictRevealed.includes(idx);
+      const card = document.createElement('div');
+      card.className = 'memory-card-item' + (isOpen ? ' is-revealed' : '');
+
+      card.innerHTML = `
+        <button type="button" class="memory-card-trigger">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-christmasRed/15 text-christmasRed text-[10px] font-bold uppercase tracking-wider mb-0.5">
+              ${item.tag}
+            </span>
+            <p class="font-serif font-bold text-sm sm:text-base text-hotChocolate leading-snug">
+              ${item.term}
+            </p>
+          </div>
+          <span class="flex-shrink-0 w-7 h-7 rounded-full ${isOpen ? 'bg-merryMint text-snowfall' : 'bg-hotChocolate/15 text-hotChocolate'} flex items-center justify-center text-xs font-bold">
+            ${isOpen ? '♥' : '+'}
+          </span>
+        </button>
+        ${isOpen ? `
+          <div class="memory-card-body">
+            <p class="text-xs sm:text-sm text-hotChocolate font-medium leading-relaxed">
+              ${item.story}
+            </p>
+          </div>
+        ` : ''}
+      `;
+
+      const triggerBtn = card.querySelector('.memory-card-trigger');
+      triggerBtn.addEventListener('click', () => {
+        if (!savedDictRevealed.includes(idx)) {
+          savedDictRevealed.push(idx);
+          saveJson(STORAGE_DAY14_DICT_KEY, savedDictRevealed);
+        }
+        setupDictionaryDay14UI(data);
+      });
+
+      dictionaryCardsList.appendChild(card);
+    });
+  }
 
   function openSurpriseModal(day) {
     activeModalDay = day;
@@ -3867,22 +4023,27 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
     modalDayBadge.textContent = day;
     modalDayTitle.textContent = `${day} de Diciembre`;
     modalSubtitle.textContent = data.title;
-    modalMessage.textContent = data.message;
-
-    if (data.message && data.message.trim() !== '') {
-      modalMessage.classList.remove('hidden');
-    } else {
-      modalMessage.classList.add('hidden');
-    }
 
     if (data.image && data.image.trim() !== '') {
-      modalPhotoImg.src = data.image;
+      modalPhotoImg.src = data.image.trim();
       modalPhotoCaption.textContent = data.caption || '';
+      modalPhotoCaption.style.display = data.caption ? 'block' : 'none';
       modalPhotoContainer.classList.remove('hidden');
     } else {
+      modalPhotoContainer.classList.add('hidden');
       modalPhotoImg.src = '';
       modalPhotoCaption.textContent = '';
-      modalPhotoContainer.classList.add('hidden');
+    }
+
+    if (data.message && data.message.trim() !== '') {
+      modalMessage.textContent = data.message;
+      modalMessage.classList.remove('hidden');
+      modalMessage.className = data.message.length > 260
+        ? 'text-sm sm:text-[15px] leading-relaxed text-hotChocolate font-medium whitespace-pre-line text-left'
+        : 'text-sm sm:text-base leading-relaxed text-hotChocolate font-medium whitespace-pre-line text-center';
+    } else {
+      modalMessage.textContent = '';
+      modalMessage.classList.add('hidden');
     }
 
     if (data.isCoinGame) {
@@ -3894,7 +4055,7 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
 
     if (data.isPuzzleGame) {
       puzzleGameContainer.classList.remove('hidden');
-      setupPuzzleGameUI(data.puzzleImage);
+      setupPuzzleGameUI(data.puzzleImage || '50E533CD-8AB0-4E08-A778-7F067F7D6A98.jpeg');
     } else {
       puzzleGameContainer.classList.add('hidden');
     }
@@ -3934,22 +4095,33 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       portal1212Container.classList.add('hidden');
     }
 
-    if (data.isScratchCard) {
-      scratchCardContainer.classList.remove('hidden');
-      setupScratchCardUI(data);
+    if (data.isCapsule2027) {
+      capsule2027Container.classList.remove('hidden');
+      setupCapsule2027UI();
     } else {
-      scratchCardContainer.classList.add('hidden');
+      capsule2027Container.classList.add('hidden');
+    }
+
+    if (data.isDictionaryDay14) {
+      dictionaryDay14Container.classList.remove('hidden');
+      setupDictionaryDay14UI(data);
+    } else {
+      dictionaryDay14Container.classList.add('hidden');
     }
 
     if (data.link && data.link.trim() !== '') {
-      modalExtraLink.href = data.link;
+      modalExtraLink.href = data.link.trim();
       modalLinkContainer.classList.remove('hidden');
     } else {
       modalLinkContainer.classList.add('hidden');
     }
 
-    const svgSample = tileCfg ? getTileIllustrationSvg(tileCfg.svgType) : '';
-    modalIllustration.innerHTML = svgSample || `<svg class="w-8 h-8 text-christmasRed" viewBox="0 0 64 64" fill="currentColor"><polygon points="32,6 39,23 58,25 43,37 48,55 32,45 16,55 21,37 6,25 25,23" /></svg>`;
+    const svgSnippet = tileCfg ? getTileIllustrationSvg(tileCfg.svgType) : '';
+    if (svgSnippet && tileCfg.svgType !== 'giftBox24') {
+      modalIllustration.innerHTML = svgSnippet;
+    } else {
+      modalIllustration.innerHTML = `<svg class="w-8 h-8 text-christmasRed" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+    }
 
     surpriseModal.classList.remove('hidden');
     surpriseModal.classList.add('flex');
@@ -3963,92 +4135,81 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
 
   document.getElementById('closeModalBtn').addEventListener('click', closeSurpriseModal);
   document.getElementById('confirmCloseModalBtn').addEventListener('click', closeSurpriseModal);
+
   surpriseModal.addEventListener('click', (e) => {
     if (e.target === surpriseModal) closeSurpriseModal();
   });
 
-  function updateCountdownAndDateBadge() {
-    const now = new Date();
-    const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    const badgeEl = document.getElementById('currentDateBadge');
-    if (badgeEl) {
-      badgeEl.textContent = `Hoy: ${now.getDate()} de ${months[now.getMonth()]}`;
+  document.addEventListener('keydown', (e) => {
+    if (surpriseModal.classList.contains('hidden')) return;
+
+    if (e.key === 'Escape') {
+      closeSurpriseModal();
+      return;
     }
+
+    if (activeModalDay === 7 && !isMazeSolved) {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        e.preventDefault();
+        moveRudolph(-1, 0);
+      } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        e.preventDefault();
+        moveRudolph(1, 0);
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        moveRudolph(0, -1);
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        moveRudolph(0, 1);
+      }
+    }
+  });
+
+  const cdDays = document.getElementById('cdDays');
+  const cdHours = document.getElementById('cdHours');
+  const cdMinutes = document.getElementById('cdMinutes');
+  const cdSeconds = document.getElementById('cdSeconds');
+  const currentDateBadge = document.getElementById('currentDateBadge');
+
+  function updateChristmasCountdown() {
+    const now = new Date();
+    const monthsEs = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    currentDateBadge.textContent = `Hoy: ${now.getDate()} de ${monthsEs[now.getMonth()]}`;
 
     let targetYear = now.getFullYear();
     if (now.getMonth() === 11 && now.getDate() > 25) targetYear += 1;
-    const christmasTarget = new Date(targetYear, 11, 25, 0, 0, 0);
-    const diffMs = Math.max(0, christmasTarget.getTime() - now.getTime());
+    const christmasDate = new Date(targetYear, 11, 25, 0, 0, 0);
+    const diffMs = christmasDate.getTime() - now.getTime();
 
-    const totalSeconds = Math.floor(diffMs / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+    if (diffMs <= 0) {
+      cdDays.textContent = '00';
+      cdHours.textContent = '00';
+      cdMinutes.textContent = '00';
+      cdSeconds.textContent = '00';
+      return;
+    }
 
-    const pad = (n) => String(n).padStart(2, '0');
-    document.getElementById('cdDays').textContent = pad(days);
-    document.getElementById('cdHours').textContent = pad(hours);
-    document.getElementById('cdMinutes').textContent = pad(minutes);
-    document.getElementById('cdSeconds').textContent = pad(seconds);
+    const totalSec = Math.floor(diffMs / 1000);
+    cdDays.textContent = String(Math.floor(totalSec / 86400)).padStart(2, '0');
+    cdHours.textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+    cdMinutes.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    cdSeconds.textContent = String(totalSec % 60).padStart(2, '0');
   }
 
   let ytPlayer = null;
+  let ytPlayerReady = false;
+  let wantsMusicPlaying = false;
   let isMusicPlaying = false;
-  let wantMusicPlaying = true;
-  let userManuallyPaused = false;
-  let audioCtxFallback = null;
-  let fallbackInterval = null;
 
-  function updateMusicButtonsUI() {
-    document.querySelectorAll('[data-music-bars]').forEach(el => {
-      if (isMusicPlaying) el.classList.remove('music-paused');
+  function updateMusicUI(playing) {
+    isMusicPlaying = playing;
+    document.querySelectorAll('[data-music-bars]').forEach((el) => {
+      if (playing) el.classList.remove('music-paused');
       else el.classList.add('music-paused');
     });
-    document.querySelectorAll('[data-music-label]').forEach(el => {
-      el.textContent = isMusicPlaying ? 'Sonando: Snow Flower' : 'Reproducir Snow Flower';
+    document.querySelectorAll('[data-music-label]').forEach((el) => {
+      el.textContent = playing ? 'Sonando • Snow Flower' : 'Snow Flower';
     });
-  }
-
-  function startSoftMusicBoxFallback() {
-    if (fallbackInterval) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      audioCtxFallback = new AudioCtx();
-      const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 739.99];
-      let step = 0;
-
-      const playNote = () => {
-        if (!isMusicPlaying || !audioCtxFallback) return;
-        const osc = audioCtxFallback.createOscillator();
-        const gain = audioCtxFallback.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[step % notes.length];
-        step += 1;
-
-        const now = audioCtxFallback.currentTime;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
-
-        osc.connect(gain);
-        gain.connect(audioCtxFallback.destination);
-        osc.start(now);
-        osc.stop(now + 1.0);
-      };
-
-      isMusicPlaying = true;
-      updateMusicButtonsUI();
-      playNote();
-      fallbackInterval = setInterval(playNote, 900);
-    } catch (e) {}
-  }
-
-  function stopSoftMusicBoxFallback() {
-    if (fallbackInterval) {
-      clearInterval(fallbackInterval);
-      fallbackInterval = null;
-    }
   }
 
   window.onYouTubeIframeAPIReady = function () {
@@ -4058,133 +4219,131 @@ Mi deseo en este 12/12 ya se cumplió porque te tengo a mi lado, pero quiero que
       videoId: '2nY0spA5UL4',
       playerVars: {
         autoplay: 1,
+        loop: 1,
+        playlist: '2nY0spA5UL4',
         controls: 0,
         disablekb: 1,
         fs: 0,
-        loop: 1,
-        playlist: '2nY0spA5UL4',
+        iv_load_policy: 3,
         modestbranding: 1,
-        playsinline: 1,
-        rel: 0
+        playsinline: 1
       },
       events: {
         onReady: function (event) {
+          ytPlayerReady = true;
           event.target.setVolume(65);
-          if (wantMusicPlaying && !userManuallyPaused) {
+          if (wantsMusicPlaying) {
+            event.target.unMute();
             event.target.playVideo();
           }
         },
         onStateChange: function (event) {
           if (event.data === YT.PlayerState.PLAYING) {
-            stopSoftMusicBoxFallback();
-            isMusicPlaying = true;
-            updateMusicButtonsUI();
-          } else if (event.data === YT.PlayerState.PAUSED) {
-            isMusicPlaying = false;
-            updateMusicButtonsUI();
-          } else if (event.data === YT.PlayerState.ENDED) {
-            event.target.playVideo();
+            updateMusicUI(true);
+          } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            updateMusicUI(false);
           }
-        },
-        onError: function () {
-          if (wantMusicPlaying && !userManuallyPaused) startSoftMusicBoxFallback();
         }
       }
     });
   };
 
-  const ytScript = document.createElement('script');
-  ytScript.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(ytScript);
-
   function ensureMusicPlaying() {
-    if (userManuallyPaused) return;
-    wantMusicPlaying = true;
-    if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      try {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(65);
-        ytPlayer.playVideo();
-      } catch (e) {}
-    } else {
-      startSoftMusicBoxFallback();
+    wantsMusicPlaying = true;
+    if (ytPlayerReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(65);
+      ytPlayer.playVideo();
     }
   }
 
-  function toggleBackgroundMusic() {
+  function toggleMusicPlayback() {
+    if (!ytPlayerReady || !ytPlayer) {
+      wantsMusicPlaying = true;
+      showToast('Cargando Snow Flower...');
+      return;
+    }
+
     if (isMusicPlaying) {
-      wantMusicPlaying = false;
-      userManuallyPaused = true;
-      isMusicPlaying = false;
-      stopSoftMusicBoxFallback();
-      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch (e) {}
-      }
-      updateMusicButtonsUI();
+      wantsMusicPlaying = false;
+      ytPlayer.pauseVideo();
+      updateMusicUI(false);
     } else {
-      userManuallyPaused = false;
-      wantMusicPlaying = true;
       ensureMusicPlaying();
     }
   }
 
-  document.querySelectorAll('[data-music-toggle]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleBackgroundMusic();
-    });
+  document.querySelectorAll('[data-music-toggle]').forEach((btn) => {
+    btn.addEventListener('click', toggleMusicPlayback);
   });
 
-  ['pointerdown', 'keydown', 'touchstart'].forEach(evtName => {
-    window.addEventListener(evtName, () => {
-      if (!userManuallyPaused && !isMusicPlaying) ensureMusicPlaying();
-    }, { once: true, passive: true });
-  });
-
-  function initSnowfall() {
-    const canvas = document.getElementById('snowCanvas');
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    const flakeCount = Math.min(75, Math.floor((width * height) / 16000));
-    const flakes = Array.from({ length: flakeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 2.4 + 0.9,
-      speedY: Math.random() * 0.75 + 0.3,
-      speedX: (Math.random() - 0.5) * 0.4,
-      opacity: Math.random() * 0.55 + 0.25
-    }));
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      for (const f of flakes) {
-        f.y += f.speedY;
-        f.x += f.speedX;
-        if (f.y > height) { f.y = -6; f.x = Math.random() * width; }
-        if (f.x > width) f.x = 0;
-        if (f.x < 0) f.x = width;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(252, 241, 219, ${f.opacity})`;
-        ctx.fill();
-      }
-      requestAnimationFrame(animate);
+  function unlockAudioOnFirstGesture() {
+    if (!isMusicPlaying) {
+      ensureMusicPlaying();
     }
-    animate();
+    document.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+    document.removeEventListener('keydown', unlockAudioOnFirstGesture);
   }
 
-  initSnowfall();
-  playTreeDecorationAnimation();
+  document.addEventListener('pointerdown', unlockAudioOnFirstGesture);
+  document.addEventListener('keydown', unlockAudioOnFirstGesture);
+
+  const ytScriptTag = document.createElement('script');
+  ytScriptTag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScriptTag);
+
+  const snowCanvas = document.getElementById('snowCanvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  let snowflakes = [];
+
+  function resizeSnowCanvas() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+  }
+
+  function createSnowflakes() {
+    const count = Math.min(75, Math.floor(window.innerWidth / 16));
+    snowflakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.4 + 0.9,
+      speedY: Math.random() * 0.75 + 0.35,
+      drift: Math.random() * 0.45 - 0.22,
+      opacity: Math.random() * 0.45 + 0.25
+    }));
+  }
+
+  function animateSnow() {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    snowflakes.forEach((flake) => {
+      snowCtx.beginPath();
+      snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(252, 241, 219, ${flake.opacity})`;
+      snowCtx.fill();
+      flake.y += flake.speedY;
+      flake.x += flake.drift;
+      if (flake.y > snowCanvas.height) {
+        flake.y = -5;
+        flake.x = Math.random() * snowCanvas.width;
+      }
+      if (flake.x > snowCanvas.width) flake.x = 0;
+      if (flake.x < 0) flake.x = snowCanvas.width;
+    });
+    requestAnimationFrame(animateSnow);
+  }
+
+  window.addEventListener('resize', () => {
+    resizeSnowCanvas();
+    createSnowflakes();
+  });
+
+  resizeSnowCanvas();
+  createSnowflakes();
+  animateSnow();
   renderCalendarGrid();
-  updateCountdownAndDateBadge();
-  setInterval(updateCountdownAndDateBadge, 1000);
+  updateChristmasCountdown();
+  setInterval(updateChristmasCountdown, 1000);
+  playTreeDecorationAnimation();
 })();
 </script>
 </body>
