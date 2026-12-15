@@ -926,6 +926,116 @@ html, body {
   padding-top: 0.65rem;
   animation: resultPop 0.3s ease-out forwards;
 }
+
+/* =====================================================================
+   BOLETO DE ABORDAJE NAVIDEÑO + SELLO FÍSICO ANIMADO (DÍA 15)
+===================================================================== */
+.boarding-ticket-card {
+  position: relative;
+  border-radius: 1.25rem;
+  background-color: #FCF1DB;
+  border: 2.5px solid #563A25;
+  box-shadow: 0 12px 26px rgba(25, 43, 35, 0.24);
+  overflow: visible;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.boarding-ticket-card.is-impact {
+  animation: ticketImpactPress 0.42s ease-out;
+}
+
+@keyframes ticketImpactPress {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(0.965) translateY(3px); }
+  75%  { transform: scale(1.01); }
+  100% { transform: scale(1); }
+}
+
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #e6dac3;
+  border: 2px solid #563A25;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.ticket-notch-left {
+  left: -13px;
+}
+
+.ticket-notch-right {
+  right: -13px;
+}
+
+/* Sello de tinta estampado sobre el boleto */
+.ticket-ink-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 54px;
+  transform: rotate(-11deg) scale(1);
+  border: 3px solid #7F1A1C;
+  border-radius: 0.65rem;
+  padding: 5px 11px;
+  color: #7F1A1C;
+  background-color: rgba(252, 241, 219, 0.88);
+  box-shadow: inset 0 0 0 1.5px rgba(127, 26, 28, 0.45);
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.ticket-ink-stamp.is-visible {
+  opacity: 0.94;
+}
+
+/* Herramienta física del sello de madera bajando a estampar */
+.stamper-tool-overlay {
+  position: absolute;
+  right: 22px;
+  bottom: 34px;
+  width: 96px;
+  height: 112px;
+  pointer-events: none;
+  z-index: 30;
+  transform-origin: bottom center;
+}
+
+.stamper-tool-overlay.is-stamping {
+  animation: stampDownMotion 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stampDownMotion {
+  0% {
+    opacity: 0;
+    transform: translateY(-115px) rotate(-18deg) scale(1.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-65px) rotate(-12deg) scale(1.15);
+  }
+  44% {
+    opacity: 1;
+    transform: translateY(6px) rotate(-8deg) scale(0.95);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(4px) rotate(-8deg) scale(0.97);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(-78px) rotate(-14deg) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-130px) rotate(-18deg) scale(1.1);
+  }
+}
 </style>
 </head>
 
@@ -1351,7 +1461,7 @@ html, body {
           </div>
         </div>
 
-        <!-- Día 9: Photobooth Navideño Interactivo (Film Roll de 3 fotos + 3 Marcos) -->
+        <!-- Día 9: Photobooth Navideño Interactivo -->
         <div id="photoboothGameContainer" class="hidden pt-3.5 pb-4 px-3 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-4">
           <input id="pbSinglePhotoInput" type="file" accept="image/*" class="hidden" />
           <input id="pbMultiPhotoInput" type="file" accept="image/*" multiple class="hidden" />
@@ -1437,7 +1547,7 @@ html, body {
           </div>
         </div>
 
-        <!-- Día 11: Juego de vestir dos galletas de jengibre (Niña y Niño) -->
+        <!-- Día 11: Juego de vestir dos galletas de jengibre -->
         <div id="gingerbreadGameContainer" class="hidden pt-3.5 pb-4 px-3 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3.5">
           <div class="flex items-center justify-between gap-2 text-xs font-bold text-hotChocolate">
             <span id="gbSelectedDollBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-christmasRed text-snowfall shadow-sm">
@@ -1664,6 +1774,128 @@ html, body {
           </div>
         </div>
 
+        <!-- Día 15: Boleto de Abordaje Expreso a Navidad + Sello Físico Animado -->
+        <div id="boardingPassDay15Container" class="hidden pt-3.5 pb-4 px-3.5 sm:px-4 rounded-2xl bg-hotChocolate/10 border-2 border-hotChocolate/20 space-y-3.5 text-left">
+          <div id="boardingTicketCard" class="boarding-ticket-card">
+            <span class="ticket-notch-left" aria-hidden="true"></span>
+            <span class="ticket-notch-right" aria-hidden="true"></span>
+
+            <!-- Encabezado del boleto -->
+            <div class="bg-freshPine text-snowfall px-4 py-3 rounded-t-[1.08rem] border-b-2 border-hotChocolate flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-merryMint font-bold">
+                  Expreso a Nochebuena
+                </p>
+                <h5 class="font-serif text-base sm:text-lg font-bold leading-tight text-snowfall">
+                  Recta Final a Navidad
+                </h5>
+              </div>
+              <div class="text-right bg-christmasRed px-2.5 py-1 rounded-xl border border-snowfall/25 shadow-sm">
+                <span class="block text-[8px] uppercase tracking-wider text-snowfall/85 font-bold">Cuenta regresiva</span>
+                <span id="ticketDaysLeftBadge" class="font-serif text-xs sm:text-sm font-bold text-snowfall">10 DÍAS</span>
+              </div>
+            </div>
+
+            <!-- Cuerpo principal del boleto -->
+            <div class="p-4 space-y-3 relative">
+              <div class="grid grid-cols-2 gap-3 text-left">
+                <div class="bg-hotChocolate/5 rounded-xl p-2.5 border border-hotChocolate/15">
+                  <span class="block text-[9px] uppercase tracking-wider text-hotChocolate/65 font-bold">Pasajero</span>
+                  <span class="font-serif text-sm sm:text-base font-bold text-hotChocolate">Mariecito</span>
+                </div>
+                <div class="bg-hotChocolate/5 rounded-xl p-2.5 border border-hotChocolate/15">
+                  <span class="block text-[9px] uppercase tracking-wider text-hotChocolate/65 font-bold">Asiento</span>
+                  <span class="font-serif text-sm sm:text-base font-bold text-christmasRed">Siempre a mi lado</span>
+                </div>
+                <div class="bg-hotChocolate/5 rounded-xl p-2.5 border border-hotChocolate/15">
+                  <span class="block text-[9px] uppercase tracking-wider text-hotChocolate/65 font-bold">Salida</span>
+                  <span class="text-xs sm:text-sm font-bold text-hotChocolate">15 de Diciembre</span>
+                </div>
+                <div class="bg-hotChocolate/5 rounded-xl p-2.5 border border-hotChocolate/15">
+                  <span class="block text-[9px] uppercase tracking-wider text-hotChocolate/65 font-bold">Destino</span>
+                  <span class="text-xs sm:text-sm font-bold text-hotChocolate">Navidad juntos ♥</span>
+                </div>
+              </div>
+
+              <div class="bg-merryMint/15 rounded-xl px-3 py-2 border border-merryMint/35 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[9px] uppercase tracking-wider text-freshPine/75 font-bold">Equipaje permitido</span>
+                  <span class="text-xs font-bold text-freshPine">Abrazos ilimitados, besitos y risas</span>
+                </div>
+                <span id="ticketLiveMiniTimer" class="text-[11px] font-bold text-christmasRed bg-snowfall px-2 py-0.5 rounded-lg border border-hotChocolate/20">
+                  10d • 00h
+                </span>
+              </div>
+
+              <!-- Sello de tinta que queda marcado -->
+              <div id="ticketInkStamp" class="ticket-ink-stamp" aria-hidden="true">
+                <span class="block text-[8px] font-bold uppercase tracking-[0.2em] text-center">Pase VIP Confirmado</span>
+                <span class="block font-serif font-bold text-xs sm:text-sm tracking-wider text-center">VALIDADO ♥</span>
+                <span class="block text-[8px] font-bold uppercase tracking-widest text-center">15 DIC • GERA</span>
+              </div>
+
+              <!-- Sello físico de madera que baja a estampar -->
+              <div id="stamperToolOverlay" class="stamper-tool-overlay hidden" aria-hidden="true">
+                <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-xl" fill="none">
+                  <!-- Mango ergonómico de madera -->
+                  <path d="M36 16 C36 6 64 6 64 16 C64 25 58 31 57 44 H43 C42 31 36 25 36 16 Z" fill="#8b5a2b" stroke="#3d2314" stroke-width="2.5" />
+                  <ellipse cx="50" cy="14" rx="8" ry="3.5" fill="#a8733e" opacity="0.7" />
+                  <!-- Cuello metálico dorado/crema -->
+                  <rect x="40" y="44" width="20" height="8" rx="2" fill="#FCF1DB" stroke="#3d2314" stroke-width="2" />
+                  <!-- Base del sello -->
+                  <rect x="14" y="52" width="72" height="16" rx="5" fill="#563A25" stroke="#3d2314" stroke-width="2.5" />
+                  <!-- Almohadilla de tinta roja -->
+                  <rect x="18" y="68" width="64" height="7" rx="2" fill="#7F1A1C" stroke="#3d2314" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Talón inferior con línea punteada -->
+            <div class="border-t-2 border-dashed border-hotChocolate/35 px-4 py-2.5 bg-hotChocolate/5 rounded-b-[1.08rem] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-0.5 h-5" aria-hidden="true">
+                <span class="w-0.5 h-full bg-hotChocolate"></span>
+                <span class="w-1 h-full bg-hotChocolate"></span>
+                <span class="w-0.5 h-full bg-hotChocolate"></span>
+                <span class="w-0.5 h-full bg-transparent"></span>
+                <span class="w-1.5 h-full bg-hotChocolate"></span>
+                <span class="w-0.5 h-full bg-hotChocolate"></span>
+                <span class="w-1 h-full bg-hotChocolate"></span>
+                <span class="w-0.5 h-full bg-transparent"></span>
+                <span class="w-0.5 h-full bg-hotChocolate"></span>
+                <span class="w-1.5 h-full bg-hotChocolate"></span>
+                <span class="w-0.5 h-full bg-hotChocolate"></span>
+              </div>
+              <span class="font-mono text-[10px] font-bold tracking-widest text-hotChocolate/80">
+                GERA-Y-MARIECITO-24DIC
+              </span>
+            </div>
+          </div>
+
+          <!-- Mensaje desbloqueado tras estampar el boleto -->
+          <div id="ticketValidatedNote" class="hidden rounded-xl bg-snowfall border-2 border-merryMint p-3.5 text-center shadow-sm">
+            <p class="font-serif text-base font-bold text-christmasRed">¡Boleto validado para la recta final! 🎟️♥</p>
+            <p class="text-xs sm:text-sm text-hotChocolate font-medium mt-1 leading-relaxed">
+              Ya solo faltan 10 días para Navidad y este boleto te garantiza mi compañía, mis abrazos y todo mi amor en cada día que queda de diciembre. ¡Nos vamos directo a Nochebuena juntos!
+            </p>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-2">
+            <button id="stampTicketBtn" type="button"
+                    class="wax-seal-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-christmasRed hover:bg-hotChocolate text-snowfall font-semibold text-xs sm:text-sm shadow-md cursor-pointer">
+              <span>Perforar / Validar boleto 🎟️</span>
+            </button>
+
+            <button id="downloadTicketBtn" type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-merryMint hover:bg-freshPine text-snowfall font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Guardar boleto</span>
+            </button>
+          </div>
+        </div>
+
         <div id="modalLinkContainer" class="hidden pt-2">
           <a id="modalExtraLink" href="#" target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-merryMint hover:bg-freshPine text-snowfall text-xs sm:text-sm font-semibold transition shadow">
@@ -1703,6 +1935,7 @@ html, body {
   const STORAGE_DAY12_WISHES_KEY = 'adviento_gera_mariecito_day12_wishes_v1';
   const STORAGE_DAY13_CAPSULE_KEY = 'adviento_gera_mariecito_day13_capsule2027_v1';
   const STORAGE_DAY14_DICT_KEY = 'adviento_gera_mariecito_day14_dict_v1';
+  const STORAGE_DAY15_TICKET_KEY = 'adviento_gera_mariecito_day15_ticket_v1';
 
   const memoryFallback = {};
 
@@ -1885,7 +2118,14 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
         }
       ]
     },
-    15: { title: '¡Ya pasamos la mitad!', message: 'Faltan solo 10 días para Navidad y cada día me emociona más seguir construyendo recuerdos contigo.', image: '', caption: '', link: '' },
+    15: {
+      title: '¡Faltan 10 días para Navidad! 🎟️🎄',
+      message: 'Ya entramos oficialmente a la cuenta regresiva final de 10 días para Nochebuena. Aquí tienes tu pase VIP para recorrer esta recta final conmigo:',
+      image: '',
+      caption: '',
+      link: '',
+      isBoardingPassDay15: true
+    },
     16: { title: 'Nuestro propio pino de recuerdos', message: 'Si decoráramos un árbol con cada momento bonito que hemos vivido, nos faltarían ramas para colgar tantas alegrías.', image: '', caption: '', link: '' },
     17: { title: 'Carta rápida de admiración', message: 'Admiro tu forma de ser, tu corazón tan noble y la manera en que siempre logras sacarme una sonrisa.', image: '', caption: '', link: '' },
     18: { title: 'Tarde de juegos o música', message: 'Hoy armamos plan tranquilo: música favorita de fondo, cero prisas y todo el tiempo del mundo para nosotros.', image: '', caption: '', link: '' },
@@ -1948,8 +2188,10 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     saved: false
   });
   let savedDictRevealed = loadJson(STORAGE_DAY14_DICT_KEY, []);
+  let isTicketValidatedDay15 = loadJson(STORAGE_DAY15_TICKET_KEY, false);
 
   let isCoinTossing = false;
+  let isStampingTicket = false;
   let activeModalDay = null;
   let toastTimeout = null;
 
@@ -2241,6 +2483,16 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
   const dictionaryCardsList = document.getElementById('dictionaryCardsList');
   const dictProgressBadge = document.getElementById('dictProgressBadge');
   const dictAllReadNote = document.getElementById('dictAllReadNote');
+
+  const boardingPassDay15Container = document.getElementById('boardingPassDay15Container');
+  const boardingTicketCard = document.getElementById('boardingTicketCard');
+  const ticketDaysLeftBadge = document.getElementById('ticketDaysLeftBadge');
+  const ticketLiveMiniTimer = document.getElementById('ticketLiveMiniTimer');
+  const ticketInkStamp = document.getElementById('ticketInkStamp');
+  const stamperToolOverlay = document.getElementById('stamperToolOverlay');
+  const ticketValidatedNote = document.getElementById('ticketValidatedNote');
+  const stampTicketBtn = document.getElementById('stampTicketBtn');
+  const downloadTicketBtn = document.getElementById('downloadTicketBtn');
 
   // Laberinto 21x21 difícil con camino 100% verificado desde (1,1) hasta (19,19)
   const MAZE_LAYOUT = [
@@ -2647,7 +2899,7 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
   }
 
   /* =====================================================================
-     PHOTOBOOTH NAVIDEÑO INTERACTIVO DEL DÍA 9 (3 MARCOS + FILM ROLL 3 FOTOS)
+     PHOTOBOOTH NAVIDEÑO INTERACTIVO DEL DÍA 9
   ===================================================================== */
   function compressGalleryImageFile(file) {
     return new Promise((resolve, reject) => {
@@ -3367,326 +3619,321 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     }
   }
 
-  function getGingerbreadAccessorySvg(accId) {
-    switch (accId) {
+  function getGingerbreadAccessorySvg(accessoryId) {
+    switch (accessoryId) {
       case 'icing-bow':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <path d="M35 45 Q70 16 105 45 Q93 36 82 42 Q70 33 58 42 Q47 36 35 45 Z" fill="#fffaf0" />
-          <path d="M90 32 L80 26 L82 37 Z M90 32 L100 26 L98 37 Z" fill="#c62828" />
-          <circle cx="90" cy="32" r="3.2" fill="#e53935" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M35 46 C36 22, 104 22, 105 46" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" />
+          <path d="M35 46 C36 22, 104 22, 105 46" fill="none" stroke="#3d2314" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M70 25 L54 14 C48 21 48 31 54 35 Z" fill="#c62828" />
+          <path d="M70 25 L86 14 C92 21 92 31 86 35 Z" fill="#c62828" />
+          <rect x="65" y="19" width="10" height="11" rx="4" fill="#a86438" />
         </g>`;
       case 'holly-crown':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <path d="M34 45 Q70 15 106 45 Q95 39 84 42 Q70 34 56 42 Q45 39 34 45 Z" fill="#c8834b" />
-          <path d="M44 37 Q70 23 96 37" fill="none" stroke="#fffaf0" stroke-width="2.2" stroke-linecap="round" />
-          <ellipse cx="83" cy="28" rx="7" ry="3.5" transform="rotate(-24 83 28)" fill="#4f7942" />
-          <ellipse cx="95" cy="30" rx="7" ry="3.5" transform="rotate(24 95 30)" fill="#4f7942" />
-          <circle cx="89" cy="29" r="3" fill="#c62828" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M35 46 C36 22, 104 22, 105 46" fill="none" stroke="#c62828" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="59" cy="24" rx="10" ry="5" transform="rotate(-24 59 24)" fill="#4f7942" />
+          <ellipse cx="81" cy="24" rx="10" ry="5" transform="rotate(24 81 24)" fill="#4f7942" />
+          <circle cx="70" cy="22" r="4" fill="#c62828" />
+          <circle cx="65" cy="26" r="3.5" fill="#c62828" />
+          <circle cx="75" cy="26" r="3.5" fill="#c62828" />
         </g>`;
       case 'cookie-headband':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <path d="M35 45 Q70 17 105 45 Q90 37 70 37 Q50 37 35 45 Z" fill="#fffaf0" />
-          <circle cx="70" cy="24" r="9.5" fill="#c8834b" />
-          <circle cx="67" cy="22" r="1.2" fill="#fffaf0" stroke="none" />
-          <circle cx="73" cy="22" r="1.2" fill="#fffaf0" stroke="none" />
-          <path d="M67 26 Q70 29 73 26" fill="none" stroke="#fffaf0" stroke-width="1.3" stroke-linecap="round" />
-          <path d="M70 33 L62 29 L64 36 Z M70 33 L78 29 L76 36 Z" fill="#c62828" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M35 46 C36 22, 104 22, 105 46" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" />
+          <circle cx="70" cy="22" r="11" fill="#c8834b" />
+          <circle cx="66.5" cy="20" r="1.4" fill="#fffaf0" stroke="none" />
+          <circle cx="73.5" cy="20" r="1.4" fill="#fffaf0" stroke="none" />
+          <path d="M67 24 Q70 27 73 24" fill="none" stroke="#fffaf0" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M70 11 L65 7 L66 12 Z M70 11 L75 7 L74 12 Z" fill="#c62828" />
         </g>`;
       case 'red-scarf':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <rect x="49" y="99" width="42" height="11" rx="5.5" fill="#c62828" />
-          <path d="M77 108 H88 L91 134 H79 Z" fill="#c62828" />
-          <path d="M81 124 H89 M85 120 V128" stroke="#fffaf0" stroke-width="1.6" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="46" y="96" width="48" height="12" rx="6" fill="#c62828" />
+          <path d="M76 105 H87 L89 135 L82 131 L75 135 Z" fill="#c62828" />
+          <path d="M55 102 H61 M58 99 V105 M82 117 V123 M79 120 H85" stroke="#fffaf0" stroke-width="1.5" />
         </g>`;
       case 'striped-scarf':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <rect x="49" y="99" width="42" height="11" rx="5.5" fill="#c62828" />
-          <rect x="57" y="99" width="7" height="11" fill="#4f7942" stroke="none" />
-          <rect x="75" y="99" width="7" height="11" fill="#4f7942" stroke="none" />
-          <path d="M77 108 H88 L91 134 H79 Z" fill="#c62828" />
-          <rect x="78" y="117" width="11" height="5" fill="#4f7942" stroke="none" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="46" y="96" width="48" height="12" rx="6" fill="#fffaf0" />
+          <rect x="54" y="96" width="6" height="12" fill="#4f7942" stroke="none" />
+          <rect x="67" y="96" width="6" height="12" fill="#c62828" stroke="none" />
+          <rect x="80" y="96" width="6" height="12" fill="#4f7942" stroke="none" />
+          <path d="M53 105 H64 L63 135 L57 131 L51 135 Z" fill="#fffaf0" />
+          <rect x="52" y="114" width="11" height="4" fill="#c62828" stroke="none" />
+          <rect x="52" y="123" width="11" height="4" fill="#4f7942" stroke="none" />
         </g>`;
       case 'cookie-bag':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <line x1="56" y1="103" x2="98" y2="134" stroke="#563A25" stroke-width="2.6" />
-          <rect x="91" y="128" width="21" height="23" rx="8" fill="#c8834b" />
-          <circle cx="97" cy="138" r="1.4" fill="#fffaf0" stroke="none" />
-          <circle cx="106" cy="138" r="1.4" fill="#fffaf0" stroke="none" />
-          <path d="M98 143 Q101.5 146 105 143" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" />
-          <path d="M105 129 L99 125 L101 132 Z M105 129 L111 125 L109 132 Z" fill="#c62828" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <line x1="56" y1="104" x2="88" y2="142" stroke="#563A25" stroke-width="2.5" />
+          <circle cx="90" cy="146" r="10.5" fill="#c8834b" />
+          <circle cx="87" cy="144.5" r="1.3" fill="#fffaf0" stroke="none" />
+          <circle cx="93" cy="144.5" r="1.3" fill="#fffaf0" stroke="none" />
+          <path d="M87.5 148 Q90 151 92.5 148" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M90 135 L85 131 L86 136 Z M90 135 L95 131 L94 136 Z" fill="#c62828" />
         </g>`;
       case 'ginger-plush':
-        return `<g transform="translate(88, 114)" stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
-          <circle cx="14" cy="10" r="8" fill="#c8834b" />
-          <path d="M5 18 H23 L26 32 H16 V26 H12 V32 H2 Z" fill="#c8834b" />
-          <circle cx="11.5" cy="9" r="1.1" fill="#fffaf0" stroke="none" />
-          <circle cx="16.5" cy="9" r="1.1" fill="#fffaf0" stroke="none" />
-          <circle cx="14" cy="21" r="1.4" fill="#c62828" stroke="none" />
+        return `<g stroke="#3d2314" stroke-width="1.7" stroke-linejoin="round" transform="translate(88, 114) rotate(10)">
+          <circle cx="14" cy="10" r="8.5" fill="#c8834b" />
+          <path d="M5 20 H23 L26 35 H16 V29 H12 V35 H2 Z" fill="#c8834b" />
+          <circle cx="11" cy="9" r="1.2" fill="#fffaf0" stroke="none" />
+          <circle cx="17" cy="9" r="1.2" fill="#fffaf0" stroke="none" />
+          <path d="M11 12.5 Q14 15 17 12.5" fill="none" stroke="#fffaf0" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="14" cy="23" r="1.4" fill="#c62828" stroke="none" />
         </g>`;
       case 'candy-bow':
-        return `<g stroke="#3d2314" stroke-width="1.9" stroke-linejoin="round">
-          <path d="M70 107 L56 99 L59 113 Z" fill="#c62828" />
-          <path d="M70 107 L84 99 L81 113 Z" fill="#fffaf0" />
-          <circle cx="70" cy="107" r="4" fill="#c62828" />
+        return `<g stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M70 105 L56 97 C51 102 51 110 56 114 Z" fill="#fffaf0" />
+          <path d="M70 105 L84 97 C89 102 89 110 84 114 Z" fill="#fffaf0" />
+          <path d="M58 100 L62 111 M82 100 L78 111" stroke="#c62828" stroke-width="2.4" />
+          <circle cx="70" cy="105" r="4.5" fill="#c62828" />
         </g>`;
       default:
         return '';
     }
   }
 
-  function renderGingerbreadCharacterSvg(gender, state, idSuffix) {
+  function renderGingerbreadDollSvg(gender, outfitId, accessoryId) {
     const isGirl = gender === 'girl';
-    const mouthColor = isGirl ? '#f06292' : '#c62828';
-    const blushColor = isGirl ? '#f48fb1' : '#e57373';
-    const clipId = `gbHeadClip_${gender}_${idSuffix || 'main'}`;
-
-    const hairMarkup = isGirl
-      ? `<g>
-          <path d="M98 46 C116 56 116 92 98 103 C88 108 82 94 87 82 Z" fill="#fffaf0" stroke="#3d2314" stroke-width="2" />
-          <g clip-path="url(#${clipId})">
-            <path d="M30 58 Q48 44 66 56 Q84 42 110 56 L110 20 L30 20 Z" fill="#fffaf0" stroke="#3d2314" stroke-width="2" />
-          </g>
-        </g>`
-      : `<g clip-path="url(#${clipId})">
-          <path d="M30 52 Q50 40 70 50 Q90 40 110 52 L110 20 L30 20 Z" fill="#fffaf0" stroke="#3d2314" stroke-width="2" />
-        </g>`;
+    const mouthMarkup = isGirl
+      ? `<path d="M59 81 Q70 92 81 81 Z" fill="#f06292" stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round" />
+         <path d="M63 85 Q70 89 77 85" fill="none" stroke="#f8bbd0" stroke-width="1.6" stroke-linecap="round" />`
+      : `<path d="M59 81 Q70 92 81 81 Z" fill="#c62828" stroke="#3d2314" stroke-width="1.8" stroke-linejoin="round" />
+         <path d="M63 85 Q70 89 77 85" fill="none" stroke="#ef9a9a" stroke-width="1.5" stroke-linecap="round" />`;
 
     const lashesMarkup = isGirl
-      ? `<path d="M44 63 L40 59 M48 61 L46 56 M96 63 L100 59 M92 61 L94 56" stroke="#3d2314" stroke-width="2" stroke-linecap="round" />`
+      ? `<path d="M47 64 L43 61 M48 67 L44 66 M93 64 L97 61 M92 67 L96 66" stroke="#3d2314" stroke-width="1.8" stroke-linecap="round" />`
       : '';
 
-    const mouthMarkup = isGirl
-      ? `<path d="M64 81 Q70 87 76 81 Q70 85 64 81 Z" fill="${mouthColor}" stroke="${mouthColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`
-      : `<path d="M64 81 Q70 87.5 76 81" fill="none" stroke="${mouthColor}" stroke-width="2.8" stroke-linecap="round" />`;
+    return `<svg viewBox="0 0 140 206" class="w-full h-auto block drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="70" cy="198" rx="34" ry="5" fill="#563A25" opacity="0.22" />
 
-    const outfitSvg = getGingerbreadOutfitSvg(state.outfit);
-    const shoesSvg = getGingerbreadShoesSvg(state.outfit);
-    const accSvg = getGingerbreadAccessorySvg(state.accessory);
+      <g stroke="#3d2314" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M48 105 L28 124 C23 129 29 137 35 132 L51 118" fill="#c8834b" />
+        <path d="M92 105 L112 124 C117 129 111 137 105 132 L89 118" fill="#c8834b" />
+        <path d="M52 146 V191 C52 197 65 197 65 191 V156 H75 V191 C75 197 88 197 88 191 V146 Z" fill="#c8834b" />
+        <rect x="49" y="102" width="42" height="48" rx="14" fill="#c8834b" />
+      </g>
 
-    return `<svg viewBox="0 0 140 210" class="w-full h-auto block drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="${clipId}">
-          <ellipse cx="70" cy="64" rx="35" ry="33" />
-        </clipPath>
-      </defs>
+      ${getGingerbreadShoesSvg(outfitId)}
+      ${getGingerbreadOutfitSvg(outfitId)}
 
-      <ellipse cx="70" cy="199" rx="38" ry="6" fill="#563A25" opacity="0.2" />
+      <g>
+        <ellipse cx="70" cy="64" rx="38" ry="35" fill="#c8834b" stroke="#3d2314" stroke-width="2.1" />
+        <path d="M35 53 Q42 61 49 53 Q56 61 63 53 Q70 61 77 53 Q84 61 91 53 Q98 61 105 53"
+              fill="none" stroke="#fffaf0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M47 56 Q53 52 59 56" fill="none" stroke="#3d2314" stroke-width="2" stroke-linecap="round" />
+        <path d="M81 56 Q87 52 93 56" fill="none" stroke="#3d2314" stroke-width="2" stroke-linecap="round" />
+        ${lashesMarkup}
+        <circle cx="53" cy="67" r="5" fill="#3d2314" />
+        <circle cx="51.3" cy="65.2" r="1.8" fill="#ffffff" />
+        <circle cx="87" cy="67" r="5" fill="#3d2314" />
+        <circle cx="85.3" cy="65.2" r="1.8" fill="#ffffff" />
+        <ellipse cx="44" cy="76" rx="5.5" ry="3.4" fill="#f28b9c" opacity="0.72" />
+        <ellipse cx="96" cy="76" rx="5.5" ry="3.4" fill="#f28b9c" opacity="0.72" />
+        <ellipse cx="70" cy="72" rx="4.2" ry="3" fill="#e53935" stroke="#3d2314" stroke-width="1.3" />
+        ${mouthMarkup}
+      </g>
 
-      <path d="M51 105 L33 128 C30 132 34 138 39 135 L52 120 Z" fill="#c8834b" stroke="#3d2314" stroke-width="2.1" stroke-linejoin="round" />
-      <path d="M89 105 L107 128 C110 132 106 138 101 135 L88 120 Z" fill="#c8834b" stroke="#3d2314" stroke-width="2.1" stroke-linejoin="round" />
-      <path d="M36 124 Q42 127 46 123 M94 123 Q98 127 104 124" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" />
-
-      <rect x="52" y="152" width="13" height="44" rx="6.5" fill="#c8834b" stroke="#3d2314" stroke-width="2.1" />
-      <rect x="75" y="152" width="13" height="44" rx="6.5" fill="#c8834b" stroke="#3d2314" stroke-width="2.1" />
-      <path d="M50 102 H90 L93 156 H47 Z" fill="#c8834b" stroke="#3d2314" stroke-width="2.1" stroke-linejoin="round" />
-
-      <rect x="53" y="106" width="34" height="27" rx="4" fill="#fffaf0" stroke="#3d2314" stroke-width="1.5" />
-      <path d="M70 123 C65 119 65 114 70 117 C75 114 75 119 70 123 Z" fill="none" stroke="#c8834b" stroke-width="1.6" />
-      <rect x="50" y="133" width="40" height="21" rx="3" fill="${isGirl ? '#fce4ec' : '#e8ece6'}" stroke="#3d2314" stroke-width="1.5" />
-
-      ${shoesSvg}
-      ${outfitSvg}
-
-      <ellipse cx="70" cy="64" rx="35" ry="33" fill="#c8834b" stroke="#3d2314" stroke-width="2.2" />
-
-      ${hairMarkup}
-
-      ${lashesMarkup}
-      <circle cx="53" cy="68" r="9.2" fill="#1e130c" />
-      <circle cx="87" cy="68" r="9.2" fill="#1e130c" />
-      <circle cx="50" cy="64.5" r="2.7" fill="#ffffff" />
-      <circle cx="84" cy="64.5" r="2.7" fill="#ffffff" />
-
-      <ellipse cx="42" cy="77" rx="4.5" ry="3" fill="${blushColor}" opacity="0.65" />
-      <ellipse cx="98" cy="77" rx="4.5" ry="3" fill="${blushColor}" opacity="0.65" />
-      ${mouthMarkup}
-
-      ${accSvg}
+      ${getGingerbreadAccessorySvg(accessoryId)}
     </svg>`;
   }
 
-  function renderGingerbreadStages() {
-    if (gbGirlStage) {
-      gbGirlStage.innerHTML = renderGingerbreadCharacterSvg('girl', savedGingerbreadState.girl, 'girlStage');
-    }
-    if (gbBoyStage) {
-      gbBoyStage.innerHTML = renderGingerbreadCharacterSvg('boy', savedGingerbreadState.boy, 'boyStage');
-    }
-
-    if (gbSelectedDoll === 'girl') {
-      gbSelectGirlBtn.classList.add('is-active');
-      gbSelectBoyBtn.classList.remove('is-active');
-      gbSelectedDollBadge.innerHTML = '<span>Vistiendo a: Galletita Niña (boquita rosa)</span>';
-    } else {
-      gbSelectBoyBtn.classList.add('is-active');
-      gbSelectGirlBtn.classList.remove('is-active');
-      gbSelectedDollBadge.innerHTML = '<span>Vistiendo a: Galletita Niño (boca roja)</span>';
-    }
-  }
-
-  function renderGingerbreadWardrobe() {
-    if (!gbWardrobeGrid) return;
+  function renderGingerbreadWardrobeGrid() {
     gbWardrobeGrid.innerHTML = '';
+    const currentDollState = savedGingerbreadState[gbSelectedDoll];
 
-    const activeState = savedGingerbreadState[gbSelectedDoll];
-    const items = gbActiveTab === 'clothes' ? GB_CLOTHES : GB_ACCESSORIES;
+    if (gbActiveTab === 'clothes') {
+      GB_CLOTHES.forEach((item) => {
+        const isEquipped = currentDollState.outfit === item.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gb-wardrobe-item' + (isEquipped ? ' is-equipped' : '');
 
-    items.forEach((item) => {
-      const isEquipped = gbActiveTab === 'clothes'
-        ? activeState.outfit === item.id
-        : activeState.accessory === item.id;
+        const previewSvg = `<svg viewBox="28 96 84 106" class="w-14 h-16 block">
+          ${getGingerbreadShoesSvg(item.id)}
+          ${getGingerbreadOutfitSvg(item.id)}
+        </svg>`;
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'gb-wardrobe-item' + (isEquipped ? ' is-equipped' : '');
+        btn.innerHTML = `
+          <div class="w-full h-16 flex items-center justify-center overflow-hidden">${previewSvg}</div>
+          <span class="text-[10px] sm:text-[11px] font-bold text-hotChocolate leading-tight text-center">${item.label}</span>
+        `;
 
-      const previewMarkup = gbActiveTab === 'clothes'
-        ? `<svg viewBox="28 96 84 106" class="w-12 h-14 block mx-auto" xmlns="http://www.w3.org/2000/svg">
-            ${getGingerbreadShoesSvg(item.id)}
-            ${getGingerbreadOutfitSvg(item.id)}
-          </svg>`
-        : (item.id === 'none'
-          ? `<div class="w-12 h-14 flex items-center justify-center text-hotChocolate/45 font-bold text-lg">—</div>`
-          : `<svg viewBox="26 14 92 142" class="w-12 h-14 block mx-auto" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="70" cy="64" rx="33" ry="30" fill="none" stroke="#563A25" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.35" />
-              ${getGingerbreadAccessorySvg(item.id)}
-            </svg>`);
-
-      btn.innerHTML = `
-        <div class="w-full flex items-center justify-center">${previewMarkup}</div>
-        <span class="text-[10px] sm:text-[11px] font-bold text-hotChocolate leading-tight text-center">
-          ${item.label}
-        </span>
-      `;
-
-      btn.addEventListener('click', () => {
-        if (gbActiveTab === 'clothes') {
+        btn.addEventListener('click', () => {
           savedGingerbreadState[gbSelectedDoll].outfit = item.id;
-        } else {
-          savedGingerbreadState[gbSelectedDoll].accessory = item.id;
-        }
-        saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
+          saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
+          renderGingerbreadGameUI(gbSelectedDoll);
+        });
 
-        const targetStage = gbSelectedDoll === 'girl' ? gbGirlStage : gbBoyStage;
-        if (targetStage) {
-          targetStage.classList.remove('doll-pop-bounce');
-          void targetStage.offsetWidth;
-          targetStage.classList.add('doll-pop-bounce');
-        }
-
-        renderGingerbreadStages();
-        renderGingerbreadWardrobe();
+        gbWardrobeGrid.appendChild(btn);
       });
+    } else {
+      GB_ACCESSORIES.forEach((item) => {
+        const isEquipped = currentDollState.accessory === item.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gb-wardrobe-item' + (isEquipped ? ' is-equipped' : '');
 
-      gbWardrobeGrid.appendChild(btn);
-    });
+        const previewSvg = item.id === 'none'
+          ? `<div class="w-10 h-10 rounded-full border-2 border-dashed border-hotChocolate/40 flex items-center justify-center text-hotChocolate/60 text-xs font-bold">✕</div>`
+          : `<svg viewBox="28 4 84 152" class="w-14 h-16 block">${getGingerbreadAccessorySvg(item.id)}</svg>`;
+
+        btn.innerHTML = `
+          <div class="w-full h-16 flex items-center justify-center overflow-hidden">${previewSvg}</div>
+          <span class="text-[10px] sm:text-[11px] font-bold text-hotChocolate leading-tight text-center">${item.label}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          savedGingerbreadState[gbSelectedDoll].accessory = item.id;
+          saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
+          renderGingerbreadGameUI(gbSelectedDoll);
+        });
+
+        gbWardrobeGrid.appendChild(btn);
+      });
+    }
   }
 
-  function setupGingerbreadGameUI() {
-    renderGingerbreadStages();
-    renderGingerbreadWardrobe();
+  function renderGingerbreadGameUI(animateDollKey) {
+    gbSelectGirlBtn.classList.toggle('is-active', gbSelectedDoll === 'girl');
+    gbSelectBoyBtn.classList.toggle('is-active', gbSelectedDoll === 'boy');
+
+    gbSelectedDollBadge.textContent = gbSelectedDoll === 'girl'
+      ? 'Vistiendo a: Galletita Niña'
+      : 'Vistiendo a: Galletita Niño';
+
+    gbTabClothesBtn.classList.toggle('is-active', gbActiveTab === 'clothes');
+    gbTabAccessoriesBtn.classList.toggle('is-active', gbActiveTab === 'accessories');
+
+    gbGirlStage.innerHTML = renderGingerbreadDollSvg(
+      'girl',
+      savedGingerbreadState.girl.outfit,
+      savedGingerbreadState.girl.accessory
+    );
+    gbBoyStage.innerHTML = renderGingerbreadDollSvg(
+      'boy',
+      savedGingerbreadState.boy.outfit,
+      savedGingerbreadState.boy.accessory
+    );
+
+    if (animateDollKey === 'girl') {
+      gbGirlStage.classList.remove('doll-pop-bounce');
+      void gbGirlStage.offsetWidth;
+      gbGirlStage.classList.add('doll-pop-bounce');
+    } else if (animateDollKey === 'boy') {
+      gbBoyStage.classList.remove('doll-pop-bounce');
+      void gbBoyStage.offsetWidth;
+      gbBoyStage.classList.add('doll-pop-bounce');
+    }
+
+    renderGingerbreadWardrobeGrid();
   }
 
   gbSelectGirlBtn.addEventListener('click', () => {
     gbSelectedDoll = 'girl';
-    renderGingerbreadStages();
-    renderGingerbreadWardrobe();
+    renderGingerbreadGameUI('girl');
   });
 
   gbSelectBoyBtn.addEventListener('click', () => {
     gbSelectedDoll = 'boy';
-    renderGingerbreadStages();
-    renderGingerbreadWardrobe();
+    renderGingerbreadGameUI('boy');
   });
 
   gbTabClothesBtn.addEventListener('click', () => {
     gbActiveTab = 'clothes';
+    renderGingerbreadWardrobeGrid();
     gbTabClothesBtn.classList.add('is-active');
     gbTabAccessoriesBtn.classList.remove('is-active');
-    renderGingerbreadWardrobe();
   });
 
   gbTabAccessoriesBtn.addEventListener('click', () => {
     gbActiveTab = 'accessories';
+    renderGingerbreadWardrobeGrid();
     gbTabAccessoriesBtn.classList.add('is-active');
     gbTabClothesBtn.classList.remove('is-active');
-    renderGingerbreadWardrobe();
   });
 
   gbRandomOutfitBtn.addEventListener('click', () => {
-    const randGirlOutfit = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
-    const randGirlAcc = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
-    const randBoyOutfit = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
-    const randBoyAcc = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
+    const randomGirlOutfit = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
+    const randomGirlAcc = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
+    const randomBoyOutfit = GB_CLOTHES[Math.floor(Math.random() * GB_CLOTHES.length)].id;
+    const randomBoyAcc = GB_ACCESSORIES[Math.floor(Math.random() * GB_ACCESSORIES.length)].id;
 
     savedGingerbreadState = {
-      girl: { outfit: randGirlOutfit, accessory: randGirlAcc },
-      boy: { outfit: randBoyOutfit, accessory: randBoyAcc }
+      girl: { outfit: randomGirlOutfit, accessory: randomGirlAcc },
+      boy: { outfit: randomBoyOutfit, accessory: randomBoyAcc }
     };
     saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
-    renderGingerbreadStages();
-    renderGingerbreadWardrobe();
+    renderGingerbreadGameUI(gbSelectedDoll);
+    showToast('¡Look navideño aleatorio listo! ✨');
   });
 
   gbResetOutfitsBtn.addEventListener('click', () => {
     savedGingerbreadState = {
-      girl: { outfit: 'ginger-dress', accessory: 'icing-bow' },
-      boy: { outfit: 'brown-overalls', accessory: 'red-scarf' }
+      girl: { outfit: 'ginger-dress', accessory: 'none' },
+      boy: { outfit: 'brown-overalls', accessory: 'none' }
     };
     saveJson(STORAGE_DAY11_GINGERBREAD_KEY, savedGingerbreadState);
-    renderGingerbreadStages();
-    renderGingerbreadWardrobe();
-    showToast('Conjuntos iniciales restaurados ♥');
+    renderGingerbreadGameUI(gbSelectedDoll);
+    showToast('Conjuntos reiniciados.');
   });
 
   gbDownloadBtn.addEventListener('click', async () => {
-    const scale = 3;
-    const W = 380 * scale;
-    const H = 310 * scale;
-    const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
     try {
+      const girlSvgStr = renderGingerbreadDollSvg(
+        'girl',
+        savedGingerbreadState.girl.outfit,
+        savedGingerbreadState.girl.accessory
+      );
+      const boySvgStr = renderGingerbreadDollSvg(
+        'boy',
+        savedGingerbreadState.boy.outfit,
+        savedGingerbreadState.boy.accessory
+      );
+
+      const girlImg = await svgMarkupToImage(girlSvgStr);
+      const boyImg = await svgMarkupToImage(boySvgStr);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 600;
+      const ctx = canvas.getContext('2d');
+
       ctx.fillStyle = '#FCF1DB';
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.strokeStyle = '#7F1A1C';
-      ctx.lineWidth = 6 * scale;
-      ctx.strokeRect(8 * scale, 8 * scale, W - 16 * scale, H - 16 * scale);
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
 
       ctx.fillStyle = '#7F1A1C';
-      ctx.font = `bold ${18 * scale}px Georgia, serif`;
+      ctx.font = 'bold 30px Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Gera & Mariecito • Galletitas de Jengibre', W / 2, 36 * scale);
+      ctx.fillText('Gera & Mariecito • Galletitas de Jengibre', canvas.width / 2, 74);
 
-      const girlSvg = renderGingerbreadCharacterSvg('girl', savedGingerbreadState.girl, 'exportGirl');
-      const boySvg = renderGingerbreadCharacterSvg('boy', savedGingerbreadState.boy, 'exportBoy');
-
-      const [girlImg, boyImg] = await Promise.all([
-        svgMarkupToImage(girlSvg),
-        svgMarkupToImage(boySvg)
-      ]);
-
-      ctx.drawImage(girlImg, 36 * scale, 52 * scale, 140 * scale, 210 * scale);
-      ctx.drawImage(boyImg, 204 * scale, 52 * scale, 140 * scale, 210 * scale);
+      ctx.drawImage(girlImg, 110, 110, 240, 353);
+      ctx.drawImage(boyImg, 410, 110, 240, 353);
 
       ctx.fillStyle = '#563A25';
-      ctx.font = `italic ${12 * scale}px Georgia, serif`;
-      ctx.fillText('Con todo mi amor, Gera ♥', W / 2, 286 * scale);
+      ctx.font = 'italic 22px Georgia, serif';
+      ctx.fillText('11 de Diciembre • Nuestro Calendario de Adviento ♥', canvas.width / 2, 535);
 
       const link = document.createElement('a');
-      link.download = 'galletitas-jengibre-gera-mariecito.png';
+      link.download = 'galletitas-gera-mariecito.png';
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('¡Nuestras galletitas kiuts se guardaron en tu teléfono! ♥');
+      showToast('¡Imagen de sus galletitas guardada! ♥');
     } catch (err) {
-      showToast('No se pudo exportar la imagen, intenta tomarle captura ♥');
+      showToast('No se pudo guardar la imagen, tómale captura ♥');
     }
   });
+
+  function setupGingerbreadGameUI() {
+    renderGingerbreadGameUI(null);
+  }
 
   /* =====================================================================
      CÁPSULA DE DESEOS 12/12 (DÍA 12)
@@ -3697,26 +3944,38 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     wishInput2.value = wishes[1] || '';
     wishInput3.value = wishes[2] || '';
 
-    if (savedWishes1212.sealed) {
+    if (savedWishes1212.sealed && (wishes[0] || wishes[1] || wishes[2])) {
       wishSealedBadge.classList.remove('hidden');
-      sealWishesBtn.textContent = 'Actualizar deseos sellados ✨';
     } else {
       wishSealedBadge.classList.add('hidden');
-      sealWishesBtn.textContent = 'Sellar deseos del 12/12 ✨';
     }
   }
+
+  function syncWishesStorage(markSealed) {
+    const list = [
+      wishInput1.value.trim(),
+      wishInput2.value.trim(),
+      wishInput3.value.trim()
+    ];
+    savedWishes1212 = {
+      wishes: list,
+      sealed: markSealed ? true : savedWishes1212.sealed
+    };
+    saveJson(STORAGE_DAY12_WISHES_KEY, savedWishes1212);
+  }
+
+  [wishInput1, wishInput2, wishInput3].forEach((inp) => {
+    inp.addEventListener('input', () => syncWishesStorage(false));
+  });
 
   document.querySelectorAll('[data-wish-preset]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const text = chip.dataset.wishPreset;
       const inputs = [wishInput1, wishInput2, wishInput3];
-      const emptyInput = inputs.find((inp) => !inp.value.trim());
-      if (emptyInput) {
-        emptyInput.value = text;
-        emptyInput.focus();
-      } else {
-        wishInput3.value = text;
-      }
+      const emptyTarget = inputs.find((el) => !el.value.trim()) || wishInput3;
+      emptyTarget.value = text;
+      syncWishesStorage(false);
+      showToast('Deseo agregado a tu cápsula 12/12 ✨');
     });
   });
 
@@ -3726,20 +3985,15 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     const w3 = wishInput3.value.trim();
 
     if (!w1 && !w2 && !w3) {
-      showToast('Escribe al menos un deseo antes de sellar el 12/12 ✨');
+      showToast('Escribe o elige al menos un deseo antes de sellar ✨');
+      wishInput1.focus();
       return;
     }
 
-    savedWishes1212 = {
-      wishes: [w1, w2, w3],
-      sealed: true
-    };
-    saveJson(STORAGE_DAY12_WISHES_KEY, savedWishes1212);
-
+    syncWishesStorage(true);
     wishSealedBadge.classList.remove('hidden', 'result-pop');
     void wishSealedBadge.offsetWidth;
     wishSealedBadge.classList.add('result-pop');
-    sealWishesBtn.textContent = 'Actualizar deseos sellados ✨';
     showToast('¡Tus deseos del 12/12 quedaron sellados con amor! ♥');
   });
 
@@ -3763,72 +4017,61 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
   }
 
   downloadWishesBtn.addEventListener('click', () => {
-    const w1 = wishInput1.value.trim() || 'Seguir compartiendo momentos bonitos juntos';
-    const w2 = wishInput2.value.trim() || 'Muchos más abrazos, risas y citas navideñas';
-    const w3 = wishInput3.value.trim() || 'Que el próximo año nos encuentre más unidos';
+    const w1 = wishInput1.value.trim() || 'Que sigamos compartiendo momentos muy bonitos juntos';
+    const w2 = wishInput2.value.trim() || 'Muchos abrazos, risas y besitos en diciembre';
+    const w3 = wishInput3.value.trim() || 'Que el próximo año nos encuentre siempre de la mano';
 
-    const scale = 2;
-    const W = 420 * scale;
-    const H = 520 * scale;
     const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
+    canvas.width = 720;
+    canvas.height = 820;
     const ctx = canvas.getContext('2d');
 
     ctx.fillStyle = '#192B23';
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = '#FCF1DB';
-    ctx.beginPath();
-    ctx.roundRect(18 * scale, 18 * scale, W - 36 * scale, H - 36 * scale, 22 * scale);
-    ctx.fill();
+    ctx.fillRect(28, 28, canvas.width - 56, canvas.height - 56);
 
     ctx.strokeStyle = '#7F1A1C';
-    ctx.lineWidth = 4 * scale;
-    ctx.beginPath();
-    ctx.roundRect(26 * scale, 26 * scale, W - 52 * scale, H - 52 * scale, 16 * scale);
-    ctx.stroke();
+    ctx.lineWidth = 6;
+    ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
 
     ctx.fillStyle = '#7B925E';
-    ctx.font = `bold ${12 * scale}px sans-serif`;
+    ctx.font = 'bold 20px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('PRIMER Y ÚLTIMO 12/12 DEL AÑO', W / 2, 62 * scale);
+    ctx.fillText('PORTAL ESPEJO • 12 DE DICIEMBRE', canvas.width / 2, 102);
 
     ctx.fillStyle = '#7F1A1C';
-    ctx.font = `bold ${26 * scale}px Georgia, serif`;
-    ctx.fillText('Nuestros 3 Deseos • 12:12', W / 2, 96 * scale);
+    ctx.font = 'bold 38px Georgia, serif';
+    ctx.fillText('Nuestros 3 Deseos del 12/12', canvas.width / 2, 154);
 
-    ctx.strokeStyle = 'rgba(86, 58, 37, 0.25)';
-    ctx.lineWidth = 1.5 * scale;
-    ctx.beginPath();
-    ctx.moveTo(60 * scale, 114 * scale);
-    ctx.lineTo(W - 60 * scale, 114 * scale);
-    ctx.stroke();
+    ctx.fillStyle = '#563A25';
+    ctx.font = 'italic 20px Georgia, serif';
+    ctx.fillText('Gera & Mariecito', canvas.width / 2, 192);
 
     const items = [
-      { label: 'DESEO 1 • DICIEMBRE', text: w1 },
-      { label: 'DESEO 2 • NUESTRA HISTORIA', text: w2 },
-      { label: 'DESEO 3 • AÑO NUEVO', text: w3 }
+      { title: 'DESEO 1', body: w1 },
+      { title: 'DESEO 2', body: w2 },
+      { title: 'DESEO 3', body: w3 }
     ];
 
-    let curY = 148 * scale;
+    let cursorY = 255;
     ctx.textAlign = 'left';
     items.forEach((item) => {
-      ctx.fillStyle = '#7B925E';
-      ctx.font = `bold ${10 * scale}px sans-serif`;
-      ctx.fillText(item.label, 48 * scale, curY);
-      curY += 20 * scale;
+      ctx.fillStyle = '#7F1A1C';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('✦ ' + item.title, 82, cursorY);
+      cursorY += 32;
 
       ctx.fillStyle = '#563A25';
-      ctx.font = `600 ${14 * scale}px Georgia, serif`;
-      curY = wrapCanvasText(ctx, `“${item.text}”`, 48 * scale, curY, W - 96 * scale, 20 * scale);
-      curY += 18 * scale;
+      ctx.font = '22px Georgia, serif';
+      cursorY = wrapCanvasText(ctx, item.body, 82, cursorY, 556, 30) + 34;
     });
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#7F1A1C';
-    ctx.font = `italic bold ${14 * scale}px Georgia, serif`;
-    ctx.fillText('Gera & Mariecito • 12 de Diciembre ♥', W / 2, H - 46 * scale);
+    ctx.font = 'italic bold 22px Georgia, serif';
+    ctx.fillText('Sellado en nuestro Calendario de Adviento ♥', canvas.width / 2, 730);
 
     const link = document.createElement('a');
     link.download = 'deseos-12-12-gera-mariecito.png';
@@ -3836,7 +4079,7 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('¡Postal de deseos del 12/12 guardada! ♥');
+    showToast('¡Postal de deseos 12/12 guardada! ✨');
   });
 
   /* =====================================================================
@@ -3847,107 +4090,101 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     cap2027Food.value = savedCapsule2027.food || '';
     cap2027Goal.value = savedCapsule2027.goal || '';
 
-    if (savedCapsule2027.saved) {
+    if (savedCapsule2027.saved && (savedCapsule2027.place || savedCapsule2027.food || savedCapsule2027.goal)) {
       cap2027SealedBadge.classList.remove('hidden');
-      saveCap2027Btn.textContent = 'Actualizar cápsula 2027 ✨';
     } else {
       cap2027SealedBadge.classList.add('hidden');
-      saveCap2027Btn.textContent = 'Guardar cápsula 2027 ✨';
     }
   }
 
-  saveCap2027Btn.addEventListener('click', () => {
-    const place = cap2027Place.value.trim();
-    const food = cap2027Food.value.trim();
-    const goal = cap2027Goal.value.trim();
+  function syncCapsule2027Storage(markSaved) {
+    savedCapsule2027 = {
+      place: cap2027Place.value.trim(),
+      food: cap2027Food.value.trim(),
+      goal: cap2027Goal.value.trim(),
+      saved: markSaved ? true : savedCapsule2027.saved
+    };
+    saveJson(STORAGE_DAY13_CAPSULE_KEY, savedCapsule2027);
+  }
 
-    if (!place && !food && !goal) {
-      showToast('Llena al menos uno de los puntos de nuestra cápsula 2027 ✨');
+  [cap2027Place, cap2027Food, cap2027Goal].forEach((inp) => {
+    inp.addEventListener('input', () => syncCapsule2027Storage(false));
+  });
+
+  saveCap2027Btn.addEventListener('click', () => {
+    const p = cap2027Place.value.trim();
+    const f = cap2027Food.value.trim();
+    const g = cap2027Goal.value.trim();
+
+    if (!p && !f && !g) {
+      showToast('Llena al menos una de las 3 cosas para el 2027 ✨');
+      cap2027Place.focus();
       return;
     }
 
-    savedCapsule2027 = {
-      place,
-      food,
-      goal,
-      saved: true
-    };
-    saveJson(STORAGE_DAY13_CAPSULE_KEY, savedCapsule2027);
-
+    syncCapsule2027Storage(true);
     cap2027SealedBadge.classList.remove('hidden', 'result-pop');
     void cap2027SealedBadge.offsetWidth;
     cap2027SealedBadge.classList.add('result-pop');
-    saveCap2027Btn.textContent = 'Actualizar cápsula 2027 ✨';
-    showToast('¡Cápsula para el 2027 guardada! Ahora descarga la postal para enviármela ♥');
+    showToast('¡Cápsula 2027 guardada! Ahora descárgala y mándamela 💕');
   });
 
   downloadCap2027Btn.addEventListener('click', () => {
-    const place = cap2027Place.value.trim() || 'Un lugar nuevo tomados de la mano';
-    const food = cap2027Food.value.trim() || 'Un postre o comida deliciosa juntos';
-    const goal = cap2027Goal.value.trim() || 'Seguir sumando aventuras y recuerdos juntos';
+    const p = cap2027Place.value.trim() || 'Un lugar nuevo para explorar de la mano';
+    const f = cap2027Food.value.trim() || 'Un antojo o postre delicioso juntos';
+    const g = cap2027Goal.value.trim() || 'Seguir sumando aventuras y recuerdos bonitos';
 
-    const scale = 2;
-    const W = 420 * scale;
-    const H = 540 * scale;
     const canvas = document.createElement('canvas');
-    canvas.width = W;
-    canvas.height = H;
+    canvas.width = 720;
+    canvas.height = 840;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = '#7F1A1C';
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#192B23';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = '#FCF1DB';
-    ctx.beginPath();
-    ctx.roundRect(18 * scale, 18 * scale, W - 36 * scale, H - 36 * scale, 22 * scale);
-    ctx.fill();
+    ctx.fillRect(28, 28, canvas.width - 56, canvas.height - 56);
 
-    ctx.strokeStyle = '#192B23';
-    ctx.lineWidth = 4 * scale;
-    ctx.beginPath();
-    ctx.roundRect(26 * scale, 26 * scale, W - 52 * scale, H - 52 * scale, 16 * scale);
-    ctx.stroke();
+    ctx.strokeStyle = '#7B925E';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
 
     ctx.fillStyle = '#7B925E';
-    ctx.font = `bold ${11 * scale}px sans-serif`;
+    ctx.font = 'bold 19px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('DÍA 13 • MITAD DEL CALENDARIO', W / 2, 60 * scale);
+    ctx.fillText('13 DE DICIEMBRE • MITAD DEL CALENDARIO', canvas.width / 2, 100);
 
     ctx.fillStyle = '#7F1A1C';
-    ctx.font = `bold ${24 * scale}px Georgia, serif`;
-    ctx.fillText('Cápsula del Tiempo 2027', W / 2, 92 * scale);
+    ctx.font = 'bold 36px Georgia, serif';
+    ctx.fillText('Cápsula del Tiempo 2027', canvas.width / 2, 152);
 
-    ctx.strokeStyle = 'rgba(86, 58, 37, 0.25)';
-    ctx.lineWidth = 1.5 * scale;
-    ctx.beginPath();
-    ctx.moveTo(60 * scale, 110 * scale);
-    ctx.lineTo(W - 60 * scale, 110 * scale);
-    ctx.stroke();
+    ctx.fillStyle = '#563A25';
+    ctx.font = 'italic 20px Georgia, serif';
+    ctx.fillText('Planes oficiales de Mariecito & Gera', canvas.width / 2, 190);
 
-    const items = [
-      { label: '1. LUGAR POR VISITAR JUNTOS', text: place },
-      { label: '2. COMIDA O POSTRE PENDIENTE', text: food },
-      { label: '3. META O AVENTURA EN 2027', text: goal }
+    const sections = [
+      { title: '1. LUGAR POR CONOCER JUNTOS', body: p },
+      { title: '2. COMIDA O POSTRE PENDIENTE', body: f },
+      { title: '3. META O AVENTURA EN 2027', body: g }
     ];
 
-    let curY = 144 * scale;
+    let cursorY = 252;
     ctx.textAlign = 'left';
-    items.forEach((item) => {
-      ctx.fillStyle = '#7B925E';
-      ctx.font = `bold ${10 * scale}px sans-serif`;
-      ctx.fillText(item.label, 48 * scale, curY);
-      curY += 20 * scale;
+    sections.forEach((sec) => {
+      ctx.fillStyle = '#7F1A1C';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText('★ ' + sec.title, 80, cursorY);
+      cursorY += 32;
 
       ctx.fillStyle = '#563A25';
-      ctx.font = `600 ${14 * scale}px Georgia, serif`;
-      curY = wrapCanvasText(ctx, `“${item.text}”`, 48 * scale, curY, W - 96 * scale, 20 * scale);
-      curY += 18 * scale;
+      ctx.font = '22px Georgia, serif';
+      cursorY = wrapCanvasText(ctx, sec.body, 80, cursorY, 560, 30) + 34;
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#192B23';
-    ctx.font = `italic bold ${14 * scale}px Georgia, serif`;
-    ctx.fillText('Lista oficial de Mariecito & Gera • 2027 ♥', W / 2, H - 46 * scale);
+    ctx.fillStyle = '#7F1A1C';
+    ctx.font = 'italic bold 21px Georgia, serif';
+    ctx.fillText('No descansaremos hasta tacharlas todas ♥', canvas.width / 2, 748);
 
     const link = document.createElement('a');
     link.download = 'capsula-2027-mariecito-gera.png';
@@ -3955,173 +4192,380 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showToast('¡Postal de la cápsula 2027 descargada! Mándamela por mensaje ♥');
+    showToast('¡Postal de la cápsula 2027 descargada! 💕');
   });
 
   /* =====================================================================
-     DICCIONARIO SECRETO (DÍA 14)
+     DICCIONARIO SECRETO DE NUESTRA HISTORIA (DÍA 14)
   ===================================================================== */
   function setupDictionaryDay14UI(data) {
     const entries = data.dictionaryEntries || [];
     dictionaryCardsList.innerHTML = '';
 
-    const revealedCount = entries.filter((_, idx) => savedDictRevealed.includes(idx)).length;
-    dictProgressBadge.textContent = `${revealedCount} / ${entries.length} leídos`;
+    const total = entries.length;
+    const readCount = entries.filter((_, idx) => savedDictRevealed.includes(idx)).length;
+    dictProgressBadge.textContent = `${readCount} / ${total} leídos`;
 
-    if (revealedCount === entries.length && entries.length > 0) {
+    if (readCount === total && total > 0) {
       dictAllReadNote.classList.remove('hidden');
     } else {
       dictAllReadNote.classList.add('hidden');
     }
 
-    entries.forEach((item, idx) => {
-      const isOpen = savedDictRevealed.includes(idx);
-      const card = document.createElement('div');
-      card.className = 'memory-card-item' + (isOpen ? ' is-revealed' : '');
+    entries.forEach((entry, idx) => {
+      const isRevealed = savedDictRevealed.includes(idx);
 
-      card.innerHTML = `
-        <button type="button" class="memory-card-trigger">
-          <div>
-            <span class="inline-block px-2 py-0.5 rounded-full bg-christmasRed/15 text-christmasRed text-[10px] font-bold uppercase tracking-wider mb-0.5">
-              ${item.tag}
-            </span>
-            <p class="font-serif font-bold text-sm sm:text-base text-hotChocolate leading-snug">
-              ${item.term}
-            </p>
-          </div>
-          <span class="flex-shrink-0 w-7 h-7 rounded-full ${isOpen ? 'bg-merryMint text-snowfall' : 'bg-hotChocolate/15 text-hotChocolate'} flex items-center justify-center text-xs font-bold">
-            ${isOpen ? '♥' : '+'}
-          </span>
-        </button>
-        ${isOpen ? `
-          <div class="memory-card-body">
-            <p class="text-xs sm:text-sm text-hotChocolate font-medium leading-relaxed">
-              ${item.story}
-            </p>
-          </div>
-        ` : ''}
+      const card = document.createElement('div');
+      card.className = 'memory-card-item' + (isRevealed ? ' is-revealed' : '');
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'memory-card-trigger';
+      trigger.innerHTML = `
+        <div class="space-y-0.5">
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-merryMint">${entry.tag}</span>
+          <p class="font-serif text-sm sm:text-base font-bold text-christmasRed leading-snug">${entry.term}</p>
+        </div>
+        <span class="flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${isRevealed ? 'bg-merryMint/25 text-freshPine' : 'bg-christmasRed text-snowfall shadow-sm'}">
+          ${isRevealed ? 'Leído ✓' : 'Abrir'}
+        </span>
       `;
 
-      const triggerBtn = card.querySelector('.memory-card-trigger');
-      triggerBtn.addEventListener('click', () => {
+      trigger.addEventListener('click', () => {
         if (!savedDictRevealed.includes(idx)) {
           savedDictRevealed.push(idx);
+          saveJson(STORAGE_DAY14_DICT_KEY, savedDictRevealed);
+        } else {
+          savedDictRevealed = savedDictRevealed.filter((item) => item !== idx);
           saveJson(STORAGE_DAY14_DICT_KEY, savedDictRevealed);
         }
         setupDictionaryDay14UI(data);
       });
 
+      card.appendChild(trigger);
+
+      if (isRevealed) {
+        const body = document.createElement('div');
+        body.className = 'memory-card-body';
+        body.innerHTML = `<p class="text-xs sm:text-sm text-hotChocolate font-medium leading-relaxed">${entry.story}</p>`;
+        card.appendChild(body);
+      }
+
       dictionaryCardsList.appendChild(card);
     });
   }
 
+  /* =====================================================================
+     BOLETO DE ABORDAJE NAVIDEÑO + SELLO FÍSICO ANIMADO (DÍA 15)
+  ===================================================================== */
+  function updateTicketCountdownLabels() {
+    const now = new Date();
+    let targetYear = now.getFullYear();
+    const xmasDate = new Date(targetYear, 11, 25, 0, 0, 0);
+    if (now >= xmasDate && now.getMonth() === 11 && now.getDate() > 25) {
+      targetYear += 1;
+    }
+    const target = new Date(targetYear, 11, 25, 0, 0, 0);
+    const diffMs = Math.max(0, target.getTime() - now.getTime());
+    const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+
+    if (ticketDaysLeftBadge) {
+      ticketDaysLeftBadge.textContent = days === 1 ? '1 DÍA' : `${days} DÍAS`;
+    }
+    if (ticketLiveMiniTimer) {
+      ticketLiveMiniTimer.textContent = `${days}d • ${String(hours).padStart(2, '0')}h`;
+    }
+  }
+
+  function setupBoardingPassDay15UI() {
+    updateTicketCountdownLabels();
+    stamperToolOverlay.classList.add('hidden');
+    stamperToolOverlay.classList.remove('is-stamping');
+
+    if (isTicketValidatedDay15) {
+      ticketInkStamp.classList.add('is-visible');
+      ticketValidatedNote.classList.remove('hidden');
+      stampTicketBtn.textContent = 'Boleto validado ✓';
+    } else {
+      ticketInkStamp.classList.remove('is-visible');
+      ticketValidatedNote.classList.add('hidden');
+      stampTicketBtn.textContent = 'Perforar / Validar boleto 🎟️';
+    }
+  }
+
+  stampTicketBtn.addEventListener('click', () => {
+    if (isStampingTicket) return;
+
+    isStampingTicket = true;
+    stampTicketBtn.disabled = true;
+    stampTicketBtn.textContent = 'Sellando boleto...';
+
+    // 1. Mostrar y lanzar el sello físico de madera hacia abajo
+    stamperToolOverlay.classList.remove('hidden', 'is-stamping');
+    void stamperToolOverlay.offsetWidth;
+    stamperToolOverlay.classList.add('is-stamping');
+
+    // 2. Justo en el instante del impacto (42% de 950ms ≈ 400ms), hundir boleto y dejar tinta
+    setTimeout(() => {
+      boardingTicketCard.classList.remove('is-impact');
+      void boardingTicketCard.offsetWidth;
+      boardingTicketCard.classList.add('is-impact');
+
+      ticketInkStamp.classList.add('is-visible');
+    }, 400);
+
+    // 3. Cuando termina de retirarse el sello físico (950ms), desbloquear mensaje y guardar
+    setTimeout(() => {
+      stamperToolOverlay.classList.add('hidden');
+      stamperToolOverlay.classList.remove('is-stamping');
+
+      isTicketValidatedDay15 = true;
+      saveJson(STORAGE_DAY15_TICKET_KEY, true);
+
+      ticketValidatedNote.classList.remove('hidden', 'result-pop');
+      void ticketValidatedNote.offsetWidth;
+      ticketValidatedNote.classList.add('result-pop');
+
+      stampTicketBtn.disabled = false;
+      stampTicketBtn.textContent = 'Boleto validado ✓';
+      isStampingTicket = false;
+      showToast('¡Boleto sellado! Pase VIP confirmado para Navidad 🎟️♥');
+    }, 960);
+  });
+
+  downloadTicketBtn.addEventListener('click', () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 760;
+    canvas.height = 500;
+    const ctx = canvas.getContext('2d');
+
+    // Fondo pino
+    ctx.fillStyle = '#192B23';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Tarjeta boleto crema
+    ctx.fillStyle = '#FCF1DB';
+    ctx.beginPath();
+    ctx.roundRect(36, 36, 688, 428, 26);
+    ctx.fill();
+
+    ctx.strokeStyle = '#563A25';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Cabecera superior verde pino
+    ctx.fillStyle = '#192B23';
+    ctx.beginPath();
+    ctx.roundRect(38, 38, 684, 92, [24, 24, 0, 0]);
+    ctx.fill();
+
+    ctx.fillStyle = '#7B925E';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('EXPRESO A NOCHEBUENA • CUENTA REGRESIVA', 68, 72);
+
+    ctx.fillStyle = '#FCF1DB';
+    ctx.font = 'bold 28px Georgia, serif';
+    ctx.fillText('Recta Final a Navidad', 68, 108);
+
+    // Badge rojo derecha
+    ctx.fillStyle = '#7F1A1C';
+    ctx.beginPath();
+    ctx.roundRect(545, 56, 150, 54, 14);
+    ctx.fill();
+
+    ctx.fillStyle = '#FCF1DB';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('FALTAN', 620, 76);
+    ctx.font = 'bold 20px Georgia, serif';
+    ctx.fillText(ticketDaysLeftBadge ? ticketDaysLeftBadge.textContent : '10 DÍAS', 620, 100);
+
+    // Datos del pasajero y asiento (limpios, sin paréntesis)
+    ctx.textAlign = 'left';
+    const fields = [
+      { label: 'PASAJERO', val: 'Mariecito', x: 68, y: 175 },
+      { label: 'ASIENTO', val: 'Siempre a mi lado', x: 410, y: 175 },
+      { label: 'SALIDA', val: '15 de Diciembre', x: 68, y: 245 },
+      { label: 'DESTINO', val: 'Navidad juntos ♥', x: 410, y: 245 }
+    ];
+
+    fields.forEach((f) => {
+      ctx.fillStyle = '#7B925E';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(f.label, f.x, f.y);
+
+      ctx.fillStyle = f.label === 'ASIENTO' ? '#7F1A1C' : '#563A25';
+      ctx.font = 'bold 24px Georgia, serif';
+      ctx.fillText(f.val, f.x, f.y + 30);
+    });
+
+    // Equipaje
+    ctx.fillStyle = '#7B925E';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('EQUIPAJE PERMITIDO', 68, 322);
+    ctx.fillStyle = '#192B23';
+    ctx.font = 'bold 19px sans-serif';
+    ctx.fillText('Abrazos ilimitados, besitos y risas', 68, 348);
+
+    // Línea punteada del talón
+    ctx.save();
+    ctx.setLineDash([8, 8]);
+    ctx.strokeStyle = '#563A25';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(45, 392);
+    ctx.lineTo(715, 392);
+    ctx.stroke();
+    ctx.restore();
+
+    // Muescas laterales
+    ctx.fillStyle = '#192B23';
+    ctx.beginPath();
+    ctx.arc(36, 392, 16, 0, Math.PI * 2);
+    ctx.arc(724, 392, 16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Texto inferior del talón
+    ctx.fillStyle = '#563A25';
+    ctx.font = 'bold 15px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('GERA-Y-MARIECITO-24DIC  •  PASE VIP NAVIDEÑO', canvas.width / 2, 434);
+
+    // Sello rojo si ya fue validado
+    if (isTicketValidatedDay15) {
+      ctx.save();
+      ctx.translate(585, 318);
+      ctx.rotate(-0.18);
+      ctx.strokeStyle = '#7F1A1C';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(-92, -34, 184, 68);
+      ctx.fillStyle = '#7F1A1C';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PASE VIP CONFIRMADO', 0, -12);
+      ctx.font = 'bold 20px Georgia, serif';
+      ctx.fillText('VALIDADO ♥', 0, 10);
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('15 DIC • GERA', 0, 26);
+      ctx.restore();
+    }
+
+    const link = document.createElement('a');
+    link.download = 'boleto-navidad-mariecito.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('¡Boleto navideño guardado en tu teléfono! 🎟️♥');
+  });
+
   function openSurpriseModal(day) {
     activeModalDay = day;
-    const data = getSurpriseForDay(day);
     const tileCfg = TILES_CONFIG.find(t => t.day === day);
+    const data = getSurpriseForDay(day);
 
     modalDayBadge.textContent = day;
     modalDayTitle.textContent = `${day} de Diciembre`;
     modalSubtitle.textContent = data.title;
 
     if (data.image && data.image.trim() !== '') {
-      modalPhotoImg.src = data.image.trim();
+      modalPhotoImg.src = data.image;
       modalPhotoCaption.textContent = data.caption || '';
-      modalPhotoCaption.style.display = data.caption ? 'block' : 'none';
       modalPhotoContainer.classList.remove('hidden');
     } else {
-      modalPhotoContainer.classList.add('hidden');
       modalPhotoImg.src = '';
       modalPhotoCaption.textContent = '';
+      modalPhotoContainer.classList.add('hidden');
     }
 
     if (data.message && data.message.trim() !== '') {
       modalMessage.textContent = data.message;
       modalMessage.classList.remove('hidden');
-      modalMessage.className = data.message.length > 260
-        ? 'text-sm sm:text-[15px] leading-relaxed text-hotChocolate font-medium whitespace-pre-line text-left'
-        : 'text-sm sm:text-base leading-relaxed text-hotChocolate font-medium whitespace-pre-line text-center';
+      if (data.isPuzzleGame || data.isMazeGame || data.isRiddleGame || data.isPhotoboothGame || data.isGingerbreadGame || data.isDictionaryDay14 || data.isBoardingPassDay15) {
+        modalMessage.classList.remove('text-left');
+        modalMessage.classList.add('text-center');
+      } else {
+        modalMessage.classList.remove('text-center');
+        modalMessage.classList.add('text-left');
+      }
     } else {
       modalMessage.textContent = '';
       modalMessage.classList.add('hidden');
     }
 
+    // Ocultar todos los módulos especiales por defecto
+    coinGameContainer.classList.add('hidden');
+    puzzleGameContainer.classList.add('hidden');
+    mazeGameContainer.classList.add('hidden');
+    riddleGameContainer.classList.add('hidden');
+    photoboothGameContainer.classList.add('hidden');
+    gingerbreadGameContainer.classList.add('hidden');
+    portal1212Container.classList.add('hidden');
+    capsule2027Container.classList.add('hidden');
+    dictionaryDay14Container.classList.add('hidden');
+    boardingPassDay15Container.classList.add('hidden');
+
     if (data.isCoinGame) {
       coinGameContainer.classList.remove('hidden');
       setupCoinGameUI();
-    } else {
-      coinGameContainer.classList.add('hidden');
     }
 
     if (data.isPuzzleGame) {
       puzzleGameContainer.classList.remove('hidden');
-      setupPuzzleGameUI(data.puzzleImage || '50E533CD-8AB0-4E08-A778-7F067F7D6A98.jpeg');
-    } else {
-      puzzleGameContainer.classList.add('hidden');
+      setupPuzzleGameUI(data.puzzleImage);
     }
 
     if (data.isMazeGame) {
       mazeGameContainer.classList.remove('hidden');
       setupMazeGameUI(false);
-    } else {
-      mazeGameContainer.classList.add('hidden');
     }
 
     if (data.isRiddleGame) {
       riddleGameContainer.classList.remove('hidden');
       setupRiddleGameUI(data);
-    } else {
-      riddleGameContainer.classList.add('hidden');
     }
 
     if (data.isPhotoboothGame) {
       photoboothGameContainer.classList.remove('hidden');
       setupPhotoboothGameUI();
-    } else {
-      photoboothGameContainer.classList.add('hidden');
     }
 
     if (data.isGingerbreadGame) {
       gingerbreadGameContainer.classList.remove('hidden');
       setupGingerbreadGameUI();
-    } else {
-      gingerbreadGameContainer.classList.add('hidden');
     }
 
     if (data.isPortal1212) {
       portal1212Container.classList.remove('hidden');
       setupPortal1212UI();
-    } else {
-      portal1212Container.classList.add('hidden');
     }
 
     if (data.isCapsule2027) {
       capsule2027Container.classList.remove('hidden');
       setupCapsule2027UI();
-    } else {
-      capsule2027Container.classList.add('hidden');
     }
 
     if (data.isDictionaryDay14) {
       dictionaryDay14Container.classList.remove('hidden');
       setupDictionaryDay14UI(data);
-    } else {
-      dictionaryDay14Container.classList.add('hidden');
+    }
+
+    if (data.isBoardingPassDay15) {
+      boardingPassDay15Container.classList.remove('hidden');
+      setupBoardingPassDay15UI();
     }
 
     if (data.link && data.link.trim() !== '') {
-      modalExtraLink.href = data.link.trim();
+      modalExtraLink.href = data.link;
       modalLinkContainer.classList.remove('hidden');
     } else {
       modalLinkContainer.classList.add('hidden');
     }
 
-    const svgSnippet = tileCfg ? getTileIllustrationSvg(tileCfg.svgType) : '';
-    if (svgSnippet && tileCfg.svgType !== 'giftBox24') {
-      modalIllustration.innerHTML = svgSnippet;
-    } else {
-      modalIllustration.innerHTML = `<svg class="w-8 h-8 text-christmasRed" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
-    }
+    const svgIcon = getTileIllustrationSvg(tileCfg ? tileCfg.svgType : 'star');
+    modalIllustration.innerHTML = svgIcon || `<svg class="w-8 h-8 text-christmasRed" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
 
     surpriseModal.classList.remove('hidden');
     surpriseModal.classList.add('flex');
@@ -4171,101 +4615,65 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
   const cdSeconds = document.getElementById('cdSeconds');
   const currentDateBadge = document.getElementById('currentDateBadge');
 
-  function updateChristmasCountdown() {
+  function updateCountdownAndDate() {
     const now = new Date();
-    const monthsEs = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    currentDateBadge.textContent = `Hoy: ${now.getDate()} de ${monthsEs[now.getMonth()]}`;
+    const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    currentDateBadge.textContent = `${now.getDate()} ${months[now.getMonth()]}`;
 
     let targetYear = now.getFullYear();
-    if (now.getMonth() === 11 && now.getDate() > 25) targetYear += 1;
-    const christmasDate = new Date(targetYear, 11, 25, 0, 0, 0);
-    const diffMs = christmasDate.getTime() - now.getTime();
-
-    if (diffMs <= 0) {
-      cdDays.textContent = '00';
-      cdHours.textContent = '00';
-      cdMinutes.textContent = '00';
-      cdSeconds.textContent = '00';
-      return;
+    const xmasThisYear = new Date(targetYear, 11, 25, 0, 0, 0);
+    if (now >= xmasThisYear && now.getMonth() === 11 && now.getDate() > 25) {
+      targetYear += 1;
     }
+    const targetDate = new Date(targetYear, 11, 25, 0, 0, 0);
+    const diffMs = Math.max(0, targetDate.getTime() - now.getTime());
 
-    const totalSec = Math.floor(diffMs / 1000);
-    cdDays.textContent = String(Math.floor(totalSec / 86400)).padStart(2, '0');
-    cdHours.textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
-    cdMinutes.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-    cdSeconds.textContent = String(totalSec % 60).padStart(2, '0');
+    const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+    const seconds = Math.floor((diffMs / 1000) % 60);
+
+    cdDays.textContent = String(days).padStart(2, '0');
+    cdHours.textContent = String(hours).padStart(2, '0');
+    cdMinutes.textContent = String(minutes).padStart(2, '0');
+    cdSeconds.textContent = String(seconds).padStart(2, '0');
+
+    updateTicketCountdownLabels();
   }
 
   let ytPlayer = null;
-  let ytPlayerReady = false;
-  let wantsMusicPlaying = false;
   let isMusicPlaying = false;
+  let pendingPlayRequest = false;
 
   function updateMusicUI(playing) {
     isMusicPlaying = playing;
-    document.querySelectorAll('[data-music-bars]').forEach((el) => {
+    document.querySelectorAll('[data-music-bars]').forEach(el => {
       if (playing) el.classList.remove('music-paused');
       else el.classList.add('music-paused');
     });
-    document.querySelectorAll('[data-music-label]').forEach((el) => {
-      el.textContent = playing ? 'Sonando • Snow Flower' : 'Snow Flower';
+    document.querySelectorAll('[data-music-label]').forEach(el => {
+      el.textContent = playing ? 'Sonando: Snow Flower' : 'Snow Flower';
     });
   }
 
-  window.onYouTubeIframeAPIReady = function () {
-    ytPlayer = new YT.Player('ytPlayerContainer', {
-      height: '200',
-      width: '200',
-      videoId: '2nY0spA5UL4',
-      playerVars: {
-        autoplay: 1,
-        loop: 1,
-        playlist: '2nY0spA5UL4',
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        iv_load_policy: 3,
-        modestbranding: 1,
-        playsinline: 1
-      },
-      events: {
-        onReady: function (event) {
-          ytPlayerReady = true;
-          event.target.setVolume(65);
-          if (wantsMusicPlaying) {
-            event.target.unMute();
-            event.target.playVideo();
-          }
-        },
-        onStateChange: function (event) {
-          if (event.data === YT.PlayerState.PLAYING) {
-            updateMusicUI(true);
-          } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-            updateMusicUI(false);
-          }
-        }
-      }
-    });
-  };
-
   function ensureMusicPlaying() {
-    wantsMusicPlaying = true;
-    if (ytPlayerReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+    if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
       ytPlayer.unMute();
       ytPlayer.setVolume(65);
       ytPlayer.playVideo();
+      updateMusicUI(true);
+    } else {
+      pendingPlayRequest = true;
     }
   }
 
   function toggleMusicPlayback() {
-    if (!ytPlayerReady || !ytPlayer) {
-      wantsMusicPlaying = true;
+    if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') {
+      pendingPlayRequest = true;
       showToast('Cargando Snow Flower...');
       return;
     }
-
     if (isMusicPlaying) {
-      wantsMusicPlaying = false;
       ytPlayer.pauseVideo();
       updateMusicUI(false);
     } else {
@@ -4273,77 +4681,111 @@ Tu misión de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 y 
     }
   }
 
-  document.querySelectorAll('[data-music-toggle]').forEach((btn) => {
-    btn.addEventListener('click', toggleMusicPlayback);
+  document.querySelectorAll('[data-music-toggle]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMusicPlayback();
+    });
   });
 
-  function unlockAudioOnFirstGesture() {
-    if (!isMusicPlaying) {
-      ensureMusicPlaying();
-    }
-    document.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
-    document.removeEventListener('keydown', unlockAudioOnFirstGesture);
+  window.onYouTubeIframeAPIReady = function () {
+    ytPlayer = new YT.Player('ytPlayerContainer', {
+      height: '200',
+      width: '200',
+      videoId: '2nY0spA5UL4',
+      playerVars: {
+        autoplay: 0,
+        loop: 1,
+        playlist: '2nY0spA5UL4',
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: function () {
+          if (pendingPlayRequest) ensureMusicPlaying();
+        },
+        onStateChange: function (event) {
+          if (event.data === YT.PlayerState.PLAYING) {
+            updateMusicUI(true);
+          } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            updateMusicUI(false);
+          }
+        },
+        onError: function () {
+          updateMusicUI(false);
+          showToast('Toca el botón de flecha junto a Snow Flower para escucharla en YouTube.');
+        }
+      }
+    });
+  };
+
+  function loadYouTubeApiSafely() {
+    try {
+      const ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      ytScript.async = true;
+      document.head.appendChild(ytScript);
+    } catch (e) {}
   }
 
-  document.addEventListener('pointerdown', unlockAudioOnFirstGesture);
-  document.addEventListener('keydown', unlockAudioOnFirstGesture);
-
-  const ytScriptTag = document.createElement('script');
-  ytScriptTag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(ytScriptTag);
-
   const snowCanvas = document.getElementById('snowCanvas');
-  const snowCtx = snowCanvas.getContext('2d');
-  let snowflakes = [];
+  const ctx = snowCanvas.getContext('2d');
+  let flakes = [];
 
   function resizeSnowCanvas() {
     snowCanvas.width = window.innerWidth;
     snowCanvas.height = window.innerHeight;
   }
 
-  function createSnowflakes() {
-    const count = Math.min(75, Math.floor(window.innerWidth / 16));
-    snowflakes = Array.from({ length: count }, () => ({
+  function initFlakes() {
+    const count = Math.min(60, Math.floor(window.innerWidth / 22));
+    flakes = Array.from({ length: count }, () => ({
       x: Math.random() * snowCanvas.width,
       y: Math.random() * snowCanvas.height,
-      r: Math.random() * 2.4 + 0.9,
-      speedY: Math.random() * 0.75 + 0.35,
-      drift: Math.random() * 0.45 - 0.22,
-      opacity: Math.random() * 0.45 + 0.25
+      r: 1.2 + Math.random() * 2.2,
+      speedY: 0.35 + Math.random() * 0.75,
+      drift: (Math.random() - 0.5) * 0.35,
+      opacity: 0.25 + Math.random() * 0.45
     }));
   }
 
   function animateSnow() {
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    snowflakes.forEach((flake) => {
-      snowCtx.beginPath();
-      snowCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = `rgba(252, 241, 219, ${flake.opacity})`;
-      snowCtx.fill();
-      flake.y += flake.speedY;
-      flake.x += flake.drift;
-      if (flake.y > snowCanvas.height) {
-        flake.y = -5;
-        flake.x = Math.random() * snowCanvas.width;
+    ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    flakes.forEach((f) => {
+      f.y += f.speedY;
+      f.x += f.drift;
+      if (f.y > snowCanvas.height + 5) {
+        f.y = -5;
+        f.x = Math.random() * snowCanvas.width;
       }
-      if (flake.x > snowCanvas.width) flake.x = 0;
-      if (flake.x < 0) flake.x = snowCanvas.width;
+      if (f.x > snowCanvas.width + 5) f.x = -5;
+      if (f.x < -5) f.x = snowCanvas.width + 5;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(252, 241, 219, ${f.opacity})`;
+      ctx.fill();
     });
     requestAnimationFrame(animateSnow);
   }
 
   window.addEventListener('resize', () => {
     resizeSnowCanvas();
-    createSnowflakes();
+    initFlakes();
   });
 
   resizeSnowCanvas();
-  createSnowflakes();
+  initFlakes();
   animateSnow();
   renderCalendarGrid();
-  updateChristmasCountdown();
-  setInterval(updateChristmasCountdown, 1000);
+  updateCountdownAndDate();
+  setInterval(updateCountdownAndDate, 1000);
   playTreeDecorationAnimation();
+  loadYouTubeApiSafely();
 })();
 </script>
 </body>
