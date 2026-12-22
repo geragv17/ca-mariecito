@@ -1,14 +1,12 @@
-calendario_adviento.txt
-
 <!DOCTYPE html>
 
 <html lang="es">
 
 <head>
 
-<meta charset="UTF-8">
+<meta charset="UTF-8" />
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Calendario de Adviento de Gera para Mariecito</title>
 
@@ -3464,43 +3462,6 @@ html, body {
   .d21-progress-fill, .d21-scratch-canvas { transition: none !important; }
 }
 
-
-/* DÃ­a 22: Mini Ã¡lbum de esferas. Todos los selectores estÃ¡n aislados con d22-. */
-.d22-panel { color:#192B23; font-family:'Plus Jakarta Sans',sans-serif; }
-.d22-card { background:#FCF1DB; border:2px solid #563A25; border-radius:1.25rem; padding:1rem; box-shadow:0 12px 26px rgba(25,43,35,.18); }
-.d22-kicker { color:#7F1A1C; font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; text-align:center; }
-.d22-heading { color:#192B23; font:700 1.35rem 'Playfair Display',Georgia,serif; text-align:center; margin:.25rem 0; }
-.d22-copy { color:#563A25; font-size:.78rem; line-height:1.6; text-align:center; }
-.d22-progress { color:#192B23; font-size:.75rem; font-weight:700; text-align:center; margin:.8rem 0 .35rem; }
-.d22-track { height:8px; background:rgba(86,58,37,.16); border-radius:99px; overflow:hidden; }
-.d22-fill { height:100%; width:0; background:#7B925E; border-radius:99px; transition:width .45s ease; }
-.d22-tree-wrap { max-width:340px; width:100%; margin:.5rem auto 0; }
-.d22-tree { display:block; width:100%; height:auto; overflow:visible; }
-.d22-sphere { cursor:pointer; outline:none; transform-box:fill-box; transform-origin:center; transition:filter .3s ease,opacity .3s ease; }
-.d22-sphere circle.d22-bulb { fill:#563A25; stroke:#FCF1DB; stroke-width:2.5; opacity:.62; }
-.d22-sphere.is-lit circle.d22-bulb { fill:var(--d22-color); opacity:1; filter:drop-shadow(0 0 8px var(--d22-color)); animation:d22-glow 1.8s ease-in-out infinite alternate; }
-.d22-sphere:focus-visible circle.d22-bulb { stroke:#FCF1DB; stroke-width:4; }
-.d22-sphere text { fill:#FCF1DB; font:700 9px 'Plus Jakarta Sans',sans-serif; pointer-events:none; text-anchor:middle; }
-.d22-star { opacity:.22; transform-box:fill-box; transform-origin:center; }
-.d22-star.is-lit { opacity:1; filter:drop-shadow(0 0 9px #FCF1DB); animation:d22-starshine 1.8s ease-in-out infinite; }
-.d22-memory { margin:.5rem auto 0; max-width:520px; min-height:104px; padding:1rem; border:1.5px dashed #7B925E; border-radius:1rem; background:#fff8e9; color:#563A25; animation:d22-rise .35s ease both; }
-.d22-memory h5 { font:700 1.05rem 'Playfair Display',Georgia,serif; color:#7F1A1C; margin:0 0 .35rem; }
-.d22-memory p { font-size:.8rem; line-height:1.65; margin:0; }
-.d22-final { margin-top:.8rem; padding:1rem; border-radius:1rem; text-align:center; color:#FCF1DB; background:#192B23; border:2px solid #7B925E; animation:d22-rise .6s ease both; }
-.d22-final p { font:italic 600 1rem/1.65 'Playfair Display',Georgia,serif; margin:0; }
-@keyframes d22-glow { from { transform:scale(1); } to { transform:scale(1.12); } }
-@keyframes d22-starshine { 0%,100% { transform:scale(1) rotate(-4deg); } 50% { transform:scale(1.17) rotate(4deg); } }
-@keyframes d22-rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-@media (max-width:420px) {
- .d22-card { padding:.8rem; }
- .d22-heading { font-size:1.18rem; }
- .d22-copy,.d22-memory p { font-size:.74rem; }
- .d22-tree-wrap { max-width:300px; }
-}
-@media (prefers-reduced-motion:reduce) {
- .d22-panel *, .d22-panel *::before, .d22-panel *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
-}
-
 </style>
 
 </head>
@@ -5744,42 +5705,6 @@ Gera â¥</p>
           </div>
         </section>
 
-
-        <!-- DÃ­a 22: Mini Ã¡lbum de esferas -->
-        <section id="d22SpheresContainer" class="hidden d22-panel" aria-labelledby="d22Heading">
-          <div class="d22-card">
-            <p class="d22-kicker">Seis recuerdos, un mismo amor</p>
-            <h4 id="d22Heading" class="d22-heading">Mini Ã¡lbum de esferas ð</h4>
-            <p class="d22-copy">Toca cada esferita para encender un recuerdo de todo lo bonito que hemos vivido juntos.</p>
-            <p class="d22-progress" id="d22ProgressText" aria-live="polite">0 / 6 recuerdos encendidos</p>
-            <div class="d22-track" role="progressbar" aria-label="Recuerdos encendidos" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="d22ProgressTrack"><div class="d22-fill" id="d22ProgressFill"></div></div>
-            <div class="d22-tree-wrap">
-              <svg class="d22-tree" viewBox="0 0 320 350" role="img" aria-label="Ãrbol de Navidad con seis esferas interactivas">
-                <path d="M160 53 L95 145 H225 Z" fill="#7B925E" stroke="#192B23" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M160 95 L65 220 H255 Z" fill="#7B925E" stroke="#192B23" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M160 155 L35 295 H285 Z" fill="#7B925E" stroke="#192B23" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M160 282 V330" stroke="#563A25" stroke-width="24" stroke-linecap="round"/>
-                <path d="M160 66 L160 278" stroke="#FCF1DB" stroke-width="2" stroke-dasharray="3 10" opacity=".65"/>
-                <path d="M95 145 Q160 180 225 145 M65 220 Q160 255 255 220" fill="none" stroke="#FCF1DB" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-                <g class="d22-star" id="d22Star"><path d="M160 8 L170 34 L198 35 L177 52 L184 79 L160 64 L136 79 L143 52 L122 35 L150 34 Z" fill="#FCF1DB" stroke="#563A25" stroke-width="3"/></g>
-                <g class="d22-sphere" data-sphere="0" role="button" tabindex="0" aria-label="Encender esfera 1: Nuestro primer beso" style="--d22-color:#7F1A1C"><circle class="d22-bulb" cx="125" cy="125" r="14"/><text x="125" y="128">1</text></g>
-                <g class="d22-sphere" data-sphere="1" role="button" tabindex="0" aria-label="Encender esfera 2: Nuestro primer mes" style="--d22-color:#FCF1DB"><circle class="d22-bulb" cx="195" cy="165" r="14"/><text x="195" y="168">2</text></g>
-                <g class="d22-sphere" data-sphere="2" role="button" tabindex="0" aria-label="Encender esfera 3: Nuestro viaje a Orizaba" style="--d22-color:#7F1A1C"><circle class="d22-bulb" cx="92" cy="215" r="14"/><text x="92" y="218">3</text></g>
-                <g class="d22-sphere" data-sphere="3" role="button" tabindex="0" aria-label="Encender esfera 4: DÃ­a de playa" style="--d22-color:#FCF1DB"><circle class="d22-bulb" cx="224" cy="225" r="14"/><text x="224" y="228">4</text></g>
-                <g class="d22-sphere" data-sphere="4" role="button" tabindex="0" aria-label="Encender esfera 5: Nuestras idas al cine" style="--d22-color:#7F1A1C"><circle class="d22-bulb" cx="145" cy="270" r="14"/><text x="145" y="273">5</text></g>
-                <g class="d22-sphere" data-sphere="5" role="button" tabindex="0" aria-label="Encender esfera 6: Seguirnos amando" style="--d22-color:#FCF1DB"><circle class="d22-bulb" cx="205" cy="290" r="14"/><text x="205" y="293">6</text></g>
-              </svg>
-            </div>
-            <div id="d22MemoryCard" class="d22-memory" aria-live="polite">
-              <h5>Un recuerdo te estÃ¡ esperandoâ¦</h5>
-              <p>Elige una esfera y vamos a volver a ese pedacito de nuestra historia. â¥</p>
-            </div>
-            <div id="d22FinalCard" class="d22-final hidden">
-              <p>QuÃ© fortuna tan grande cerrar el aÃ±o teniÃ©ndote a mi lado. Gracias por ser mi hogar, Mariecito. â¥</p>
-            </div>
-          </div>
-        </section>
-
         <div id="modalLinkContainer" class="hidden pt-2">
 
           <a id="modalExtraLink" href="#" target="_blank" rel="noopener noreferrer"
@@ -5863,7 +5788,6 @@ Gera â¥</p>
   const STORAGE_DAY16_HUG_KEY = 'adviento_gera_mariecito_day16_hug_v1';
 
   const STORAGE_DAY17_JAR_KEY = 'adviento_gera_mariecito_day17_jar_v1';
-  const STORAGE_DAY22_SPHERES_KEY = 'adviento_gera_mariecito_day22_spheres_v1';
 
 
 
@@ -6363,7 +6287,7 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
 
     21: { title: '2 aÃ±os y 4 meses (28 meses juntos) â¥', message: 'Celebramos 2 aÃ±os y 4 meses juntos. Rasca la tarjeta para descubrir tu regalito especial. â¨', image: '', caption: '', link: '', isD21Scratch: true },
 
-    22: { title: 'Mini Ãlbum de Esferas (Recuerdos del aÃ±o)', message: '', image: '', caption: '', link: '', isD22Spheres: true },
+    22: { title: 'Casi llega Nochebuena', message: 'QuÃ© fortuna tan grande cerrar el aÃ±o teniÃ©ndote a mi lado. Gracias por ser mi hogar, Mariecito.', image: '', caption: '', link: '' },
 
     23: { title: 'La vÃ­spera de la magia', message: 'MaÃ±ana se abre la casilla mÃ¡s grande de todas. Descansa bonito hoy porque diciembre todavÃ­a guarda lo mejor.', image: '', caption: '', link: '' },
 
@@ -11520,84 +11444,6 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
     d21ScratchInitialized = true;
   }
 
-
-  const d22Memories = [
-    { title: 'Nuestro primer beso ð', text: 'TodavÃ­a me acuerdo de nuestro primer beso en el estacionamiento. Fue uno de esos momentitos que se quedan guardados para siempre, porque ahÃ­ estaba contigo, cerquita de ti, y sin saberlo estaba empezando uno de mis recuerdos favoritos de nosotros.' },
-    { title: 'Nuestro primer mes â¤ï¸', text: 'Nuestro primer mes, yendo a Jam y celebrando que ya llevÃ¡bamos un pedacito de camino juntos. Me da mucha ternura pensar en lo emocionados que estÃ¡bamos y en cÃ³mo, desde entonces, cualquier plan contigo se convirtiÃ³ en algo especial.' },
-    { title: 'Nuestro viaje a Orizaba ðï¸', text: 'QuÃ© bonito fue ir a Orizaba contigo. Me quedo con cada paseo, cada risa y esa sensaciÃ³n de estar disfrutando el mundo de tu mano. No importa tanto el lugar: lo mÃ¡s lindo siempre termina siendo compartirlo contigo.' },
-    { title: 'DÃ­a de playa âï¸', text: 'Fuimos a la playa y acabamos todos requemados del sol JAJAJA. Puede que hayamos regresado rojitos, pero tambiÃ©n regresamos con otro recuerdo de esos que me hacen sonreÃ­r. Contigo hasta terminar quemaditos se vuelve una anÃ©cdota preciosa.' },
-    { title: 'Nuestras idas al cine ð¿', text: 'Cada ida al cine tiene algo nuestro: elegir quÃ© ver, compartir las palomitas, comentar la pelÃ­cula y disfrutar de estar juntitos. Me encanta que sigamos llenando nuestra historia de planes sencillos que, contigo, se sienten como mis favoritos.' },
-    { title: 'Seguirnos amando ð¤', text: 'TambiÃ©n recuerdo las veces que hemos llorado, hablado y arreglado nuestros problemas. No todo ha sido fÃ¡cil, pero hemos aprendido a escucharnos, cuidarnos y elegirnos. Gracias por seguir construyendo esto conmigo; quiero que nos sigamos amando bonito, con paciencia y de corazÃ³n.' }
-  ];
-
-  let d22LitSpheres = [];
-  function d22SetupSpheres() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_DAY22_SPHERES_KEY) || '[]');
-      d22LitSpheres = Array.isArray(saved) ? saved.filter(n => Number.isInteger(n) && n >= 0 && n < 6) : [];
-    } catch (err) { d22LitSpheres = []; }
-
-    const panel = document.getElementById('d22SpheresContainer');
-    const memoryCard = document.getElementById('d22MemoryCard');
-    const finalCard = document.getElementById('d22FinalCard');
-    const star = document.getElementById('d22Star');
-    const progressText = document.getElementById('d22ProgressText');
-    const progressFill = document.getElementById('d22ProgressFill');
-    const progressTrack = document.getElementById('d22ProgressTrack');
-
-    function render() {
-      panel.querySelectorAll('.d22-sphere').forEach(el => {
-        const lit = d22LitSpheres.includes(Number(el.dataset.sphere));
-        el.classList.toggle('is-lit', lit);
-        el.setAttribute('aria-pressed', String(lit));
-      });
-      const count = d22LitSpheres.length;
-      progressText.textContent = `${count} / 6 recuerdos encendidos`;
-      progressFill.style.width = `${count / 6 * 100}%`;
-      progressTrack.setAttribute('aria-valuenow', String(count));
-      star.classList.toggle('is-lit', count === 6);
-      finalCard.classList.toggle('hidden', count !== 6);
-    }
-
-    function lightSphere(index) {
-      if (d22LitSpheres.includes(index)) {
-        const existing = d22Memories[index];
-        memoryCard.innerHTML = `<h5>${existing.title}</h5><p>${existing.text}</p>`;
-        return;
-      }
-      d22LitSpheres.push(index);
-      try { localStorage.setItem(STORAGE_DAY22_SPHERES_KEY, JSON.stringify(d22LitSpheres)); } catch (err) {}
-      const item = d22Memories[index];
-      memoryCard.innerHTML = `<h5>${item.title}</h5><p>${item.text}</p>`;
-      memoryCard.classList.remove('hidden');
-      memoryCard.style.animation = 'none';
-      void memoryCard.offsetWidth;
-      memoryCard.style.animation = '';
-      render();
-    }
-
-    panel.querySelectorAll('.d22-sphere').forEach(el => {
-      if (el.dataset.d22Bound === '1') return;
-      el.dataset.d22Bound = '1';
-      const activate = () => lightSphere(Number(el.dataset.sphere));
-      el.addEventListener('click', activate);
-      el.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          activate();
-        }
-      });
-    });
-
-    if (d22LitSpheres.length) {
-      const last = d22Memories[d22LitSpheres[d22LitSpheres.length - 1]];
-      memoryCard.innerHTML = `<h5>${last.title}</h5><p>${last.text}</p>`;
-    } else {
-      memoryCard.innerHTML = '<h5>Un recuerdo te estÃ¡ esperandoâ¦</h5><p>Elige una esfera y vamos a volver a ese pedacito de nuestra historia. â¥</p>';
-    }
-    render();
-  }
-
   function openSurpriseModal(day) {
 
     activeModalDay = day;
@@ -11619,7 +11465,6 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
     document.getElementById('d19ThermometerContainer').classList.add('hidden');
     document.getElementById('d20EnvelopeContainer').classList.add('hidden');
     document.getElementById('d21ScratchContainer').classList.add('hidden');
-    document.getElementById('d22SpheresContainer').classList.add('hidden');
 
 
 
@@ -11650,8 +11495,7 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
         data.isTicTacToeDay18 ||
       data.isD19Thermometer ||
       data.isD20Envelope ||
-      data.isD21Scratch ||
-        data.isD22Spheres
+      data.isD21Scratch
 
       ) {
 
@@ -11892,10 +11736,6 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
       document.getElementById('d21ScratchContainer').classList.remove('hidden');
       d21SetupScratchCard();
     }
-    if (data.isD22Spheres) {
-      document.getElementById('d22SpheresContainer').classList.remove('hidden');
-      d22SetupSpheres();
-    }
 
     if (data.link && data.link.trim() !== '') {
 
@@ -11941,9 +11781,7 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
 
       data.isTicTacToeDay18 ||
       data.isD19Thermometer ||
-      data.isD20Envelope ||
-      data.isD21Scratch ||
-      data.isD22Spheres
+      data.isD20Envelope
 
     ) {
 
