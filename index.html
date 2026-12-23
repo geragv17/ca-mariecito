@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 
 <html lang="es">
@@ -3519,6 +3520,222 @@ html, body {
   100% { transform: scale(1); opacity: 1; }
 }
 
+
+/* =====================================================================
+   DÍA 23: CAMPANITA DE NAVIDAD INTERACTIVA (ESTILOS AISLADOS)
+===================================================================== */
+.d23-bell-panel {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0.35rem 0 0.75rem;
+  text-align: center;
+  color: #563A25;
+}
+.d23-bell-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 1.15rem 1.35rem;
+  border: 2.5px solid #563A25;
+  border-radius: 1.4rem;
+  background: linear-gradient(155deg, #FCF1DB 0%, #f4e2c2 58%, #ebd5b0 100%);
+  box-shadow: 0 12px 26px rgba(25, 43, 35, 0.22), inset 0 0 22px rgba(255, 255, 255, 0.55);
+}
+.d23-bell-kicker {
+  margin: 0 0 0.25rem;
+  color: #7F1A1C;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.d23-bell-title {
+  margin: 0;
+  color: #192B23;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.d23-bell-subtitle {
+  margin: 0.35rem 0 0.85rem;
+  color: #563A25;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.d23-bell-stage {
+  position: relative;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0.25rem auto 0.85rem;
+  border-radius: 1.15rem;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.82) 0%, rgba(123, 146, 94, 0.16) 65%, rgba(25, 43, 35, 0.08) 100%);
+  border: 2px dashed rgba(86, 58, 37, 0.28);
+  overflow: hidden;
+  padding: 0.75rem;
+}
+.d23-particles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+.d23-bell-btn {
+  position: relative;
+  z-index: 5;
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  transform-origin: 50% 14%;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.d23-bell-btn:hover {
+  transform: scale(1.04);
+}
+.d23-bell-btn:focus-visible {
+  outline: 3px solid #7B925E;
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+.d23-bell-btn.d23-ringing {
+  animation: d23BellRing 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes d23BellRing {
+  0%   { transform: rotate(0deg) scale(1); }
+  12%  { transform: rotate(19deg) scale(1.06); }
+  26%  { transform: rotate(-17deg) scale(1.06); }
+  42%  { transform: rotate(13deg) scale(1.04); }
+  58%  { transform: rotate(-9deg) scale(1.02); }
+  74%  { transform: rotate(5deg) scale(1.01); }
+  88%  { transform: rotate(-2deg) scale(1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.d23-particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 16px;
+  line-height: 1;
+  animation: d23FloatSparkle var(--d23-dur, 1.8s) ease-out forwards;
+}
+@keyframes d23FloatSparkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.45) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(var(--d23-dx, 0px) * 0.35), -18px) scale(1.1) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--d23-dx, 0px), -108px) scale(0.75) rotate(-18deg);
+  }
+}
+.d23-counter-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  padding: 0.28rem 0.8rem;
+  border-radius: 9999px;
+  background-color: #192B23;
+  color: #FCF1DB;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1.5px solid #7B925E;
+}
+.d23-action-btn {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.9rem;
+  background-color: #7F1A1C;
+  color: #FCF1DB;
+  border: 2px solid #563A25;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(127, 26, 28, 0.25);
+  transition: transform 0.16s ease, background-color 0.2s ease;
+}
+.d23-action-btn:hover {
+  background-color: #563A25;
+  transform: translateY(-1px);
+}
+.d23-action-btn:active {
+  transform: scale(0.97);
+}
+.d23-phrases-list {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: left;
+}
+.d23-phrase-item {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.9rem;
+  background-color: #fffaf0;
+  border: 1.5px solid rgba(123, 146, 94, 0.48);
+  color: #563A25;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  box-shadow: 0 3px 10px rgba(86, 58, 37, 0.08);
+  animation: d23PhraseIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.d23-phrase-tag {
+  display: inline-block;
+  margin-bottom: 0.18rem;
+  color: #7F1A1C;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+@keyframes d23PhraseIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.d23-complete-banner {
+  margin-top: 0.9rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 1rem;
+  background-color: #192B23;
+  color: #FCF1DB;
+  border: 2px dashed #7B925E;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 8px 18px rgba(25, 43, 35, 0.2);
+  animation: d23PhraseIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.d23-complete-banner.hidden {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .d23-bell-btn.d23-ringing,
+  .d23-particle,
+  .d23-phrase-item,
+  .d23-complete-banner {
+    animation: none !important;
+  }
+}
+
 </style>
 
 </head>
@@ -5782,6 +5999,79 @@ Gera â¥</p>
           </div>
         </section>
 
+        <!-- Día 23: Campanita de Navidad interactiva -->
+        <section id="d23BellContainer" class="hidden d23-bell-panel" aria-labelledby="d23BellHeading">
+          <div class="d23-bell-card">
+            <p class="d23-bell-kicker">Víspera de Nochebuena • 23 de Diciembre</p>
+            <h4 id="d23BellHeading" class="d23-bell-title">Toca para anunciar la Navidad</h4>
+            <p class="d23-bell-subtitle">Haz sonar la campanita 3 veces y descubre un mensaje especial en cada campanada. 🔔</p>
+
+            <div id="d23BellStage" class="d23-bell-stage">
+              <div id="d23ParticlesLayer" class="d23-particles-layer" aria-hidden="true"></div>
+              <button id="d23BellBtn" class="d23-bell-btn" type="button" aria-label="Tocar la campanita de Navidad">
+                <svg viewBox="0 0 180 190" width="150" height="158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Campanita navideña dorada y verde con moño rojo">
+                  <defs>
+                    <linearGradient id="d23BellGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FCF1DB" />
+                      <stop offset="35%" stop-color="#e8c87d" />
+                      <stop offset="70%" stop-color="#c99f4a" />
+                      <stop offset="100%" stop-color="#8b6524" />
+                    </linearGradient>
+                    <linearGradient id="d23BellMint" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#96ad77" />
+                      <stop offset="100%" stop-color="#5d7343" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Aro superior -->
+                  <circle cx="90" cy="24" r="10" fill="none" stroke="#563A25" stroke-width="5" />
+                  <!-- Badajo -->
+                  <circle cx="90" cy="156" r="13" fill="#563A25" />
+                  <circle cx="86" cy="152" r="4" fill="#FCF1DB" opacity="0.55" />
+                  <!-- Cuerpo de la campanita -->
+                  <path d="M90 38 C56 38 44 68 42 108 C40 128 30 138 22 146 C20 148 22 152 26 152 H154 C158 152 160 148 158 146 C150 138 140 128 138 108 C136 68 124 38 90 38 Z"
+                        fill="url(#d23BellGold)" stroke="#563A25" stroke-width="4" stroke-linejoin="round" />
+                  <!-- Franja verde navideña -->
+                  <path d="M43 108 H137 C138 118 141 126 144 132 H36 C39 126 42 118 43 108 Z"
+                        fill="url(#d23BellMint)" stroke="#192B23" stroke-width="2.2" />
+                  <!-- Detalles de luz -->
+                  <path d="M62 56 C55 68 53 84 53 100" fill="none" stroke="#FCF1DB" stroke-width="4.5" stroke-linecap="round" opacity="0.7" />
+                  <circle cx="62" cy="120" r="3.2" fill="#FCF1DB" opacity="0.9" />
+                  <circle cx="90" cy="120" r="3.2" fill="#FCF1DB" opacity="0.9" />
+                  <circle cx="118" cy="120" r="3.2" fill="#FCF1DB" opacity="0.9" />
+                  <!-- Borde inferior -->
+                  <rect x="20" y="144" width="140" height="10" rx="5" fill="#d9b25f" stroke="#563A25" stroke-width="3" />
+                  <!-- Moño rojo en la parte superior -->
+                  <g transform="translate(90, 42)">
+                    <path d="M-4 6 L-24 34 L-12 31 L-6 40 L2 10 Z" fill="#7F1A1C" stroke="#563A25" stroke-width="2.4" stroke-linejoin="round" />
+                    <path d="M4 6 L24 34 L12 31 L6 40 L-2 10 Z" fill="#7F1A1C" stroke="#563A25" stroke-width="2.4" stroke-linejoin="round" />
+                    <path d="M-2 0 C-22 -24 -44 -6 -28 12 C-20 20 -6 10 -2 2 Z" fill="#7F1A1C" stroke="#563A25" stroke-width="2.6" stroke-linejoin="round" />
+                    <path d="M2 0 C22 -24 44 -6 28 12 C20 20 6 10 2 2 Z" fill="#7F1A1C" stroke="#563A25" stroke-width="2.6" stroke-linejoin="round" />
+                    <circle cx="0" cy="2" r="8.5" fill="#9c2427" stroke="#FCF1DB" stroke-width="2.2" />
+                    <circle cx="-2.5" cy="-0.5" r="2.2" fill="#FCF1DB" opacity="0.7" />
+                  </g>
+                </svg>
+              </button>
+            </div>
+
+            <div class="d23-counter-row">
+              <span>Campanadas:</span>
+              <span id="d23TapCountText">0 / 3</span>
+            </div>
+
+            <div>
+              <button id="d23RingBtn" class="d23-action-btn" type="button">
+                <span>🔔 Tocar campanita</span>
+              </button>
+            </div>
+
+            <div id="d23PhrasesList" class="d23-phrases-list" aria-live="polite"></div>
+
+            <div id="d23CompleteBanner" class="d23-complete-banner hidden" aria-live="polite">
+              ¡Víspera completada! Nos vemos mañana en el día 24 ✨
+            </div>
+          </div>
+        </section>
+
         <div id="modalLinkContainer" class="hidden pt-2">
 
           <a id="modalExtraLink" href="#" target="_blank" rel="noopener noreferrer"
@@ -6366,7 +6656,7 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
 
     22: { title: 'Ruleta de Citas 2027 ð¡', message: 'Gira la ruleta para descubrir nuestro prÃ³ximo plan especial juntos. â¨', image: '', caption: '', link: '', isD22DateRoulette: true },
 
-    23: { title: 'La vÃ­spera de la magia', message: 'MaÃ±ana se abre la casilla mÃ¡s grande de todas. Descansa bonito hoy porque diciembre todavÃ­a guarda lo mejor.', image: '', caption: '', link: '' },
+    23: { title: 'La vÃ­spera de la magia', message: 'MaÃ±ana se abre la casilla mÃ¡s grande de todas. Descansa bonito hoy porque diciembre todavÃ­a guarda lo mejor.', image: '', caption: '', link: '', isD23Bell: true },
 
     24: { title: 'Â¡Feliz Nochebuena, Mariecito!', message: 'Llegamos al dÃ­a 24. Gracias por cada risa, cada abrazo y cada momento compartido. Eres el mejor regalo de mi vida. Â¡Feliz Navidad, mi amor! Con todo mi corazÃ³n, Gera.', image: '', caption: '', link: '' }
 
@@ -10744,7 +11034,8 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
 
         pill.className = 'star-chip-pill' + (activeJarNoteIndex === idx ? ' is-active' : '');
 
-        pill.textContent = `â ${star.label}`;
+        pill.textContent = `â
+ ${star.label}`;
 
         pill.addEventListener('click', () => showJarStarNote(idx, true));
 
@@ -10964,7 +11255,8 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
 
     'Â¡Ni modo, esta vez te ganÃ© yo! ð Â¡IntÃ©ntalo de nuevo!',
 
-    'Â¡Ups! Te ganÃ© yo ð Â¿Revancha?',
+    'Â¡Ups! Te ganÃ© yo ð
+ Â¿Revancha?',
 
     'Â¡Esta ronda fue mÃ­a! ðª IntÃ©ntalo otra vez por tu premio.'
 
@@ -11651,6 +11943,154 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
     drawWheel();
   }
 
+
+  /* =====================================================================
+     DÍA 23: CAMPANITA DE NAVIDAD INTERACTIVA (LÓGICA AISLADA)
+  ===================================================================== */
+  const D23_BELL_STORAGE_KEY = 'adviento_gera_mariecito_day23_bell_v1';
+  const D23_BELL_PHRASES = [
+    'Ya huele a Nochebuena… y mi parte favorita de esperar es hacerlo contigo. ✨',
+    'Solo falta una noche más para abrir la casilla más grande de todas. 🎄',
+    '¡Campanada final! Descansa bonito hoy, Mariecito, porque mañana te espera toda la magia y todo mi amor. ❤️'
+  ];
+  let d23AudioCtx = null;
+  let d23BellTaps = 0;
+
+  function d23LoadTaps() {
+    try {
+      const saved = parseInt(window.localStorage.getItem(D23_BELL_STORAGE_KEY) || '0', 10);
+      return Number.isNaN(saved) ? 0 : Math.max(0, Math.min(3, saved));
+    } catch (e) {
+      return d23BellTaps;
+    }
+  }
+
+  function d23SaveTaps(count) {
+    d23BellTaps = count;
+    try {
+      window.localStorage.setItem(D23_BELL_STORAGE_KEY, String(count));
+    } catch (e) {}
+  }
+
+  function d23PlayBellSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!d23AudioCtx) d23AudioCtx = new AudioCtx();
+      if (d23AudioCtx.state === 'suspended') d23AudioCtx.resume();
+      const now = d23AudioCtx.currentTime;
+      const partials = [
+        { freq: 1046.5, gain: 0.16, decay: 1.45 },
+        { freq: 2093.0, gain: 0.08, decay: 1.05 },
+        { freq: 2637.0, gain: 0.045, decay: 0.85 },
+        { freq: 3136.0, gain: 0.025, decay: 0.6 }
+      ];
+      partials.forEach((p) => {
+        const osc = d23AudioCtx.createOscillator();
+        const gainNode = d23AudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, now);
+        gainNode.gain.setValueAtTime(0.0001, now);
+        gainNode.gain.exponentialRampToValueAtTime(p.gain, now + 0.015);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+        osc.connect(gainNode);
+        gainNode.connect(d23AudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.05);
+      });
+    } catch (e) {}
+  }
+
+  function d23SpawnParticles() {
+    const layer = document.getElementById('d23ParticlesLayer');
+    if (!layer) return;
+    const symbols = ['✨', '⭐', '❄️', '🌟', '✦'];
+    const colors = ['#d9b25f', '#FCF1DB', '#7B925E', '#7F1A1C'];
+    for (let i = 0; i < 14; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'd23-particle';
+      sp.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      const left = 16 + Math.random() * 68;
+      const top = 36 + Math.random() * 34;
+      const dx = (Math.random() - 0.5) * 140;
+      const dur = 1.2 + Math.random() * 0.9;
+      sp.style.left = left + '%';
+      sp.style.top = top + '%';
+      sp.style.fontSize = (12 + Math.random() * 12) + 'px';
+      sp.style.color = colors[Math.floor(Math.random() * colors.length)];
+      sp.style.setProperty('--d23-dx', dx + 'px');
+      sp.style.setProperty('--d23-dur', dur + 's');
+      sp.style.animationDelay = (Math.random() * 0.16) + 's';
+      layer.appendChild(sp);
+      setTimeout(() => sp.remove(), (dur + 0.35) * 1000);
+    }
+  }
+
+  function d23RenderBellState() {
+    const tapCountText = document.getElementById('d23TapCountText');
+    const phrasesList = document.getElementById('d23PhrasesList');
+    const completeBanner = document.getElementById('d23CompleteBanner');
+    const ringBtn = document.getElementById('d23RingBtn');
+    if (!tapCountText || !phrasesList || !completeBanner || !ringBtn) return;
+
+    tapCountText.textContent = d23BellTaps + ' / 3';
+    phrasesList.innerHTML = '';
+    for (let i = 0; i < d23BellTaps && i < D23_BELL_PHRASES.length; i++) {
+      const item = document.createElement('div');
+      item.className = 'd23-phrase-item';
+      const tag = document.createElement('span');
+      tag.className = 'd23-phrase-tag';
+      tag.textContent = 'Toque ' + (i + 1);
+      const text = document.createElement('p');
+      text.style.margin = '0';
+      text.textContent = D23_BELL_PHRASES[i];
+      item.appendChild(tag);
+      item.appendChild(text);
+      phrasesList.appendChild(item);
+    }
+
+    if (d23BellTaps >= 3) {
+      completeBanner.classList.remove('hidden');
+      ringBtn.innerHTML = '<span>🔔 Volver a sonar la campanita</span>';
+    } else {
+      completeBanner.classList.add('hidden');
+      ringBtn.innerHTML = d23BellTaps === 0
+        ? '<span>🔔 Tocar campanita</span>'
+        : '<span>🔔 Dar siguiente campanada (' + (d23BellTaps + 1) + '/3)</span>';
+    }
+  }
+
+  function d23HandleBellTap() {
+    const bellBtn = document.getElementById('d23BellBtn');
+    if (bellBtn) {
+      bellBtn.classList.remove('d23-ringing');
+      void bellBtn.offsetWidth;
+      bellBtn.classList.add('d23-ringing');
+    }
+    d23PlayBellSound();
+    d23SpawnParticles();
+    if (d23BellTaps < 3) {
+      d23SaveTaps(d23BellTaps + 1);
+    }
+    d23RenderBellState();
+  }
+
+  function d23SetupBell() {
+    const bellBtn = document.getElementById('d23BellBtn');
+    const ringBtn = document.getElementById('d23RingBtn');
+    if (!bellBtn || !ringBtn) return;
+    d23BellTaps = d23LoadTaps();
+    d23RenderBellState();
+    if (bellBtn.dataset.d23Bound !== 'true') {
+      bellBtn.dataset.d23Bound = 'true';
+      bellBtn.addEventListener('click', d23HandleBellTap);
+    }
+    if (ringBtn.dataset.d23Bound !== 'true') {
+      ringBtn.dataset.d23Bound = 'true';
+      ringBtn.addEventListener('click', d23HandleBellTap);
+    }
+  }
+
   function openSurpriseModal(day) {
 
     activeModalDay = day;
@@ -11673,6 +12113,7 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
     document.getElementById('d20EnvelopeContainer').classList.add('hidden');
     document.getElementById('d21ScratchContainer').classList.add('hidden');
     document.getElementById('d22RuletaContainer').classList.add('hidden');
+    document.getElementById('d23BellContainer').classList.add('hidden');
 
 
 
@@ -11704,7 +12145,8 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
       data.isD19Thermometer ||
       data.isD20Envelope ||
       data.isD21Scratch ||
-      data.isD22DateRoulette
+      data.isD22DateRoulette ||
+      data.isD23Bell
 
       ) {
 
@@ -11951,6 +12393,11 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
       setupD22DateRoulette();
     }
 
+    if (data.isD23Bell) {
+      document.getElementById('d23BellContainer').classList.remove('hidden');
+      d23SetupBell();
+    }
+
     if (data.link && data.link.trim() !== '') {
 
       modalExtraLink.href = data.link;
@@ -11996,7 +12443,8 @@ Tu misiÃ³n de hoy: llena estas 3 cosas que quieras que hagamos juntos en 2027 
       data.isTicTacToeDay18 ||
       data.isD19Thermometer ||
       data.isD20Envelope ||
-      data.isD22DateRoulette
+      data.isD22DateRoulette ||
+      data.isD23Bell
 
     ) {
 
